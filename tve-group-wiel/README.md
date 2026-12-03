@@ -27,6 +27,16 @@ Ga naar **`/admin` → Website → Homepage**. Voeg bestaande bloktypen toe, sle
 
 De nieuwe database begint leeg. De Figma Make-ZIP bevat het schema en de code. De ingevulde blokken en uploads uit Figma kun je via het bestaande CMS terughalen en in het nieuwe CMS invoeren. Upload de bestanden in Media en selecteer ze daarna in de bijbehorende blokken.
 
+## Rad achter een klantpresentatie
+
+Voeg op de laatste slide van de HTML-presentatie een link naar het losse rad toe. Open de link in hetzelfde tabblad, zodat de browser terug kan naar die presentatie.
+
+```html
+<a href="https://tvegroup-wiel.vercel.app/rad">Naar het rad</a>
+```
+
+In **`/admin` → Website-inhoud → Rad** beheer je de woorden, de volgorde en de bestemmingen. Kies **Startpagina uit Payload** om een woord aan de bestaande `homepage` te koppelen, of **Andere pagina** om een URL te gebruiken. Standaard opent **Online** de Startpagina. Vanuit die pagina leidt het logo terug naar het rad. De andere woorden verwijzen aanvankelijk naar de bestaande disciplinepagina’s van de Scouting-presentatie.
+
 ## Lokaal draaien of de eerste beheerder aanmaken
 
 1. Gebruik Node.js 26 en pnpm 10. Kopieer `.env.example` naar `.env.local` en vul `DATABASE_URL` en `PAYLOAD_SECRET` in. Voor een lokale test zonder Blob worden uploads lokaal opgeslagen.

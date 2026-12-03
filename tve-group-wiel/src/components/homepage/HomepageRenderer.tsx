@@ -12,24 +12,34 @@ import type {
   TextImageBlock,
 } from './types'
 
-function PresentationHeader({ block }: { block: PresentationHeaderBlock }) {
+function PresentationHeader({
+  block,
+  backToWheel,
+}: {
+  block: PresentationHeaderBlock
+  backToWheel: boolean
+}) {
   const hasLogo = isMedia(block.logo)
-  if (!hasLogo && !block.descriptor) return null
+  if (!hasLogo && !block.descriptor && !backToWheel) return null
 
   return (
     <header className="presentation-header">
-      {hasLogo ? (
+      {hasLogo || backToWheel ? (
         <SmartLink
-          aria-label={block.backLabel || 'Terug naar TVE'}
+          aria-label={backToWheel ? 'Terug naar het rad' : block.backLabel || 'Terug naar TVE'}
           className="tve-logo-link"
-          href={block.backURL}
+          href={backToWheel ? '/rad' : block.backURL}
         >
-          <MediaImage
-            className="tve-logo"
-            loading="eager"
-            media={block.logo}
-            sizes="(max-width: 759px) 120px, 158px"
-          />
+          {hasLogo ? (
+            <MediaImage
+              className="tve-logo"
+              loading="eager"
+              media={block.logo}
+              sizes="(max-width: 759px) 120px, 158px"
+            />
+          ) : (
+            'Terug naar het rad'
+          )}
         </SmartLink>
       ) : null}
       {block.descriptor ? <RefreshPageButton>{block.descriptor}</RefreshPageButton> : null}
@@ -128,12 +138,12 @@ function TextImage({ block }: { block: TextImageBlock }) {
   )
 }
 
-function renderBlock(block: HomepageBlock) {
+function renderBlock(block: HomepageBlock, backToWheel: boolean) {
   if (block.enabled === false) return null
 
   switch (block.blockType) {
     case 'presentationHeader':
-      return <PresentationHeader block={block} />
+      return <PresentationHeader backToWheel={backToWheel} block={block} />
     case 'intro':
       return <Intro block={block} />
     case 'expertise': {
@@ -163,7 +173,13 @@ function renderBlock(block: HomepageBlock) {
   }
 }
 
-export function HomepageRenderer({ homepage }: { homepage: HomepageData }) {
+export function HomepageRenderer({
+  homepage,
+  backToWheel = false,
+}: {
+  homepage: HomepageData
+  backToWheel?: boolean
+}) {
   const blocks = homepage.layout ?? []
 
   if (!blocks.length) {
@@ -178,7 +194,7 @@ export function HomepageRenderer({ homepage }: { homepage: HomepageData }) {
     <main className="page-shell">
       {blocks.map((block, index) => (
         <div className="homepage-block" key={block.id ?? `${block.blockType}-${index}`}>
-          {renderBlock(block)}
+          {renderBlock(block, backToWheel)}
         </div>
       ))}
     </main>

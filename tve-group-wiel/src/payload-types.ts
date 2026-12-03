@@ -184,9 +184,11 @@ export interface Config {
   fallbackLocale: ('false' | 'none' | 'null') | false | null | 'en' | 'en'[];
   globals: {
     homepage: Homepage;
+    rad: Rad;
   };
   globalsSelect: {
     homepage: HomepageSelect<false> | HomepageSelect<true>;
+    rad: RadSelect<false> | RadSelect<true>;
   };
   locale: 'en';
   widgets: {
@@ -611,7 +613,7 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Build the homepage from independent blocks. Drag blocks and cards to change their order.
+ * Stel de startpagina samen met losse blokken. Sleep blokken en kaarten om de volgorde te wijzigen.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage".
@@ -657,7 +659,7 @@ export interface IntroBlock {
   image?: (number | null) | Media;
   linkLabel?: string | null;
   /**
-   * Use an internal path such as /contact or a complete external URL.
+   * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
    */
   linkURL?: string | null;
   openInNewTab?: boolean | null;
@@ -680,9 +682,10 @@ export interface ExpertiseBlock {
         compactTitle?: string | null;
         description?: string | null;
         image?: (number | null) | Media;
+        objectPosition?: string | null;
         accentColor?: string | null;
         /**
-         * Choose a company color or set a custom color at the bottom.
+         * Kies een bedrijfskleur of stel hieronder een aangepaste kleur in.
          */
         accentColorPreset?:
           | (
@@ -698,13 +701,9 @@ export interface ExpertiseBlock {
               | 'custom'
             )
           | null;
-        /**
-         * Controls which part of the image stays visible when it is cropped.
-         */
-        objectPosition?: string | null;
         linkLabel?: string | null;
         /**
-         * Use an internal path such as /contact or a complete external URL.
+         * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
          */
         linkURL?: string | null;
         openInNewTab?: boolean | null;
@@ -730,16 +729,16 @@ export interface ProjectsBlock {
         interactionType?: ('modal' | 'link') | null;
         modalContentType?: ('image' | 'video') | null;
         /**
-         * Optional. Falls back to the tile preview image.
+         * Optioneel. Als dit veld leeg is, wordt de voorbeeldafbeelding gebruikt.
          */
         modalImage?: (number | null) | Media;
         /**
-         * Optional. When set, the modal plays this video instead of the image.
+         * Optioneel. Deze video wordt in plaats van de afbeelding getoond.
          */
         modalVideo?: (number | null) | Media;
         linkLabel?: string | null;
         /**
-         * Use an internal path such as /contact or a complete external URL.
+         * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
          */
         linkURL?: string | null;
         openInNewTab?: boolean | null;
@@ -763,13 +762,40 @@ export interface TextImageBlock {
   imageSide?: ('left' | 'right') | null;
   linkLabel?: string | null;
   /**
-   * Use an internal path such as /contact or a complete external URL.
+   * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
    */
   linkURL?: string | null;
   openInNewTab?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'textImage';
+}
+/**
+ * Bewerk de woorden op het rad, sleep ze in de juiste volgorde en kies waar elk woord naartoe gaat.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rad".
+ */
+export interface Rad {
+  id: number;
+  items?:
+    | {
+        label?: string | null;
+        destination?: ('homepage' | 'link') | null;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  createdBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -837,9 +863,9 @@ export interface ExpertiseBlockSelect<T extends boolean = true> {
         compactTitle?: T;
         description?: T;
         image?: T;
+        objectPosition?: T;
         accentColor?: T;
         accentColorPreset?: T;
-        objectPosition?: T;
         linkLabel?: T;
         linkURL?: T;
         openInNewTab?: T;
@@ -889,6 +915,25 @@ export interface TextImageBlockSelect<T extends boolean = true> {
   openInNewTab?: T;
   id?: T;
   blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rad_select".
+ */
+export interface RadSelect<T extends boolean = true> {
+  items?:
+    | T
+    | {
+        label?: T;
+        destination?: T;
+        url?: T;
+        id?: T;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema

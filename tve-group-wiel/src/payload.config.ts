@@ -11,6 +11,7 @@ import { Media } from './collections/Media'
 import { Folders } from './collections/Folders'
 import { Tags } from './collections/Tags'
 import { Homepage } from './globals/Homepage'
+import { Wheel } from './globals/Wheel'
 import { supabaseRootCertificate } from './lib/supabase-ca'
 
 const filename = fileURLToPath(import.meta.url)
@@ -93,7 +94,7 @@ export default buildConfig({
     supportedLanguages: { nl: adminLanguage },
   },
   collections: [Admins, Media, Folders, Tags],
-  globals: [Homepage],
+  globals: [Homepage, Wheel],
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },

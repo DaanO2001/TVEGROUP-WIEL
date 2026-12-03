@@ -1,9 +1,15 @@
 import * as migration_20261203_084224_initial_payload from './20261203_084224_initial_payload';
+import * as migration_20261203_130356_rad from './20261203_130356_rad';
 
 export const migrations = [
   {
     up: migration_20261203_084224_initial_payload.up,
     down: migration_20261203_084224_initial_payload.down,
-    name: '20261203_084224_initial_payload'
+    name: '20261203_084224_initial_payload',
+  },
+  {
+    up: migration_20261203_130356_rad.up,
+    down: migration_20261203_130356_rad.down,
+    name: '20261203_130356_rad'
   },
 ];
