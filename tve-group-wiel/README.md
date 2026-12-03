@@ -19,6 +19,8 @@ De site draait op Next.js met een zelfstandige Payload CMS-installatie. De homep
 
 6. Deploy opnieuw nadat de variabelen zijn opgeslagen. Beperk tijdens de eerste installatie de toegang met Vercel Deployment Protection, of maak de eerste beheerder lokaal aan zoals hieronder beschreven. Op een lege database toont Payload een formulier waarmee de eerste bezoeker van `/admin` een beheerder kan registreren.
 
+Met de Supabase Session pooler-URI op poort 5432 gebruikt de Vercel-build die verbinding voor migraties. De functies die de site en Payload bedienen gebruiken op dezelfde host de Transaction pooler op poort 6543.
+
 ## Blokken bewerken
 
 Ga naar **`/admin` → Website → Homepage**. Voeg bestaande bloktypen toe, sleep ze in de juiste volgorde en pas teksten, afbeeldingen en links per blok aan. Upload beelden en video's via **Media**. Klik op **Publish** om de wijzigingen op de site zichtbaar te maken. Concepten blijven in het CMS. Voor publicaties en mediawijzigingen is geen nieuwe Vercel-deploy nodig.
