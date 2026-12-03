@@ -14,7 +14,12 @@ export const Homepage: GlobalConfig = {
       'Build the homepage from independent blocks. Drag blocks and cards to change their order.',
   },
   access: {
-    read: () => true,
+    read: ({ req }) => {
+      if (req.user?.collection === 'admins') return true
+      return { _status: { equals: 'published' } }
+    },
+    readVersions: ({ req }) => req.user?.collection === 'admins',
+    update: ({ req }) => req.user?.collection === 'admins',
   },
   versions: {
     drafts: {

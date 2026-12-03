@@ -5,16 +5,22 @@ import { BodyCustomCode, renderHeadCustomCode } from '@/lib/make-custom-code'
 import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/make-site-settings'
 import './styles.css'
 
-const defaultTitle = 'figma-make-app'
+const defaultTitle = 'TVE Group Wiel'
 const title = makeSiteSettings.title ?? defaultTitle
-const description =
-  makeSiteSettings.description ?? 'Built with Next.js, Payload CMS, and Tailwind CSS'
+const description = makeSiteSettings.description
 const favicon = makeSiteSettings.icons?.icon ?? '/favicon.svg'
 const socialImage = makeSiteSettings.openGraph?.image
 const googleAnalyticsId = sanitizeHtmlAttribute(makeSiteSettings.analytics?.googleAnalyticsId)
 
+const deploymentHost =
+  process.env.VERCEL_ENV === 'production'
+    ? process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL
+    : process.env.VERCEL_URL
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ||
+  (deploymentHost ? `https://${deploymentHost}` : 'http://localhost:3000')
+
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'),
+  metadataBase: new URL(siteUrl),
   title,
   description,
   robots: makeSiteSettings.robots?.index === false ? { follow: false, index: false } : undefined,
