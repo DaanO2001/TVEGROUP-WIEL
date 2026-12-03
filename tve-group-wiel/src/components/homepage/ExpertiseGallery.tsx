@@ -51,19 +51,21 @@ export function ExpertiseGallery({
     <div className="expertise-gallery" ref={galleryRef}>
       {items.map((item, index) => {
         const active = activeItem === index
+        const title = item.title || item.compactTitle
         const accentColor =
-          (item.accentColorPreset && COMPANY_COLORS[item.accentColorPreset]) || item.accentColor
+          (item.accentColorPreset && COMPANY_COLORS[item.accentColorPreset]) ||
+          item.accentColor ||
+          '#EA6611'
         const accentStyle = { '--accent-color': accentColor } as CSSProperties
-        const imageStyle = { objectPosition: item.objectPosition } as CSSProperties
 
         return (
           <article
             className={`expertise-card ${active ? 'is-active' : ''}`}
-            key={item.id ?? item.title}
+            key={item.id ?? index}
             style={accentStyle}
           >
             <button
-              aria-label={`Bekijk ${item.title}`}
+              aria-label={`Bekijk ${title || `expertisekaart ${index + 1}`}`}
               aria-pressed={active}
               className="expertise-card-trigger"
               onClick={() => setActiveItem(index)}
@@ -78,8 +80,8 @@ export function ExpertiseGallery({
             />
             <span className="card-shade" />
             <span className="expertise-detail">
-              <strong>{item.title}</strong>
-              <span>{item.description}</span>
+              {title ? <strong>{title}</strong> : null}
+              {item.description ? <span>{item.description}</span> : null}
               {item.linkLabel && item.linkURL ? (
                 <SmartLink
                   className="expertise-link"
@@ -92,7 +94,7 @@ export function ExpertiseGallery({
               ) : null}
             </span>
             <span className="expertise-compact">
-              <strong>{item.compactTitle}</strong>
+              {title ? <strong>{item.compactTitle || title}</strong> : null}
               <i>→</i>
             </span>
           </article>

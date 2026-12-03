@@ -18,38 +18,38 @@ export type PresentationHeaderBlock = {
   id?: string | null
   blockType: 'presentationHeader'
   enabled?: boolean | null
-  backLabel: string
-  backURL: string
-  logo: CMSMedia | string | number
-  descriptor: string
+  backLabel?: string | null
+  backURL?: string | null
+  logo?: CMSMedia | string | number | null
+  descriptor?: string | null
 }
 
 export type IntroBlock = CMSLink & {
   id?: string | null
   blockType: 'intro'
   enabled?: boolean | null
-  eyebrow: string
-  heading: string
-  body: string
-  image: CMSMedia | string | number
+  eyebrow?: string | null
+  heading?: string | null
+  body?: string | null
+  image?: CMSMedia | string | number | null
 }
 
 export type ExpertiseItem = CMSLink & {
   id?: string | null
-  title: string
-  compactTitle: string
-  description: string
-  image: CMSMedia | string | number
-  accentColor: string
+  title?: string | null
+  compactTitle?: string | null
+  description?: string | null
+  image?: CMSMedia | string | number | null
+  accentColor?: string | null
   accentColorPreset?: string | null
-  objectPosition: string
+  objectPosition?: string | null
 }
 
 export type ExpertiseBlock = {
   id?: string | null
   blockType: 'expertise'
   enabled?: boolean | null
-  heading: string
+  heading?: string | null
   hint?: string | null
   initiallyActive?: number | null
   items?: ExpertiseItem[] | null
@@ -57,9 +57,9 @@ export type ExpertiseBlock = {
 
 export type ProjectItem = CMSLink & {
   id?: string | null
-  title: string
-  image: CMSMedia | string | number
-  visualStyle: 'cover' | 'deviceGreen' | 'deviceGold'
+  title?: string | null
+  image?: CMSMedia | string | number | null
+  visualStyle?: 'cover' | 'deviceGreen' | 'deviceGold' | null
   interactionType?: 'modal' | 'link' | null
   modalContentType?: 'image' | 'video' | null
   modalImage?: CMSMedia | string | number | null
@@ -70,7 +70,7 @@ export type ProjectsBlock = {
   id?: string | null
   blockType: 'projects'
   enabled?: boolean | null
-  heading: string
+  heading?: string | null
   items?: ProjectItem[] | null
 }
 
@@ -79,10 +79,10 @@ export type TextImageBlock = CMSLink & {
   blockType: 'textImage'
   enabled?: boolean | null
   eyebrow?: string | null
-  heading: string
-  body: string
-  image: CMSMedia | string | number
-  imageSide: 'left' | 'right'
+  heading?: string | null
+  body?: string | null
+  image?: CMSMedia | string | number | null
+  imageSide?: 'left' | 'right' | null
 }
 
 export type HomepageBlock =

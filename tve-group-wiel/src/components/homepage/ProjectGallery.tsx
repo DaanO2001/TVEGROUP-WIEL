@@ -50,7 +50,7 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
   return (
     <div className="project-visual">
       <div className={`project-still ${styleClass}`}>
-        {project.visualStyle === 'cover' ? (
+        {styleClass === 'project-still--cover' ? (
           <MediaImage fill media={project.image} sizes="(max-width: 759px) 100vw, 33vw" />
         ) : (
           <div className="site-device">
@@ -62,12 +62,14 @@ function ProjectVisual({ project }: { project: ProjectItem }) {
   )
 }
 
-function ProjectCard({ project }: { project: ProjectItem }) {
+function ProjectCard({ project, clickable = false }: { project: ProjectItem; clickable?: boolean }) {
+  const title = project.title || (!clickable && project.linkLabel)
+
   return (
     <article className="project-card">
-      <ProjectVisual project={project} />
-      <strong>{project.title}</strong>
-      <span>{project.linkLabel || 'Bekijk project'} →</span>
+      {isMedia(project.image) ? <ProjectVisual project={project} /> : null}
+      {title ? <strong>{title}</strong> : null}
+      {clickable ? <span>{project.linkLabel || 'Bekijk project'} →</span> : null}
     </article>
   )
 }
@@ -198,7 +200,7 @@ function ProjectModal({ onClose, project }: { onClose: () => void; project: Proj
     >
       <div className="project-modal-panel">
         <header>
-          <h2 id="project-modal-title">{project.title}</h2>
+          <h2 id="project-modal-title">{project.title || project.linkLabel || 'Project'}</h2>
           <button aria-label="Close project" onClick={onClose} ref={closeRef} type="button">
             <Icon name="close" />
           </button>
@@ -227,30 +229,41 @@ export function ProjectGallery({ items }: { items: ProjectItem[] }) {
   return (
     <>
       <div className="project-grid">
-        {items.map((project) =>
-          project.interactionType === 'link' ? (
-            <SmartLink
-              className="project-card-link"
-              href={project.linkURL}
-              key={project.id ?? project.title}
-              newTab={project.openInNewTab}
-            >
-              <ProjectCard project={project} />
-            </SmartLink>
-          ) : (
+        {items.map((project, index) => {
+          const key = project.id ?? index
+          if (project.interactionType === 'link' && project.linkURL) {
+            return (
+              <SmartLink
+                className="project-card-link"
+                href={project.linkURL}
+                key={key}
+                newTab={project.openInNewTab}
+              >
+                <ProjectCard clickable project={project} />
+              </SmartLink>
+            )
+          }
+
+          const hasModalMedia =
+            isMedia(project.modalVideo) || isMedia(project.modalImage) || isMedia(project.image)
+          if (!hasModalMedia || project.interactionType === 'link') {
+            return <ProjectCard key={key} project={project} />
+          }
+
+          return (
             <button
               className="project-card-link"
-              key={project.id ?? project.title}
+              key={key}
               onClick={(event) => {
                 triggerRef.current = event.currentTarget
                 setActiveProject(project)
               }}
               type="button"
             >
-              <ProjectCard project={project} />
+              <ProjectCard clickable project={project} />
             </button>
-          ),
-        )}
+          )
+        })}
       </div>
       {activeProject ? <ProjectModal onClose={closeModal} project={activeProject} /> : null}
     </>

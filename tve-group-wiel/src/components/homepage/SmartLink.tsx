@@ -2,11 +2,13 @@ import Link from 'next/link'
 import type { ReactNode } from 'react'
 
 export function SmartLink({
+  'aria-label': ariaLabel,
   children,
   className,
   href,
   newTab,
 }: {
+  'aria-label'?: string
   children: ReactNode
   className?: string
   href?: string | null
@@ -15,7 +17,10 @@ export function SmartLink({
   if (!href) return <>{children}</>
 
   const external = /^(https?:)?\/\//.test(href)
-  const props = newTab ? { rel: 'noreferrer', target: '_blank' } : {}
+  const props = {
+    'aria-label': ariaLabel,
+    ...(newTab ? { rel: 'noreferrer', target: '_blank' } : {}),
+  }
 
   if (external) {
     return (

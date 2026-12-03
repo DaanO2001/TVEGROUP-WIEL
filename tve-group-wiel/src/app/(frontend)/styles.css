@@ -67,6 +67,8 @@
   color: #fff;
   background: #233059;
   font-family: 'Cairo:Regular', sans-serif;
+  /* Keep the variable Cairo font upright in Safari. */
+  font-variation-settings: 'slnt' 0;
   font-synthesis: none;
 }
 
@@ -107,35 +109,9 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.back-link {
-  display: flex;
-  height: 44px;
-  align-items: center;
-  padding-right: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.32);
-  color: #d1dbf0;
-  font-family: 'Cairo:SemiBold', sans-serif;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 26px;
-  text-decoration: none;
-  transition:
-    border-color 180ms ease,
-    background 180ms ease;
-}
-
-.back-link:hover {
-  border-color: rgba(255, 255, 255, 0.72);
-  background: rgba(255, 255, 255, 0.05);
-}
-
-.back-link span {
-  display: grid;
-  width: 44px;
-  place-items: center;
-  font-family: 'Inter:Regular', sans-serif;
-  font-size: 24px;
-  font-weight: 400;
+.tve-logo-link,
+.tve-logo {
+  flex: none;
 }
 
 .tve-logo {
@@ -144,13 +120,28 @@
   object-fit: cover;
 }
 
-.presentation-header > p {
+.presentation-subtitle {
+  min-width: 0;
+  min-height: 44px;
   margin-left: auto;
   color: #d1d8e9;
+  cursor: pointer;
   font-family: 'Inter:Semi Bold', sans-serif;
   font-size: 14px;
   font-weight: 600;
   letter-spacing: 1.6px;
+  overflow-wrap: anywhere;
+  text-align: right;
+}
+
+.presentation-subtitle:hover {
+  text-decoration: underline;
+}
+
+.tve-logo-link:focus-visible,
+.presentation-subtitle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
 }
 
 .intro {
@@ -409,6 +400,10 @@
   line-height: 34px;
 }
 
+.project-card > strong:last-child {
+  padding-bottom: 16px;
+}
+
 .project-card > span {
   padding: 8px 20px 20px;
   font-family: 'Cairo:SemiBold', sans-serif;
@@ -629,11 +624,6 @@
 
   .presentation-header {
     height: auto;
-    flex-wrap: wrap;
-  }
-
-  .back-link {
-    font-size: 15px;
   }
 
   .tve-logo {
@@ -641,8 +631,9 @@
     height: 33px;
   }
 
-  .presentation-header > p {
-    display: none;
+  .presentation-subtitle {
+    font-size: 12px;
+    letter-spacing: 1px;
   }
 
   .intro {
@@ -909,6 +900,10 @@
   grid-template-columns: minmax(320px, 0.82fr) minmax(0, 1fr);
 }
 
+.text-image-section.single-column {
+  grid-template-columns: minmax(0, 1fr);
+}
+
 .text-image-copy {
   display: flex;
   flex-direction: column;
@@ -953,10 +948,6 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-}
-
-.empty-state {
-  color: #d1d8e9;
 }
 
 @media (max-width: 759px) {

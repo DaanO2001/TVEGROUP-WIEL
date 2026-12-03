@@ -1,6 +1,7 @@
 import { ExpertiseGallery } from './ExpertiseGallery'
-import { MediaImage } from './MediaImage'
+import { isMedia, MediaImage } from './MediaImage'
 import { ProjectGallery } from './ProjectGallery'
+import { RefreshPageButton } from './RefreshPageButton'
 import { SmartLink } from './SmartLink'
 import type {
   HomepageBlock,
@@ -12,34 +13,48 @@ import type {
 } from './types'
 
 function PresentationHeader({ block }: { block: PresentationHeaderBlock }) {
+  const hasLogo = isMedia(block.logo)
+  if (!hasLogo && !block.descriptor) return null
+
   return (
     <header className="presentation-header">
-      <SmartLink className="back-link" href={block.backURL}>
-        <span aria-hidden="true">←</span>
-        {block.backLabel}
-      </SmartLink>
-      <MediaImage className="tve-logo" media={block.logo} priority />
-      <p>{block.descriptor}</p>
+      {hasLogo ? (
+        <SmartLink
+          aria-label={block.backLabel || 'Terug naar TVE'}
+          className="tve-logo-link"
+          href={block.backURL}
+        >
+          <MediaImage className="tve-logo" media={block.logo} priority />
+        </SmartLink>
+      ) : null}
+      {block.descriptor ? <RefreshPageButton>{block.descriptor}</RefreshPageButton> : null}
     </header>
   )
 }
 
 function Intro({ block }: { block: IntroBlock }) {
-  const image = <MediaImage className="hero-image" media={block.image} priority />
+  const image = isMedia(block.image) ? (
+    <MediaImage className="hero-image" media={block.image} priority />
+  ) : null
+  const hasLink = block.linkLabel && block.linkURL
+  const hasCopy = block.eyebrow || block.heading || block.body || hasLink
+  if (!hasCopy && !image) return null
 
   return (
     <section className="intro">
-      <div className="intro-copy">
-        <h1>{block.eyebrow}</h1>
-        <h2>{block.heading}</h2>
-        <p>{block.body}</p>
-        {block.linkLabel && block.linkURL ? (
-          <SmartLink className="section-link" href={block.linkURL} newTab={block.openInNewTab}>
-            {block.linkLabel} <span aria-hidden="true">→</span>
-          </SmartLink>
-        ) : null}
-      </div>
-      {block.linkURL ? (
+      {hasCopy ? (
+        <div className="intro-copy">
+          {block.eyebrow ? <h1>{block.eyebrow}</h1> : null}
+          {block.heading ? <h2>{block.heading}</h2> : null}
+          {block.body ? <p>{block.body}</p> : null}
+          {hasLink ? (
+            <SmartLink className="section-link" href={block.linkURL} newTab={block.openInNewTab}>
+              {block.linkLabel} <span aria-hidden="true">→</span>
+            </SmartLink>
+          ) : null}
+        </div>
+      ) : null}
+      {image && block.linkURL ? (
         <SmartLink className="hero-image-link" href={block.linkURL} newTab={block.openInNewTab}>
           {image}
         </SmartLink>
@@ -51,41 +66,54 @@ function Intro({ block }: { block: IntroBlock }) {
 }
 
 function Projects({ block }: { block: ProjectsBlock }) {
-  const items = block.items ?? []
+  const items = (block.items ?? []).filter(
+    (item) =>
+      item.title ||
+      item.linkLabel ||
+      isMedia(item.image) ||
+      (item.interactionType === 'link'
+        ? item.linkURL
+        : isMedia(item.modalImage) || isMedia(item.modalVideo)),
+  )
+  if (!block.heading && !items.length) return null
+  const headingId = block.heading && block.id ? `heading-${block.id}` : undefined
 
   return (
-    <section className="projects-section" aria-labelledby={`heading-${block.id}`}>
-      <h2 id={`heading-${block.id}`}>{block.heading}</h2>
-      {items.length ? (
-        <ProjectGallery items={items} />
-      ) : (
-        <p className="empty-state">Voeg projectkaarten toe in Payload.</p>
-      )}
+    <section className="projects-section" aria-labelledby={headingId}>
+      {block.heading ? <h2 id={headingId}>{block.heading}</h2> : null}
+      {items.length ? <ProjectGallery items={items} /> : null}
     </section>
   )
 }
 
 function TextImage({ block }: { block: TextImageBlock }) {
-  const image = (
+  const image = isMedia(block.image) ? (
     <div className="text-image-visual">
       <MediaImage fill media={block.image} sizes="(max-width: 759px) 100vw, 48vw" />
     </div>
-  )
+  ) : null
+  const hasLink = block.linkLabel && block.linkURL
+  const hasCopy = block.eyebrow || block.heading || block.body || hasLink
+  if (!hasCopy && !image) return null
+  const imageLeft = block.imageSide === 'left'
+  const layout = !image || !hasCopy ? 'single-column' : imageLeft ? 'image-left' : 'image-right'
 
   return (
-    <section className={`text-image-section image-${block.imageSide}`}>
-      {block.imageSide === 'left' ? image : null}
-      <div className="text-image-copy">
-        {block.eyebrow ? <p className="eyebrow">{block.eyebrow}</p> : null}
-        <h2>{block.heading}</h2>
-        <p>{block.body}</p>
-        {block.linkLabel && block.linkURL ? (
-          <SmartLink className="section-link" href={block.linkURL} newTab={block.openInNewTab}>
-            {block.linkLabel} <span aria-hidden="true">→</span>
-          </SmartLink>
-        ) : null}
-      </div>
-      {block.imageSide === 'right' ? image : null}
+    <section className={`text-image-section ${layout}`}>
+      {imageLeft ? image : null}
+      {hasCopy ? (
+        <div className="text-image-copy">
+          {block.eyebrow ? <p className="eyebrow">{block.eyebrow}</p> : null}
+          {block.heading ? <h2>{block.heading}</h2> : null}
+          {block.body ? <p>{block.body}</p> : null}
+          {hasLink ? (
+            <SmartLink className="section-link" href={block.linkURL} newTab={block.openInNewTab}>
+              {block.linkLabel} <span aria-hidden="true">→</span>
+            </SmartLink>
+          ) : null}
+        </div>
+      ) : null}
+      {imageLeft ? null : image}
     </section>
   )
 }
@@ -99,15 +127,22 @@ function renderBlock(block: HomepageBlock) {
     case 'intro':
       return <Intro block={block} />
     case 'expertise': {
-      const items = block.items ?? []
+      const items = (block.items ?? []).filter(
+        (item) =>
+          item.title ||
+          item.compactTitle ||
+          item.description ||
+          isMedia(item.image) ||
+          (item.linkLabel && item.linkURL),
+      )
+      if (!block.heading && !block.hint && !items.length) return null
+      const headingId = block.heading && block.id ? `heading-${block.id}` : undefined
       return (
-        <section className="expertise-section" aria-labelledby={`heading-${block.id}`}>
-          <h2 id={`heading-${block.id}`}>{block.heading}</h2>
+        <section className="expertise-section" aria-labelledby={headingId}>
+          {block.heading ? <h2 id={headingId}>{block.heading}</h2> : null}
           {items.length ? (
             <ExpertiseGallery initiallyActive={block.initiallyActive} items={items} />
-          ) : (
-            <p className="empty-state">Voeg expertisekaarten toe in Payload.</p>
-          )}
+          ) : null}
           {block.hint ? <p className="scroll-hint">{block.hint}</p> : null}
         </section>
       )

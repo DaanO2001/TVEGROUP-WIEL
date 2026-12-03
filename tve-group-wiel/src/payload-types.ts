@@ -637,10 +637,10 @@ export interface Homepage {
  */
 export interface PresentationHeaderBlock {
   enabled?: boolean | null;
-  backLabel: string;
-  backURL: string;
-  logo: number | Media;
-  descriptor: string;
+  backLabel?: string | null;
+  backURL?: string | null;
+  logo?: (number | null) | Media;
+  descriptor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'presentationHeader';
@@ -651,10 +651,10 @@ export interface PresentationHeaderBlock {
  */
 export interface IntroBlock {
   enabled?: boolean | null;
-  eyebrow: string;
-  heading: string;
-  body: string;
-  image: number | Media;
+  eyebrow?: string | null;
+  heading?: string | null;
+  body?: string | null;
+  image?: (number | null) | Media;
   linkLabel?: string | null;
   /**
    * Use an internal path such as /contact or a complete external URL.
@@ -671,44 +671,46 @@ export interface IntroBlock {
  */
 export interface ExpertiseBlock {
   enabled?: boolean | null;
-  heading: string;
+  heading?: string | null;
   initiallyActive?: number | null;
   hint?: string | null;
-  items: {
-    title: string;
-    compactTitle: string;
-    description: string;
-    image: number | Media;
-    accentColor: string;
-    /**
-     * Choose a company color or set a custom color at the bottom.
-     */
-    accentColorPreset?:
-      | (
-          | 'licht-reclame'
-          | 'xieoe'
-          | 'reclamespecialisten'
-          | 'bergslot-tve-sport'
-          | 'tve-reclameproducties'
-          | 'forty-five'
-          | 'expocare'
-          | 'guyiday'
-          | 'van-doren'
-          | 'custom'
-        )
-      | null;
-    /**
-     * Controls which part of the image stays visible when it is cropped.
-     */
-    objectPosition: string;
-    linkLabel?: string | null;
-    /**
-     * Use an internal path such as /contact or a complete external URL.
-     */
-    linkURL?: string | null;
-    openInNewTab?: boolean | null;
-    id?: string | null;
-  }[];
+  items?:
+    | {
+        title?: string | null;
+        compactTitle?: string | null;
+        description?: string | null;
+        image?: (number | null) | Media;
+        accentColor?: string | null;
+        /**
+         * Choose a company color or set a custom color at the bottom.
+         */
+        accentColorPreset?:
+          | (
+              | 'licht-reclame'
+              | 'xieoe'
+              | 'reclamespecialisten'
+              | 'bergslot-tve-sport'
+              | 'tve-reclameproducties'
+              | 'forty-five'
+              | 'expocare'
+              | 'guyiday'
+              | 'van-doren'
+              | 'custom'
+            )
+          | null;
+        /**
+         * Controls which part of the image stays visible when it is cropped.
+         */
+        objectPosition?: string | null;
+        linkLabel?: string | null;
+        /**
+         * Use an internal path such as /contact or a complete external URL.
+         */
+        linkURL?: string | null;
+        openInNewTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'expertise';
@@ -719,29 +721,31 @@ export interface ExpertiseBlock {
  */
 export interface ProjectsBlock {
   enabled?: boolean | null;
-  heading: string;
-  items: {
-    title: string;
-    image: number | Media;
-    visualStyle: 'cover' | 'deviceGreen' | 'deviceGold';
-    interactionType?: ('modal' | 'link') | null;
-    modalContentType?: ('image' | 'video') | null;
-    /**
-     * Optional. Falls back to the tile preview image.
-     */
-    modalImage?: (number | null) | Media;
-    /**
-     * Optional. When set, the modal plays this video instead of the image.
-     */
-    modalVideo?: (number | null) | Media;
-    linkLabel?: string | null;
-    /**
-     * Use an internal path such as /contact or a complete external URL.
-     */
-    linkURL?: string | null;
-    openInNewTab?: boolean | null;
-    id?: string | null;
-  }[];
+  heading?: string | null;
+  items?:
+    | {
+        title?: string | null;
+        image?: (number | null) | Media;
+        visualStyle?: ('cover' | 'deviceGreen' | 'deviceGold') | null;
+        interactionType?: ('modal' | 'link') | null;
+        modalContentType?: ('image' | 'video') | null;
+        /**
+         * Optional. Falls back to the tile preview image.
+         */
+        modalImage?: (number | null) | Media;
+        /**
+         * Optional. When set, the modal plays this video instead of the image.
+         */
+        modalVideo?: (number | null) | Media;
+        linkLabel?: string | null;
+        /**
+         * Use an internal path such as /contact or a complete external URL.
+         */
+        linkURL?: string | null;
+        openInNewTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'projects';
@@ -753,10 +757,10 @@ export interface ProjectsBlock {
 export interface TextImageBlock {
   enabled?: boolean | null;
   eyebrow?: string | null;
-  heading: string;
-  body: string;
-  image: number | Media;
-  imageSide: 'left' | 'right';
+  heading?: string | null;
+  body?: string | null;
+  image?: (number | null) | Media;
+  imageSide?: ('left' | 'right') | null;
   linkLabel?: string | null;
   /**
    * Use an internal path such as /contact or a complete external URL.

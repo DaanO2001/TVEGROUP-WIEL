@@ -2,7 +2,7 @@ import Image from 'next/image'
 
 import type { CMSMedia } from './types'
 
-export function isMedia(media: CMSMedia | string | number): media is CMSMedia {
+export function isMedia(media: CMSMedia | string | number | null | undefined): media is CMSMedia {
   return typeof media === 'object' && media !== null && Boolean(media.url)
 }
 
@@ -13,7 +13,7 @@ export function MediaImage({
   priority = false,
   sizes,
 }: {
-  media: CMSMedia | string | number
+  media?: CMSMedia | string | number | null
   className?: string
   fill?: boolean
   priority?: boolean
