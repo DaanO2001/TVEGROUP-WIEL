@@ -2,7 +2,7 @@ import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { sharpTransformer } from '@payloadcms/transformer-sharp'
-import { en as adminLanguage } from '@payloadcms/translations/languages/en'
+import { nl as adminLanguage } from '@payloadcms/translations/languages/nl'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { buildConfig } from 'payload'
@@ -84,8 +84,8 @@ export default buildConfig({
     },
   },
   i18n: {
-    fallbackLanguage: 'en',
-    supportedLanguages: { en: adminLanguage },
+    fallbackLanguage: 'nl',
+    supportedLanguages: { nl: adminLanguage },
   },
   collections: [Admins, Media, Folders, Tags],
   globals: [Homepage],
@@ -93,7 +93,7 @@ export default buildConfig({
     outputFile: path.resolve(dirname, 'payload-types.ts'),
   },
   localization: {
-    locales: [{ code: 'en', label: 'English' }],
+    locales: [{ code: 'en', label: 'Engels' }],
     fallback: true,
     defaultLocale: 'en',
   },

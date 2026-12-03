@@ -6,7 +6,7 @@ const enabledField: Field = {
   name: 'enabled',
   type: 'checkbox',
   defaultValue: true,
-  label: 'Show this block',
+  label: 'Toon dit blok',
 }
 
 const linkFields: Field[] = [
@@ -16,15 +16,15 @@ const linkFields: Field[] = [
       {
         name: 'linkLabel',
         type: 'text',
-        label: 'Link label',
+        label: 'Linktekst',
         admin: { width: '50%' },
       },
       {
         name: 'linkURL',
         type: 'text',
-        label: 'Link URL',
+        label: 'Link-URL',
         admin: {
-          description: 'Use an internal path such as /contact or a complete external URL.',
+          description: 'Gebruik een intern pad, zoals /contact, of een volledige externe URL.',
           width: '50%',
         },
       },
@@ -34,7 +34,7 @@ const linkFields: Field[] = [
     name: 'openInNewTab',
     type: 'checkbox',
     defaultValue: false,
-    label: 'Open link in a new tab',
+    label: 'Open link in een nieuw tabblad',
   },
 ]
 
@@ -42,45 +42,75 @@ export const PresentationHeaderBlock: Block = {
   slug: 'presentationHeader',
   interfaceName: 'PresentationHeaderBlock',
   labels: {
-    singular: 'Presentation header',
-    plural: 'Presentation headers',
+    singular: 'Presentatiekop',
+    plural: 'Presentatiekoppen',
   },
   fields: [
     enabledField,
     {
       type: 'row',
       fields: [
-        { name: 'backLabel', type: 'text', required: true, admin: { width: '50%' } },
-        { name: 'backURL', type: 'text', required: true, admin: { width: '50%' } },
+        {
+          name: 'backLabel',
+          type: 'text',
+          label: 'Teruglinktekst',
+          required: true,
+          admin: { width: '50%' },
+        },
+        {
+          name: 'backURL',
+          type: 'text',
+          label: 'Teruglink-URL',
+          required: true,
+          admin: { width: '50%' },
+        },
       ],
     },
     {
       name: 'logo',
       type: 'upload',
+      label: 'Logo',
       relationTo: 'media',
       required: true,
       filterOptions: { mimeType: { contains: 'image' } },
     },
-    { name: 'descriptor', type: 'text', required: true },
+    { name: 'descriptor', type: 'text', label: 'Ondertitel', required: true },
   ],
 }
 
 export const IntroBlock: Block = {
   slug: 'intro',
   interfaceName: 'IntroBlock',
+  labels: {
+    singular: 'Introductieblok',
+    plural: 'Introductieblokken',
+  },
   fields: [
     enabledField,
     {
       type: 'row',
       fields: [
-        { name: 'eyebrow', type: 'text', required: true, admin: { width: '35%' } },
-        { name: 'heading', type: 'text', required: true, admin: { width: '65%' } },
+        {
+          name: 'eyebrow',
+          type: 'text',
+          label: 'Boventitel',
+          required: true,
+          admin: { width: '35%' },
+        },
+        {
+          name: 'heading',
+          type: 'text',
+          label: 'Koptekst',
+          required: true,
+          admin: { width: '65%' },
+        },
       ],
     },
-    { name: 'body', type: 'textarea', required: true },
+    { name: 'body', type: 'textarea', label: 'Tekst', required: true },
     {
       name: 'image',
       type: 'upload',
+      label: 'Afbeelding',
       relationTo: 'media',
       required: true,
       filterOptions: { mimeType: { contains: 'image' } },
@@ -92,47 +122,71 @@ export const IntroBlock: Block = {
 export const ExpertiseBlock: Block = {
   slug: 'expertise',
   interfaceName: 'ExpertiseBlock',
+  labels: {
+    singular: 'Expertiseblok',
+    plural: 'Expertiseblokken',
+  },
   fields: [
     enabledField,
     {
       type: 'row',
       fields: [
-        { name: 'heading', type: 'text', required: true, admin: { width: '65%' } },
+        {
+          name: 'heading',
+          type: 'text',
+          label: 'Koptekst',
+          required: true,
+          admin: { width: '65%' },
+        },
         {
           name: 'initiallyActive',
           type: 'number',
           defaultValue: 1,
           min: 0,
-          label: 'Initially active card (starts at 0)',
+          label: 'Kaart die standaard actief is (begint bij 0)',
           admin: { width: '35%' },
         },
       ],
     },
-    { name: 'hint', type: 'text' },
+    { name: 'hint', type: 'text', label: 'Hulptekst' },
     {
       name: 'items',
       type: 'array',
+      label: 'Kaarten',
       required: true,
       minRows: 1,
-      labels: { singular: 'Expertise card', plural: 'Expertise cards' },
+      labels: { singular: 'Expertisekaart', plural: 'Expertisekaarten' },
       admin: { initCollapsed: true },
       fields: [
         {
           type: 'row',
           fields: [
-            { name: 'title', type: 'text', required: true, admin: { width: '50%' } },
+            {
+              name: 'title',
+              type: 'text',
+              label: 'Titel',
+              required: true,
+              admin: { width: '50%' },
+            },
             {
               name: 'compactTitle',
               type: 'text',
+              label: 'Korte titel',
               required: true,
               admin: { width: '50%' },
             },
           ],
         },
-        { name: 'description', type: 'textarea', required: true },
+        {
+          name: 'description',
+          type: 'textarea',
+          label: 'Beschrijving',
+          required: true,
+        },
         {
           name: 'image',
           type: 'upload',
+          label: 'Afbeelding',
           relationTo: 'media',
           required: true,
           filterOptions: { mimeType: { contains: 'image' } },
@@ -145,11 +199,11 @@ export const ExpertiseBlock: Block = {
               type: 'text',
               required: true,
               defaultValue: '#EA6611',
-              label: 'Custom color',
+              label: 'Aangepaste kleur',
               validate: (value: unknown) =>
                 typeof value === 'string' && /^#[0-9A-F]{6}$/i.test(value)
                   ? true
-                  : 'Choose a valid six-digit color.',
+                  : 'Kies een geldige kleurcode van zes tekens.',
               admin: {
                 hidden: true,
               },
@@ -157,17 +211,17 @@ export const ExpertiseBlock: Block = {
             {
               name: 'accentColorPreset',
               type: 'select',
-              label: 'Company color',
+              label: 'Bedrijfskleur',
               defaultValue: 'custom',
               options: [
                 ...COMPANY_COLOR_OPTIONS.map(({ label, value }) => ({ label, value })),
-                { label: 'Custom color', value: 'custom' },
+                { label: 'Aangepaste kleur', value: 'custom' },
               ],
               admin: {
                 components: {
                   Field: '@/components/admin/BrandColorField#BrandColorPresetField',
                 },
-                description: 'Choose a company color or set a custom color at the bottom.',
+                description: 'Kies een bedrijfskleur of stel hieronder een aangepaste kleur in.',
                 width: '50%',
               },
             },
@@ -180,7 +234,7 @@ export const ExpertiseBlock: Block = {
                 components: {
                   Field: '@/components/admin/ObjectPositionField#ObjectPositionField',
                 },
-                description: 'Controls which part of the image stays visible when it is cropped.',
+                description: 'Bepaalt welk deel van de afbeelding zichtbaar blijft bij het bijsnijden.',
                 width: '50%',
               },
             },
@@ -195,22 +249,27 @@ export const ExpertiseBlock: Block = {
 export const ProjectsBlock: Block = {
   slug: 'projects',
   interfaceName: 'ProjectsBlock',
+  labels: {
+    singular: 'Projectenblok',
+    plural: 'Projectenblokken',
+  },
   fields: [
     enabledField,
-    { name: 'heading', type: 'text', required: true },
+    { name: 'heading', type: 'text', label: 'Koptekst', required: true },
     {
       name: 'items',
       type: 'array',
+      label: 'Projecten',
       required: true,
       minRows: 1,
-      labels: { singular: 'Project card', plural: 'Project cards' },
+      labels: { singular: 'Projectkaart', plural: 'Projectkaarten' },
       admin: { initCollapsed: true },
       fields: [
-        { name: 'title', type: 'text', required: true },
+        { name: 'title', type: 'text', label: 'Titel', required: true },
         {
           name: 'image',
           type: 'upload',
-          label: 'Tile preview image',
+          label: 'Voorbeeldafbeelding van tegel',
           relationTo: 'media',
           required: true,
           filterOptions: { mimeType: { contains: 'image' } },
@@ -218,12 +277,13 @@ export const ProjectsBlock: Block = {
         {
           name: 'visualStyle',
           type: 'select',
+          label: 'Weergavestijl',
           defaultValue: 'cover',
           required: true,
           options: [
-            { label: 'Full image', value: 'cover' },
-            { label: 'Device on green background', value: 'deviceGreen' },
-            { label: 'Device on gold background', value: 'deviceGold' },
+            { label: 'Volledige afbeelding', value: 'cover' },
+            { label: 'Apparaat op groene achtergrond', value: 'deviceGreen' },
+            { label: 'Apparaat op gouden achtergrond', value: 'deviceGold' },
           ],
         },
         {
@@ -233,10 +293,10 @@ export const ProjectsBlock: Block = {
               name: 'interactionType',
               type: 'select',
               defaultValue: 'modal',
-              label: 'On click',
+              label: 'Bij klikken',
               options: [
-                { label: 'Open project modal', value: 'modal' },
-                { label: 'Open link', value: 'link' },
+                { label: 'Open projectvenster', value: 'modal' },
+                { label: 'Open externe link', value: 'link' },
               ],
               admin: { width: '100%' },
             },
@@ -244,9 +304,9 @@ export const ProjectsBlock: Block = {
               name: 'modalContentType',
               type: 'select',
               defaultValue: 'image',
-              label: 'Modal media',
+              label: 'Media in venster',
               options: [
-                { label: 'Image', value: 'image' },
+                { label: 'Afbeelding', value: 'image' },
                 { label: 'Video', value: 'video' },
               ],
               admin: {
@@ -258,23 +318,23 @@ export const ProjectsBlock: Block = {
         {
           name: 'modalImage',
           type: 'upload',
-          label: 'Large modal image',
+          label: 'Grote afbeelding in venster',
           relationTo: 'media',
           filterOptions: { mimeType: { contains: 'image' } },
           admin: {
             condition: (_, siblingData) => siblingData?.interactionType !== 'link',
-            description: 'Optional. Falls back to the tile preview image.',
+            description: 'Optioneel. Als dit veld leeg is, wordt de voorbeeldafbeelding gebruikt.',
           },
         },
         {
           name: 'modalVideo',
           type: 'upload',
-          label: 'Modal video',
+          label: 'Video in venster',
           relationTo: 'media',
           filterOptions: { mimeType: { contains: 'video' } },
           admin: {
             condition: (_, siblingData) => siblingData?.interactionType !== 'link',
-            description: 'Optional. When set, the modal plays this video instead of the image.',
+            description: 'Optioneel. Deze video wordt in plaats van de afbeelding getoond.',
           },
         },
         ...linkFields,
@@ -287,17 +347,18 @@ export const TextImageBlock: Block = {
   slug: 'textImage',
   interfaceName: 'TextImageBlock',
   labels: {
-    singular: 'Text with image',
-    plural: 'Text with image',
+    singular: 'Tekst met afbeelding',
+    plural: 'Tekst met afbeelding',
   },
   fields: [
     enabledField,
-    { name: 'eyebrow', type: 'text' },
-    { name: 'heading', type: 'text', required: true },
-    { name: 'body', type: 'textarea', required: true },
+    { name: 'eyebrow', type: 'text', label: 'Boventitel' },
+    { name: 'heading', type: 'text', label: 'Koptekst', required: true },
+    { name: 'body', type: 'textarea', label: 'Tekst', required: true },
     {
       name: 'image',
       type: 'upload',
+      label: 'Afbeelding',
       relationTo: 'media',
       required: true,
       filterOptions: { mimeType: { contains: 'image' } },
@@ -305,11 +366,12 @@ export const TextImageBlock: Block = {
     {
       name: 'imageSide',
       type: 'radio',
+      label: 'Afbeeldingspositie',
       defaultValue: 'right',
       required: true,
       options: [
-        { label: 'Left', value: 'left' },
-        { label: 'Right', value: 'right' },
+        { label: 'Links', value: 'left' },
+        { label: 'Rechts', value: 'right' },
       ],
       admin: { layout: 'horizontal' },
     },

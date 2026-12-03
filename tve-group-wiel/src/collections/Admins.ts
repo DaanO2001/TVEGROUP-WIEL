@@ -4,6 +4,10 @@ const isPayloadAdmin: Access = ({ req }) => req.user?.collection === 'admins'
 
 export const Admins: CollectionConfig = {
   slug: 'admins',
+  labels: {
+    singular: 'Beheerder',
+    plural: 'Beheerders',
+  },
   access: {
     create: isPayloadAdmin,
     delete: isPayloadAdmin,

@@ -6,15 +6,15 @@ import type { TextFieldClientProps } from 'payload'
 import './ObjectPositionField.css'
 
 const POSITION_PRESETS = [
-  { label: 'Top left', value: 'left top' },
-  { label: 'Top center', value: 'center top' },
-  { label: 'Top right', value: 'right top' },
-  { label: 'Center left', value: 'left center' },
-  { label: 'Center', value: 'center' },
-  { label: 'Center right', value: 'right center' },
-  { label: 'Bottom left', value: 'left bottom' },
-  { label: 'Bottom center', value: 'center bottom' },
-  { label: 'Bottom right', value: 'right bottom' },
+  { label: 'Linksboven', value: 'left top' },
+  { label: 'Midden boven', value: 'center top' },
+  { label: 'Rechtsboven', value: 'right top' },
+  { label: 'Midden links', value: 'left center' },
+  { label: 'Midden', value: 'center' },
+  { label: 'Midden rechts', value: 'right center' },
+  { label: 'Linksonder', value: 'left bottom' },
+  { label: 'Midden onder', value: 'center bottom' },
+  { label: 'Rechtsonder', value: 'right bottom' },
 ] as const
 
 export function ObjectPositionField({
@@ -33,7 +33,7 @@ export function ObjectPositionField({
     <div className="object-position-field">
       <FieldLabel label={field.label} path={path} required={field.required} />
       <div className="object-position-control">
-        <div aria-label="Image focus point" className="position-grid" role="group">
+        <div aria-label="Focuspunt van afbeelding" className="position-grid" role="group">
           {POSITION_PRESETS.map((preset) => (
             <button
               aria-label={preset.label}
@@ -50,7 +50,7 @@ export function ObjectPositionField({
         </div>
         <div className="position-input-wrap">
           <input
-            aria-label="Custom object position"
+            aria-label="Aangepaste afbeeldingspositie"
             disabled={isDisabled}
             list={`${path}-suggestions`}
             onChange={(event) => setValue(event.target.value)}
@@ -64,8 +64,8 @@ export function ObjectPositionField({
                 {preset.label}
               </option>
             ))}
-            <option value="43% center">43% horizontally, centered vertically</option>
-            <option value="50% 30%">Centered horizontally, 30% from the top</option>
+            <option value="43% center">43% horizontaal, verticaal gecentreerd</option>
+            <option value="50% 30%">Horizontaal gecentreerd, 30% vanaf boven</option>
           </datalist>
           <small>Kies een ankerpunt of voer zelf percentages in.</small>
         </div>

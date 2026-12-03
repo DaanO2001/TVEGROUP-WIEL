@@ -7,11 +7,11 @@ export const HOMEPAGE_CACHE_TAG = 'homepage'
 
 export const Homepage: GlobalConfig = {
   slug: 'homepage',
-  label: 'Homepage',
+  label: 'Startpagina',
   admin: {
-    group: 'Website',
+    group: 'Website-inhoud',
     description:
-      'Build the homepage from independent blocks. Drag blocks and cards to change their order.',
+      'Stel de startpagina samen met losse blokken. Sleep blokken en kaarten om de volgorde te wijzigen.',
   },
   access: {
     read: ({ req }) => {
@@ -42,9 +42,10 @@ export const Homepage: GlobalConfig = {
       name: 'layout',
       type: 'blocks',
       blocks: homepageBlocks,
+      label: 'Pagina-indeling',
       labels: {
-        singular: 'Page block',
-        plural: 'Page blocks',
+        singular: 'Blok',
+        plural: 'Blokken',
       },
     },
   ],

@@ -51,12 +51,12 @@ export function BrandColorPresetField({
             className={`brand-color-dot ${selectedOption ? '' : 'brand-color-dot--custom'}`}
             style={selectedOption ? { background: selectedOption.color } : undefined}
           />
-          <span>{selectedOption?.label ?? 'Custom color'}</span>
+          <span>{selectedOption?.label ?? 'Aangepaste kleur'}</span>
           <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 18 18" width="18">
             <path d="m5 7 4 4 4-4" stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" />
           </svg>
         </summary>
-        <div aria-label="Company color" className="brand-color-options">
+        <div aria-label="Bedrijfskleur" className="brand-color-options">
           {COMPANY_COLOR_OPTIONS.filter((option) => option.value !== value).map((option) => (
             <button
               disabled={disabled}
@@ -83,12 +83,12 @@ export function BrandColorPresetField({
               type="button"
             >
               <span aria-hidden="true" className="brand-color-dot brand-color-dot--custom" />
-              <span>Custom color</span>
+              <span>Aangepaste kleur</span>
               {!value || value === 'custom' ? <span aria-hidden="true">✓</span> : null}
             </button>
             <label className="inline-color-picker">
               <input
-                aria-label="Choose custom color"
+                aria-label="Kies een aangepaste kleur"
                 disabled={disabled || colorDisabled}
                 onChange={(event) => {
                   setColorValue(event.target.value.toUpperCase())

@@ -6,6 +6,10 @@ import { HOMEPAGE_CACHE_TAG } from '@/globals/Homepage'
 
 export const Media: CollectionConfig = {
   slug: 'media',
+  labels: {
+    singular: 'Mediabestand',
+    plural: 'Mediabestanden',
+  },
   access: {
     read: () => true,
   },
@@ -32,6 +36,7 @@ export const Media: CollectionConfig = {
       name: 'alt',
       type: 'text',
       required: true,
+      label: 'Alternatieve tekst',
     },
     createFolderField({ relationTo: 'folders' }),
     createTagField({ relationTo: 'tags' }),
