@@ -11,11 +11,23 @@ import { Media } from './collections/Media'
 import { Folders } from './collections/Folders'
 import { Tags } from './collections/Tags'
 import { Homepage } from './globals/Homepage'
+import { supabaseRootCertificate } from './lib/supabase-ca'
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)
 
 const databaseURL = process.env.DATABASE_URL
+const connectionURL = databaseURL ? new URL(databaseURL) : undefined
+const supabaseTLS = connectionURL?.hostname.endsWith('.pooler.supabase.com')
+  ? { ca: supabaseRootCertificate, rejectUnauthorized: true }
+  : undefined
+
+if (connectionURL && supabaseTLS) {
+  // node-postgres replaces the explicit SSL options when the URL has an SSL mode.
+  connectionURL.searchParams.delete('sslmode')
+  connectionURL.searchParams.delete('ssl')
+}
+
 const secret = process.env.PAYLOAD_SECRET
 const blobToken = process.env.BLOB_READ_WRITE_TOKEN
 
@@ -36,7 +48,8 @@ export default buildConfig({
     disableCreateDatabase: true,
     migrationDir: path.join(dirname, 'migrations'),
     pool: {
-      connectionString: databaseURL,
+      connectionString: supabaseTLS ? connectionURL?.toString() : databaseURL,
+      ssl: supabaseTLS,
       connectionTimeoutMillis: 10_000,
       idleTimeoutMillis: 10_000,
       max: 2,
