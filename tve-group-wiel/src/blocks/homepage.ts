@@ -349,3 +349,11 @@ export const homepageBlocks = [
   ProjectsBlock,
   TextImageBlock,
 ]
+
+export const pageLayoutField: Field = {
+  name: 'layout',
+  type: 'blocks',
+  blocks: homepageBlocks,
+  label: 'Pagina-indeling',
+  labels: { singular: 'Blok', plural: 'Blokken' },
+}

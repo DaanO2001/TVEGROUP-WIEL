@@ -181,17 +181,24 @@ export function HomepageRenderer({
   backToWheel?: boolean
 }) {
   const blocks = homepage.layout ?? []
+  const hasHeader = blocks.some((block) =>
+    block.blockType === 'presentationHeader' && block.enabled !== false,
+  )
+  const returnLink = backToWheel && !hasHeader ? (
+    <SmartLink className="section-link" href="/rad">← Terug naar het rad</SmartLink>
+  ) : null
 
   if (!blocks.length) {
     return (
       <main className="page-shell empty-homepage">
-        <p>De homepage heeft nog geen blokken. Voeg ze toe via Payload Admin.</p>
+        {returnLink}
       </main>
     )
   }
 
   return (
     <main className="page-shell">
+      {returnLink}
       {blocks.map((block, index) => (
         <div className="homepage-block" key={block.id ?? `${block.blockType}-${index}`}>
           {renderBlock(block, backToWheel)}

@@ -1,20 +1,16 @@
 export const WHEEL_HOMEPAGE_PATH = '/rad/startpagina'
 
 export const defaultWheelItems = [
-  { label: 'Printproducties', slug: 'printproducties' },
-  { label: 'Bedrijfskleding', slug: 'bedrijfskleding' },
-  { label: 'Winkelinrichting', slug: 'winkelinrichting' },
-  { label: 'Beeldcreatie', slug: 'beeldcreatie' },
-  { label: 'Fleetmarking', slug: 'fleetmarking' },
-  { label: 'Conceptontwikkeling', slug: 'conceptontwikkeling' },
-  { label: 'Drukwerk', slug: 'drukwerk' },
-  { label: 'Lichtreclame', slug: 'lichtreclame' },
-  { label: 'Online', slug: 'online' },
-].map(({ label, slug }) => ({
-  label,
-  destination: slug === 'online' ? ('homepage' as const) : ('link' as const),
-  url: slug === 'online' ? undefined : `https://presentatie.guyiday.com/#/d/${slug}/0`,
-}))
+  'Printproducties',
+  'Bedrijfskleding',
+  'Winkelinrichting',
+  'Beeldcreatie',
+  'Fleetmarking',
+  'Conceptontwikkeling',
+  'Drukwerk',
+  'Lichtreclame',
+  'Online',
+].map((label) => ({ label, destination: label === 'Online' ? ('homepage' as const) : undefined }))
 
 export function getWheelLink(value?: string | null) {
   const href = value?.trim()

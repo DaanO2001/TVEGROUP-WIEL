@@ -160,6 +160,7 @@ export interface Config {
     media: Media;
     folders: Folder;
     tags: Tag;
+    pages: Page;
     'payload-kv': PayloadKv;
     'payload-locked-documents': PayloadLockedDocument;
     'payload-preferences': PayloadPreference;
@@ -172,6 +173,7 @@ export interface Config {
     media: MediaSelect<false> | MediaSelect<true>;
     folders: FoldersSelect<false> | FoldersSelect<true>;
     tags: TagsSelect<false> | TagsSelect<true>;
+    pages: PagesSelect<false> | PagesSelect<true>;
     'payload-kv': PayloadKvSelect<false> | PayloadKvSelect<true>;
     'payload-locked-documents': PayloadLockedDocumentsSelect<false> | PayloadLockedDocumentsSelect<true>;
     'payload-preferences': PayloadPreferencesSelect<false> | PayloadPreferencesSelect<true>;
@@ -357,6 +359,163 @@ export interface Tag {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "pages".
+ */
+export interface Page {
+  id: number;
+  title?: string | null;
+  layout?: (PresentationHeaderBlock | IntroBlock | ExpertiseBlock | ProjectsBlock | TextImageBlock)[] | null;
+  createdBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedAt: string;
+  createdAt: string;
+  _status?: ('draft' | 'published') | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PresentationHeaderBlock".
+ */
+export interface PresentationHeaderBlock {
+  enabled?: boolean | null;
+  backLabel?: string | null;
+  backURL?: string | null;
+  logo?: (number | null) | Media;
+  descriptor?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'presentationHeader';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "IntroBlock".
+ */
+export interface IntroBlock {
+  enabled?: boolean | null;
+  eyebrow?: string | null;
+  heading?: string | null;
+  body?: string | null;
+  image?: (number | null) | Media;
+  linkLabel?: string | null;
+  /**
+   * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
+   */
+  linkURL?: string | null;
+  openInNewTab?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'intro';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ExpertiseBlock".
+ */
+export interface ExpertiseBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  initiallyActive?: number | null;
+  hint?: string | null;
+  items?:
+    | {
+        title?: string | null;
+        compactTitle?: string | null;
+        description?: string | null;
+        image?: (number | null) | Media;
+        objectPosition?: string | null;
+        accentColor?: string | null;
+        /**
+         * Kies een bedrijfskleur of stel hieronder een aangepaste kleur in.
+         */
+        accentColorPreset?:
+          | (
+              | 'licht-reclame'
+              | 'xieoe'
+              | 'reclamespecialisten'
+              | 'bergslot-tve-sport'
+              | 'tve-reclameproducties'
+              | 'forty-five'
+              | 'expocare'
+              | 'guyiday'
+              | 'van-doren'
+              | 'custom'
+            )
+          | null;
+        linkLabel?: string | null;
+        /**
+         * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
+         */
+        linkURL?: string | null;
+        openInNewTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'expertise';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProjectsBlock".
+ */
+export interface ProjectsBlock {
+  enabled?: boolean | null;
+  heading?: string | null;
+  items?:
+    | {
+        title?: string | null;
+        image?: (number | null) | Media;
+        visualStyle?: ('cover' | 'deviceGreen' | 'deviceGold') | null;
+        interactionType?: ('modal' | 'link') | null;
+        modalContentType?: ('image' | 'video') | null;
+        /**
+         * Optioneel. Als dit veld leeg is, wordt de voorbeeldafbeelding gebruikt.
+         */
+        modalImage?: (number | null) | Media;
+        /**
+         * Optioneel. Deze video wordt in plaats van de afbeelding getoond.
+         */
+        modalVideo?: (number | null) | Media;
+        linkLabel?: string | null;
+        /**
+         * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
+         */
+        linkURL?: string | null;
+        openInNewTab?: boolean | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'projects';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TextImageBlock".
+ */
+export interface TextImageBlock {
+  enabled?: boolean | null;
+  eyebrow?: string | null;
+  heading?: string | null;
+  body?: string | null;
+  image?: (number | null) | Media;
+  imageSide?: ('left' | 'right') | null;
+  linkLabel?: string | null;
+  /**
+   * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
+   */
+  linkURL?: string | null;
+  openInNewTab?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'textImage';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "payload-kv".
  */
 export interface PayloadKv {
@@ -394,6 +553,10 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'tags';
         value: number | Tag;
+      } | null)
+    | ({
+        relationTo: 'pages';
+        value: number | Page;
       } | null);
   globalSlug?: string | null;
   user: {
@@ -558,250 +721,10 @@ export interface TagsSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-kv_select".
+ * via the `definition` "pages_select".
  */
-export interface PayloadKvSelect<T extends boolean = true> {
-  key?: T;
-  data?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-locked-documents_select".
- */
-export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
-  document?: T;
-  globalSlug?: T;
-  user?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-preferences_select".
- */
-export interface PayloadPreferencesSelect<T extends boolean = true> {
-  user?: T;
-  key?: T;
-  value?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-migrations_select".
- */
-export interface PayloadMigrationsSelect<T extends boolean = true> {
-  name?: T;
-  batch?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "payload-llm-instructions_select".
- */
-export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
-  id?: T;
-  entitySlug?: T;
+export interface PagesSelect<T extends boolean = true> {
   title?: T;
-  entityType?: T;
-  additionalInstructions?: T;
-  systemInstructions?: T;
-  createdBy?: T;
-  updatedBy?: T;
-  updatedAt?: T;
-  createdAt?: T;
-}
-/**
- * Stel de startpagina samen met losse blokken. Sleep blokken en kaarten om de volgorde te wijzigen.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "homepage".
- */
-export interface Homepage {
-  id: number;
-  layout?: (PresentationHeaderBlock | IntroBlock | ExpertiseBlock | ProjectsBlock | TextImageBlock)[] | null;
-  createdBy?: {
-    relationTo: 'admins';
-    value: number | Admin;
-  } | null;
-  updatedBy?: {
-    relationTo: 'admins';
-    value: number | Admin;
-  } | null;
-  _status?: ('draft' | 'published') | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "PresentationHeaderBlock".
- */
-export interface PresentationHeaderBlock {
-  enabled?: boolean | null;
-  backLabel?: string | null;
-  backURL?: string | null;
-  logo?: (number | null) | Media;
-  descriptor?: string | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'presentationHeader';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "IntroBlock".
- */
-export interface IntroBlock {
-  enabled?: boolean | null;
-  eyebrow?: string | null;
-  heading?: string | null;
-  body?: string | null;
-  image?: (number | null) | Media;
-  linkLabel?: string | null;
-  /**
-   * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
-   */
-  linkURL?: string | null;
-  openInNewTab?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'intro';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ExpertiseBlock".
- */
-export interface ExpertiseBlock {
-  enabled?: boolean | null;
-  heading?: string | null;
-  initiallyActive?: number | null;
-  hint?: string | null;
-  items?:
-    | {
-        title?: string | null;
-        compactTitle?: string | null;
-        description?: string | null;
-        image?: (number | null) | Media;
-        objectPosition?: string | null;
-        accentColor?: string | null;
-        /**
-         * Kies een bedrijfskleur of stel hieronder een aangepaste kleur in.
-         */
-        accentColorPreset?:
-          | (
-              | 'licht-reclame'
-              | 'xieoe'
-              | 'reclamespecialisten'
-              | 'bergslot-tve-sport'
-              | 'tve-reclameproducties'
-              | 'forty-five'
-              | 'expocare'
-              | 'guyiday'
-              | 'van-doren'
-              | 'custom'
-            )
-          | null;
-        linkLabel?: string | null;
-        /**
-         * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
-         */
-        linkURL?: string | null;
-        openInNewTab?: boolean | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'expertise';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ProjectsBlock".
- */
-export interface ProjectsBlock {
-  enabled?: boolean | null;
-  heading?: string | null;
-  items?:
-    | {
-        title?: string | null;
-        image?: (number | null) | Media;
-        visualStyle?: ('cover' | 'deviceGreen' | 'deviceGold') | null;
-        interactionType?: ('modal' | 'link') | null;
-        modalContentType?: ('image' | 'video') | null;
-        /**
-         * Optioneel. Als dit veld leeg is, wordt de voorbeeldafbeelding gebruikt.
-         */
-        modalImage?: (number | null) | Media;
-        /**
-         * Optioneel. Deze video wordt in plaats van de afbeelding getoond.
-         */
-        modalVideo?: (number | null) | Media;
-        linkLabel?: string | null;
-        /**
-         * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
-         */
-        linkURL?: string | null;
-        openInNewTab?: boolean | null;
-        id?: string | null;
-      }[]
-    | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'projects';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TextImageBlock".
- */
-export interface TextImageBlock {
-  enabled?: boolean | null;
-  eyebrow?: string | null;
-  heading?: string | null;
-  body?: string | null;
-  image?: (number | null) | Media;
-  imageSide?: ('left' | 'right') | null;
-  linkLabel?: string | null;
-  /**
-   * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
-   */
-  linkURL?: string | null;
-  openInNewTab?: boolean | null;
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'textImage';
-}
-/**
- * Bewerk de woorden op het rad, sleep ze in de juiste volgorde en kies waar elk woord naartoe gaat.
- *
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "rad".
- */
-export interface Rad {
-  id: number;
-  items?:
-    | {
-        label?: string | null;
-        destination?: ('homepage' | 'link') | null;
-        url?: string | null;
-        id?: string | null;
-      }[]
-    | null;
-  createdBy?: {
-    relationTo: 'admins';
-    value: number | Admin;
-  } | null;
-  updatedBy?: {
-    relationTo: 'admins';
-    value: number | Admin;
-  } | null;
-  updatedAt?: string | null;
-  createdAt?: string | null;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "homepage_select".
- */
-export interface HomepageSelect<T extends boolean = true> {
   layout?:
     | T
     | {
@@ -813,10 +736,9 @@ export interface HomepageSelect<T extends boolean = true> {
       };
   createdBy?: T;
   updatedBy?: T;
-  _status?: T;
   updatedAt?: T;
   createdAt?: T;
-  globalType?: T;
+  _status?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -918,6 +840,132 @@ export interface TextImageBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-kv_select".
+ */
+export interface PayloadKvSelect<T extends boolean = true> {
+  key?: T;
+  data?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-locked-documents_select".
+ */
+export interface PayloadLockedDocumentsSelect<T extends boolean = true> {
+  document?: T;
+  globalSlug?: T;
+  user?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-preferences_select".
+ */
+export interface PayloadPreferencesSelect<T extends boolean = true> {
+  user?: T;
+  key?: T;
+  value?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-migrations_select".
+ */
+export interface PayloadMigrationsSelect<T extends boolean = true> {
+  name?: T;
+  batch?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "payload-llm-instructions_select".
+ */
+export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
+  id?: T;
+  entitySlug?: T;
+  title?: T;
+  entityType?: T;
+  additionalInstructions?: T;
+  systemInstructions?: T;
+  createdBy?: T;
+  updatedBy?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * Stel de startpagina samen met losse blokken. Sleep blokken en kaarten om de volgorde te wijzigen.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage".
+ */
+export interface Homepage {
+  id: number;
+  layout?: (PresentationHeaderBlock | IntroBlock | ExpertiseBlock | ProjectsBlock | TextImageBlock)[] | null;
+  createdBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  _status?: ('draft' | 'published') | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * Bewerk de woorden op het rad, sleep ze in de juiste volgorde en kies waar elk woord naartoe gaat.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "rad".
+ */
+export interface Rad {
+  id: number;
+  items?:
+    | {
+        label?: string | null;
+        destination?: ('homepage' | 'page' | 'link') | null;
+        page?: (number | null) | Page;
+        url?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  createdBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedBy?: {
+    relationTo: 'admins';
+    value: number | Admin;
+  } | null;
+  updatedAt?: string | null;
+  createdAt?: string | null;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "homepage_select".
+ */
+export interface HomepageSelect<T extends boolean = true> {
+  layout?:
+    | T
+    | {
+        presentationHeader?: T | PresentationHeaderBlockSelect<T>;
+        intro?: T | IntroBlockSelect<T>;
+        expertise?: T | ExpertiseBlockSelect<T>;
+        projects?: T | ProjectsBlockSelect<T>;
+        textImage?: T | TextImageBlockSelect<T>;
+      };
+  createdBy?: T;
+  updatedBy?: T;
+  _status?: T;
+  updatedAt?: T;
+  createdAt?: T;
+  globalType?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "rad_select".
  */
 export interface RadSelect<T extends boolean = true> {
@@ -926,6 +974,7 @@ export interface RadSelect<T extends boolean = true> {
     | {
         label?: T;
         destination?: T;
+        page?: T;
         url?: T;
         id?: T;
       };
@@ -962,7 +1011,7 @@ export interface CollectionsWidget {
 export interface CollectionQueryWidget {
   data?: {
     title?: string | null;
-    relatedCollection: 'admins' | 'media' | 'folders' | 'tags';
+    relatedCollection: 'admins' | 'media' | 'folders' | 'tags' | 'pages';
     where?:
       | {
           [k: string]: unknown;
@@ -984,7 +1033,7 @@ export interface CollectionQueryWidget {
  */
 export interface ActivityWidget {
   data?: {
-    excludedCollections?: ('admins' | 'media' | 'folders' | 'tags')[] | null;
+    excludedCollections?: ('admins' | 'media' | 'folders' | 'tags' | 'pages')[] | null;
   };
   width: 'small' | 'medium' | 'large' | 'x-large' | 'full';
 }

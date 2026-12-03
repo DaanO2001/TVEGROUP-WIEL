@@ -9,6 +9,7 @@ import { buildConfig } from 'payload'
 import { Admins } from './collections/Admins'
 import { Media } from './collections/Media'
 import { Folders } from './collections/Folders'
+import { Pages } from './collections/Pages'
 import { Tags } from './collections/Tags'
 import { Homepage } from './globals/Homepage'
 import { Wheel } from './globals/Wheel'
@@ -93,7 +94,7 @@ export default buildConfig({
     fallbackLanguage: 'nl',
     supportedLanguages: { nl: adminLanguage },
   },
-  collections: [Admins, Media, Folders, Tags],
+  collections: [Admins, Media, Folders, Tags, Pages],
   globals: [Homepage, Wheel],
   typescript: {
     outputFile: path.resolve(dirname, 'payload-types.ts'),

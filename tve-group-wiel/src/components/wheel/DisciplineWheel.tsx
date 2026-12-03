@@ -6,8 +6,6 @@ import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 
 type WheelItem = { label: string; href?: string }
 
-const PRESENTATION_URL = 'https://presentatie.guyiday.com/'
-
 export function DisciplineWheel({ items }: { items: WheelItem[] }) {
   const router = useRouter()
   const [position, setPosition] = useState(0)
@@ -47,26 +45,6 @@ export function DisciplineWheel({ items }: { items: WheelItem[] }) {
 
   return (
     <main className="discipline-wheel" aria-label="Rad met TVE-disciplines">
-      <a
-        className="discipline-wheel-return"
-        href={PRESENTATION_URL}
-        onClick={(event) => {
-          if (
-            !document.referrer ||
-            new URL(document.referrer).origin === window.location.origin ||
-            event.metaKey ||
-            event.ctrlKey ||
-            event.shiftKey ||
-            event.altKey
-          ) {
-            return
-          }
-          event.preventDefault()
-          window.history.back()
-        }}
-      >
-        ← Terug naar presentatie
-      </a>
       {selectedItem ? (
         <>
           <section

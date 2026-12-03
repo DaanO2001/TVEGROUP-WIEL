@@ -29,8 +29,17 @@ export const Wheel: GlobalConfig = {
           label: 'Bestemming',
           options: [
             { label: 'Startpagina uit Payload', value: 'homepage' },
-            { label: 'Andere pagina', value: 'link' },
+            { label: 'Pagina uit Payload', value: 'page' },
+            { label: 'Link naar een URL', value: 'link' },
           ],
+        },
+        {
+          name: 'page',
+          type: 'relationship',
+          relationTo: 'pages',
+          label: 'Pagina',
+          filterOptions: { _status: { equals: 'published' } },
+          admin: { condition: (_, siblingData) => siblingData?.destination === 'page' },
         },
         {
           name: 'url',

@@ -1,18 +1,5 @@
-import { connection } from 'next/server'
+import { redirect } from 'next/navigation'
 
-import { HomepageRenderer } from '@/components/homepage/HomepageRenderer'
-import { PreviewContentRefresh } from '@/components/homepage/PreviewContentRefresh'
-import type { HomepageData } from '@/components/homepage/types'
-import { getHomepage } from '@/lib/homepage'
-
-export default async function HomePage() {
-  await connection()
-  const homepage = await getHomepage()
-
-  return (
-    <>
-      <HomepageRenderer homepage={homepage as HomepageData} />
-      <PreviewContentRefresh />
-    </>
-  )
+export default function HomePage() {
+  redirect('/rad')
 }

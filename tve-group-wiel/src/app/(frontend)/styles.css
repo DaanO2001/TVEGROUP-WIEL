@@ -951,17 +951,10 @@ a.expertise-link:focus-visible .expertise-arrow {
   color: #fff;
 }
 
-.discipline-wheel-return,
 .discipline-wheel-controls {
   position: absolute;
   z-index: 1;
   max-width: calc(100% - 32px);
-}
-
-.discipline-wheel-return {
-  top: max(16px, env(safe-area-inset-top));
-  left: max(16px, env(safe-area-inset-left));
-  padding: 8px 12px;
 }
 
 .discipline-wheel-stage {
