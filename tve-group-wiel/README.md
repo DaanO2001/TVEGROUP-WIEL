@@ -23,13 +23,13 @@ Op Vercel gebruiken de build en de site de Supabase Transaction pooler op poort 
 
 ## Blokken bewerken
 
-Ga naar **`/admin` → Website → Homepage**. Voeg bestaande bloktypen toe, sleep ze in de juiste volgorde en pas teksten, afbeeldingen en links per blok aan. Upload beelden en video's via **Media**. Klik op **Publish** om de wijzigingen op de site zichtbaar te maken. Concepten blijven in het CMS. Voor publicaties en mediawijzigingen is geen nieuwe Vercel-deploy nodig.
+Ga naar **`/admin` → Website-inhoud → Pagina’s**. Open een pagina, voeg blokken toe, sleep ze in de juiste volgorde en pas teksten, afbeeldingen en links per blok aan. Upload beelden en video's via **Media**. Klik op **Publiceer wijzigingen** om de wijzigingen zichtbaar te maken. Concepten blijven in het CMS.
 
 De nieuwe database begint leeg. De Figma Make-ZIP bevat het schema en de code. De ingevulde blokken en uploads uit Figma kun je via het bestaande CMS terughalen en in het nieuwe CMS invoeren. Upload de bestanden in Media en selecteer ze daarna in de bijbehorende blokken.
 
 ## Rad en pagina’s
 
-De tool opent met het rad. Maak in **`/admin` → Website-inhoud → Pagina’s** een pagina aan met dezelfde blokken als de bestaande **Startpagina** en publiceer die. Open **Rad**, kies bij het gewenste woord **Pagina uit Payload** en selecteer de pagina. Bij **Startpagina uit Payload** gebruik je de bestaande `homepage`, standaard gekoppeld aan **Online**. Vanuit elke CMS-pagina kun je terug naar het rad.
+De tool opent met het rad. Maak en publiceer een pagina via **`/admin` → Website-inhoud → Pagina’s**. Open **Rad**, kies bij het gewenste woord **Pagina uit Payload** en selecteer de pagina. De oorspronkelijke **Startpagina** staat ook onder **Pagina’s**. De bestaande gekoppelde radwoorden openen die pagina. Vanuit elke CMS-pagina kun je terug naar het rad.
 
 ## Lokaal draaien of de eerste beheerder aanmaken
 

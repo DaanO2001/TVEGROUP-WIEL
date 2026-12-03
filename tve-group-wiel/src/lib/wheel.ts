@@ -1,4 +1,4 @@
-export const WHEEL_HOMEPAGE_PATH = '/rad/startpagina'
+export const LEGACY_HOMEPAGE_KEY = 'homepage'
 
 export const defaultWheelItems = [
   'Printproducties',
@@ -10,7 +10,7 @@ export const defaultWheelItems = [
   'Drukwerk',
   'Lichtreclame',
   'Online',
-].map((label) => ({ label, destination: label === 'Online' ? ('homepage' as const) : undefined }))
+].map((label) => ({ label }))
 
 export function getWheelLink(value?: string | null) {
   const href = value?.trim()

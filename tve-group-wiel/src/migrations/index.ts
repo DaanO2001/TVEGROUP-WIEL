@@ -1,6 +1,7 @@
 import * as migration_20261203_084224_initial_payload from './20261203_084224_initial_payload';
 import * as migration_20261203_130356_rad from './20261203_130356_rad';
 import * as migration_20261203_132605_pagina_koppelingen from './20261203_132605_pagina_koppelingen';
+import * as migration_20261203_134024_startpagina_naar_paginas from './20261203_134024_startpagina_naar_paginas';
 
 export const migrations = [
   {
@@ -16,6 +17,11 @@ export const migrations = [
   {
     up: migration_20261203_132605_pagina_koppelingen.up,
     down: migration_20261203_132605_pagina_koppelingen.down,
-    name: '20261203_132605_pagina_koppelingen'
+    name: '20261203_132605_pagina_koppelingen',
+  },
+  {
+    up: migration_20261203_134024_startpagina_naar_paginas.up,
+    down: migration_20261203_134024_startpagina_naar_paginas.down,
+    name: '20261203_134024_startpagina_naar_paginas'
   },
 ];

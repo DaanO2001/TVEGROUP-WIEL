@@ -28,7 +28,6 @@ export const Wheel: GlobalConfig = {
           type: 'select',
           label: 'Bestemming',
           options: [
-            { label: 'Startpagina uit Payload', value: 'homepage' },
             { label: 'Pagina uit Payload', value: 'page' },
             { label: 'Link naar een URL', value: 'link' },
           ],

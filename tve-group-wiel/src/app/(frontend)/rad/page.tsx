@@ -4,7 +4,7 @@ import { getPayload } from 'payload'
 
 import config from '@payload-config'
 import { DisciplineWheel } from '@/components/wheel/DisciplineWheel'
-import { defaultWheelItems, getWheelLink, WHEEL_HOMEPAGE_PATH } from '@/lib/wheel'
+import { defaultWheelItems, getWheelLink } from '@/lib/wheel'
 import type { Rad } from '@/payload-types'
 
 export const metadata: Metadata = { title: 'TVE Group Wiel – Rad' }
@@ -38,15 +38,13 @@ export default async function WheelPage() {
     if (!label) return []
 
     const href =
-      item.destination === 'homepage'
-        ? WHEEL_HOMEPAGE_PATH
-        : item.destination === 'link'
-          ? getWheelLink(item.url)
-          : item.destination === 'page' &&
-              typeof item.page === 'number' &&
-              publishedIDs.has(item.page)
-            ? `/pagina/${item.page}`
-            : undefined
+      item.destination === 'link'
+        ? getWheelLink(item.url)
+        : item.destination === 'page' &&
+            typeof item.page === 'number' &&
+            publishedIDs.has(item.page)
+          ? `/pagina/${item.page}`
+          : undefined
     return [{ label, href }]
   })
 

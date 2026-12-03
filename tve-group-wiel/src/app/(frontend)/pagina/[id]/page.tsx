@@ -6,6 +6,7 @@ import { cache } from 'react'
 
 import config from '@payload-config'
 import { HomepageRenderer } from '@/components/homepage/HomepageRenderer'
+import { PreviewContentRefresh } from '@/components/homepage/PreviewContentRefresh'
 import type { HomepageData } from '@/components/homepage/types'
 
 const findPage = cache(async (id: string) => {
@@ -33,5 +34,10 @@ export default async function CmsPage({ params }: Props) {
   const page = await findPage((await params).id)
   if (!page) notFound()
 
-  return <HomepageRenderer backToWheel homepage={page as HomepageData} />
+  return (
+    <>
+      <HomepageRenderer backToWheel homepage={page as HomepageData} />
+      <PreviewContentRefresh />
+    </>
+  )
 }

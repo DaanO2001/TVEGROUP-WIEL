@@ -20,5 +20,15 @@ export const Pages: CollectionConfig = {
     readVersions: isAdmin,
   },
   versions: { drafts: { autosave: true } },
-  fields: [{ name: 'title', type: 'text', label: 'Paginatitel' }, pageLayoutField],
+  fields: [
+    { name: 'title', type: 'text', label: 'Paginatitel' },
+    {
+      name: 'legacyKey',
+      type: 'text',
+      unique: true,
+      admin: { hidden: true },
+      hooks: { beforeDuplicate: [() => null] },
+    },
+    pageLayoutField,
+  ],
 }

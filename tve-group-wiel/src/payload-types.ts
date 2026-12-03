@@ -364,6 +364,7 @@ export interface Tag {
 export interface Page {
   id: number;
   title?: string | null;
+  legacyKey?: string | null;
   layout?: (PresentationHeaderBlock | IntroBlock | ExpertiseBlock | ProjectsBlock | TextImageBlock)[] | null;
   createdBy?: {
     relationTo: 'admins';
@@ -725,6 +726,7 @@ export interface TagsSelect<T extends boolean = true> {
  */
 export interface PagesSelect<T extends boolean = true> {
   title?: T;
+  legacyKey?: T;
   layout?:
     | T
     | {
@@ -895,8 +897,6 @@ export interface PayloadLlmInstructionsSelect<T extends boolean = true> {
   createdAt?: T;
 }
 /**
- * Stel de startpagina samen met losse blokken. Sleep blokken en kaarten om de volgorde te wijzigen.
- *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "homepage".
  */
@@ -926,7 +926,7 @@ export interface Rad {
   items?:
     | {
         label?: string | null;
-        destination?: ('homepage' | 'page' | 'link') | null;
+        destination?: ('page' | 'link') | null;
         page?: (number | null) | Page;
         url?: string | null;
         id?: string | null;
