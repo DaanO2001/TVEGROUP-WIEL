@@ -6,7 +6,6 @@ export type CMSMedia = {
   height?: number | null
   mimeType?: string | null
   filename?: string | null
-  updatedAt?: string | null
 }
 
 export type CMSLink = {

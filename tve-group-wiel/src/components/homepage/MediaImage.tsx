@@ -26,11 +26,7 @@ export function MediaImage({
 }) {
   if (!isMedia(media) || !media.url) return null
 
-  const src =
-    media.updatedAt && media.url.startsWith('/api/media/file/')
-      ? `${media.url}${media.url.includes('?') ? '&' : '?'}v=${encodeURIComponent(media.updatedAt)}`
-      : media.url
-  const imageProps = { alt: media.alt ?? '', className, loading, preload, sizes, src, style }
+  const imageProps = { alt: media.alt ?? '', className, loading, preload, sizes, src: media.url, style }
 
   if (fill) {
     return <Image {...imageProps} fill />
