@@ -1,0 +1,33 @@
+import Link from 'next/link'
+import type { ReactNode } from 'react'
+
+export function SmartLink({
+  children,
+  className,
+  href,
+  newTab,
+}: {
+  children: ReactNode
+  className?: string
+  href?: string | null
+  newTab?: boolean | null
+}) {
+  if (!href) return <>{children}</>
+
+  const external = /^(https?:)?\/\//.test(href)
+  const props = newTab ? { rel: 'noreferrer', target: '_blank' } : {}
+
+  if (external) {
+    return (
+      <a className={className} href={href} {...props}>
+        {children}
+      </a>
+    )
+  }
+
+  return (
+    <Link className={className} href={href} {...props}>
+      {children}
+    </Link>
+  )
+}
