@@ -307,21 +307,38 @@
 
 .expertise-link {
   display: flex;
+  max-width: 100%;
   align-items: center;
   gap: 16px;
+  color: inherit;
   font-family: 'Cairo:SemiBold', sans-serif;
   font-size: 17px;
   font-weight: 600;
   line-height: 26px;
+  text-decoration: none;
 }
 
-.expertise-link i,
-.expertise-compact i {
+.expertise-link > span:first-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.expertise-detail > a.expertise-link {
+  visibility: hidden;
+}
+
+.is-active .expertise-detail > a.expertise-link {
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.expertise-arrow {
   display: grid;
   width: 44px;
   height: 44px;
   place-items: center;
   flex: 0 0 auto;
+  background: var(--accent-color);
   font-family: 'Inter:Regular', sans-serif;
   font-size: 24px;
   font-style: normal;
@@ -343,14 +360,6 @@
 .is-active .expertise-compact {
   opacity: 0;
   pointer-events: none;
-}
-
-.scroll-hint {
-  align-self: flex-end;
-  margin-top: -12px;
-  color: rgba(224, 229, 240, 0.7);
-  font-family: 'Cairo:Regular', sans-serif;
-  font-size: 14px;
 }
 
 .projects-section {
@@ -719,8 +728,9 @@
     font-size: 14px;
   }
 
-  .scroll-hint {
-    display: none;
+  .expertise-card .expertise-detail > a.expertise-link {
+    visibility: visible;
+    pointer-events: auto;
   }
 
   .projects-section {
@@ -823,20 +833,6 @@
 .expertise-compact {
   z-index: 3;
   pointer-events: none;
-}
-
-.is-active .expertise-detail {
-  pointer-events: auto;
-}
-
-.expertise-link {
-  color: inherit;
-  text-decoration: none;
-}
-
-.expertise-link i,
-.expertise-compact i {
-  background: var(--accent-color);
 }
 
 .section-link {

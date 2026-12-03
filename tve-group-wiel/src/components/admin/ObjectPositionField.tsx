@@ -1,6 +1,6 @@
 'use client'
 
-import { FieldDescription, FieldError, FieldLabel, useField } from '@payloadcms/ui'
+import { FieldError, useField } from '@payloadcms/ui'
 import type { TextFieldClientProps } from 'payload'
 
 import './ObjectPositionField.css'
@@ -26,18 +26,21 @@ export function ObjectPositionField({
     potentiallyStalePath: pathFromProps,
   })
   const isDisabled = Boolean(readOnly || disabled)
-  const description =
-    typeof field.admin?.description === 'string' ? field.admin.description : undefined
+  const label = typeof field.label === 'string' ? field.label : 'Afbeeldingspositie'
+  const position = value || 'center'
+  const selectedPosition = POSITION_PRESETS.find((preset) => preset.value === position)
 
   return (
     <div className="object-position-field">
-      <FieldLabel label={field.label} path={path} required={field.required} />
-      <div className="object-position-control">
-        <div aria-label="Focuspunt van afbeelding" className="position-grid" role="group">
+      <details>
+        <summary>
+          {label} · {selectedPosition?.label ?? 'Aangepast'}
+        </summary>
+        <div aria-label={label} className="position-grid" role="group">
           {POSITION_PRESETS.map((preset) => (
             <button
               aria-label={preset.label}
-              aria-pressed={value === preset.value}
+              aria-pressed={position === preset.value}
               disabled={isDisabled}
               key={preset.value}
               onClick={() => setValue(preset.value)}
@@ -48,29 +51,7 @@ export function ObjectPositionField({
             </button>
           ))}
         </div>
-        <div className="position-input-wrap">
-          <input
-            aria-label="Aangepaste afbeeldingspositie"
-            disabled={isDisabled}
-            list={`${path}-suggestions`}
-            onChange={(event) => setValue(event.target.value)}
-            placeholder="Bijv. 43% center"
-            type="text"
-            value={value ?? ''}
-          />
-          <datalist id={`${path}-suggestions`}>
-            {POSITION_PRESETS.map((preset) => (
-              <option key={preset.value} value={preset.value}>
-                {preset.label}
-              </option>
-            ))}
-            <option value="43% center">43% horizontaal, verticaal gecentreerd</option>
-            <option value="50% 30%">Horizontaal gecentreerd, 30% vanaf boven</option>
-          </datalist>
-          <small>Kies een ankerpunt of voer zelf percentages in.</small>
-        </div>
-      </div>
-      {description ? <FieldDescription description={description} path={path} /> : null}
+      </details>
       <FieldError message={errorMessage} path={path} showError={showError} />
     </div>
   )

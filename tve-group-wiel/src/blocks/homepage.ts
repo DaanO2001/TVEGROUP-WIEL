@@ -141,7 +141,7 @@ export const ExpertiseBlock: Block = {
         },
       ],
     },
-    { name: 'hint', type: 'text', label: 'Hulptekst' },
+    { name: 'hint', type: 'text', admin: { hidden: true } },
     {
       name: 'items',
       type: 'array',
@@ -149,23 +149,8 @@ export const ExpertiseBlock: Block = {
       labels: { singular: 'Expertisekaart', plural: 'Expertisekaarten' },
       admin: { initCollapsed: true },
       fields: [
-        {
-          type: 'row',
-          fields: [
-            {
-              name: 'title',
-              type: 'text',
-              label: 'Titel',
-              admin: { width: '50%' },
-            },
-            {
-              name: 'compactTitle',
-              type: 'text',
-              label: 'Korte titel',
-              admin: { width: '50%' },
-            },
-          ],
-        },
+        { name: 'title', type: 'text', label: 'Titel' },
+        { name: 'compactTitle', type: 'text', admin: { hidden: true } },
         {
           name: 'description',
           type: 'textarea',
@@ -177,6 +162,17 @@ export const ExpertiseBlock: Block = {
           label: 'Afbeelding',
           relationTo: 'media',
           filterOptions: { mimeType: { contains: 'image' } },
+        },
+        {
+          name: 'objectPosition',
+          type: 'text',
+          label: 'Afbeeldingspositie',
+          defaultValue: 'center',
+          admin: {
+            components: {
+              Field: '@/components/admin/ObjectPositionField#ObjectPositionField',
+            },
+          },
         },
         {
           type: 'row',
@@ -208,18 +204,6 @@ export const ExpertiseBlock: Block = {
                   Field: '@/components/admin/BrandColorField#BrandColorPresetField',
                 },
                 description: 'Kies een bedrijfskleur of stel hieronder een aangepaste kleur in.',
-                width: '50%',
-              },
-            },
-            {
-              name: 'objectPosition',
-              type: 'text',
-              defaultValue: 'center',
-              admin: {
-                components: {
-                  Field: '@/components/admin/ObjectPositionField#ObjectPositionField',
-                },
-                description: 'Bepaalt welk deel van de afbeelding zichtbaar blijft bij het bijsnijden.',
                 width: '50%',
               },
             },

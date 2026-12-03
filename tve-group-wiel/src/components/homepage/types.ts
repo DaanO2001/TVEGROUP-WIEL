@@ -50,7 +50,6 @@ export type ExpertiseBlock = {
   blockType: 'expertise'
   enabled?: boolean | null
   heading?: string | null
-  hint?: string | null
   initiallyActive?: number | null
   items?: ExpertiseItem[] | null
 }

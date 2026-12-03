@@ -57,6 +57,14 @@ export function ExpertiseGallery({
           item.accentColor ||
           '#EA6611'
         const accentStyle = { '--accent-color': accentColor } as CSSProperties
+        const linkContent = item.linkLabel ? (
+          <>
+            <span>{item.linkLabel}</span>
+            <span aria-hidden="true" className="expertise-arrow">
+              →
+            </span>
+          </>
+        ) : null
 
         return (
           <article
@@ -77,25 +85,29 @@ export function ExpertiseGallery({
               media={item.image}
               priority={active}
               sizes={active ? '(max-width: 759px) 84vw, 50vw' : '(max-width: 759px) 84vw, 25vw'}
+              style={{ objectPosition: item.objectPosition || 'center' }}
             />
             <span className="card-shade" />
             <span className="expertise-detail">
               {title ? <strong>{title}</strong> : null}
               {item.description ? <span>{item.description}</span> : null}
-              {item.linkLabel && item.linkURL ? (
+              {linkContent && item.linkURL ? (
                 <SmartLink
                   className="expertise-link"
                   href={item.linkURL}
                   newTab={item.openInNewTab}
                 >
-                  {item.linkLabel}
-                  <i>→</i>
+                  {linkContent}
                 </SmartLink>
+              ) : linkContent ? (
+                <span className="expertise-link">{linkContent}</span>
               ) : null}
             </span>
             <span className="expertise-compact">
-              {title ? <strong>{item.compactTitle || title}</strong> : null}
-              <i>→</i>
+              {title ? <strong>{title}</strong> : null}
+              <span aria-hidden="true" className="expertise-arrow">
+                →
+              </span>
             </span>
           </article>
         )

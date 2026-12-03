@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import type { CSSProperties } from 'react'
 
 import type { CMSMedia } from './types'
 
@@ -12,12 +13,14 @@ export function MediaImage({
   fill = false,
   priority = false,
   sizes,
+  style,
 }: {
   media?: CMSMedia | string | number | null
   className?: string
   fill?: boolean
   priority?: boolean
   sizes?: string
+  style?: CSSProperties
 }) {
   if (!isMedia(media) || !media.url) return null
 
@@ -30,6 +33,7 @@ export function MediaImage({
         priority={priority}
         sizes={sizes}
         src={media.url}
+        style={style}
       />
     )
   }
@@ -41,6 +45,7 @@ export function MediaImage({
       height={media.height ?? 900}
       priority={priority}
       src={media.url}
+      style={style}
       width={media.width ?? 1600}
     />
   )

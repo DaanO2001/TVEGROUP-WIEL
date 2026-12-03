@@ -133,9 +133,9 @@ function renderBlock(block: HomepageBlock) {
           item.compactTitle ||
           item.description ||
           isMedia(item.image) ||
-          (item.linkLabel && item.linkURL),
+          item.linkLabel,
       )
-      if (!block.heading && !block.hint && !items.length) return null
+      if (!block.heading && !items.length) return null
       const headingId = block.heading && block.id ? `heading-${block.id}` : undefined
       return (
         <section className="expertise-section" aria-labelledby={headingId}>
@@ -143,7 +143,6 @@ function renderBlock(block: HomepageBlock) {
           {items.length ? (
             <ExpertiseGallery initiallyActive={block.initiallyActive} items={items} />
           ) : null}
-          {block.hint ? <p className="scroll-hint">{block.hint}</p> : null}
         </section>
       )
     }
