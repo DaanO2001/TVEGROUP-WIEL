@@ -23,12 +23,8 @@ const supabaseTLS = connectionURL?.hostname.endsWith('.pooler.supabase.com')
   : undefined
 
 if (connectionURL && supabaseTLS) {
-  if (
-    process.env.VERCEL === '1' &&
-    process.env.PAYLOAD_USE_SESSION_POOL !== '1' &&
-    (!connectionURL.port || connectionURL.port === '5432')
-  ) {
-    // Vercel functions share database connections through the transaction pooler.
+  if (process.env.VERCEL === '1' && (!connectionURL.port || connectionURL.port === '5432')) {
+    // Vercel builds and functions share connections through the transaction pooler.
     connectionURL.port = '6543'
   }
 

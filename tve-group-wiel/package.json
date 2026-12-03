@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "test -f src/payload.config.ts || { echo \"Run the build from the project directory containing src/payload.config.ts.\" >&2; exit 1; }; if [ \"$VERCEL\" = \"1\" ]; then PAYLOAD_USE_SESSION_POOL=1 pnpm payload migrate || exit 1; fi; PAYLOAD_CONFIG_PATH=src/payload.config.ts payload build",
+    "build": "test -f src/payload.config.ts || { echo \"Run the build from the project directory containing src/payload.config.ts.\" >&2; exit 1; }; if [ \"$VERCEL\" = \"1\" ]; then pnpm payload migrate || exit 1; fi; PAYLOAD_CONFIG_PATH=src/payload.config.ts payload build",
     "start": "next start",
     "format": "oxfmt",
     "generate:importmap": "pnpm payload generate:importmap",

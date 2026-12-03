@@ -19,7 +19,7 @@ De site draait op Next.js met een zelfstandige Payload CMS-installatie. De homep
 
 6. Deploy opnieuw nadat de variabelen zijn opgeslagen. Beperk tijdens de eerste installatie de toegang met Vercel Deployment Protection, of maak de eerste beheerder lokaal aan zoals hieronder beschreven. Op een lege database toont Payload een formulier waarmee de eerste bezoeker van `/admin` een beheerder kan registreren.
 
-Met de Supabase Session pooler-URI op poort 5432 gebruikt de Vercel-build die verbinding voor migraties. De functies die de site en Payload bedienen gebruiken op dezelfde host de Transaction pooler op poort 6543.
+Op Vercel gebruiken de build en de site de Supabase Transaction pooler op poort 6543. Een ingestelde Supabase Session pooler-URI op poort 5432 wordt op Vercel automatisch omgezet naar poort 6543 op dezelfde host. Buiten Vercel gebruikt Payload de opgegeven poort.
 
 ## Blokken bewerken
 
