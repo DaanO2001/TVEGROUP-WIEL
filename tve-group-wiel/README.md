@@ -4,8 +4,8 @@ De site draait op Next.js met een zelfstandige Payload CMS-installatie. De homep
 
 ## Deployen
 
-1. Pak de ZIP uit. Open de hoofdmap van de GitHub-repository `TVEGROUP-WIEL` op de branch die Vercel bouwt. Kies **Add file → Upload files** en sleep de uitgepakte map `TVE GROUP WIEL` als geheel naar het uploadvak. De uploadlijst moet onder meer `TVE GROUP WIEL/src/payload.config.ts` tonen. Kies daarna **Commit changes**.
-2. Kies in Vercel **Next.js** en gebruik `TVE GROUP WIEL` als **Root Directory**. De build draait via `pnpm run build` op Node.js 26. Laat de Output Directory op de standaardwaarde staan.
+1. Open je Vercel-project en controleer of GitHub-repository `TVEGROUP-WIEL` gekoppeld is aan branch `main`.
+2. Kies in Vercel **Next.js** en gebruik `tve-group-wiel` als **Root Directory**. De build draait via `pnpm run build` op Node.js 26. Laat de Output Directory op de standaardwaarde staan.
 3. Maak een Supabase-project aan voor deze site. Open het project en kies **Connect → Session pooler** (poort 5432). Kopieer de PostgreSQL-URI en vervang de wachtwoordplaceholder door je databasewachtwoord. Gebruik URL-codering voor speciale tekens in het wachtwoord. Voeg `?sslmode=require` toe als de URI nog geen queryparameters heeft, of `&sslmode=require` als die er al wel zijn. De Vercel-build past de Payload-migraties toe in het schema `payload`.
 4. Maak in Vercel Storage een **Public Blob**-store aan en verbind die met je project. Bestanden in Media zijn bedoeld voor gebruik op de publieke site.
 5. Voeg onder **Settings → Environment Variables** de volgende waarden toe voor Production. Gebruik voor Preview een aparte database en Blob-store als je preview-deployments gebruikt.
