@@ -4,6 +4,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const nextConfig: NextConfig = {
+  images: {
+    minimumCacheTTL: 86_400,
+  },
   turbopack: {
     root: path.dirname(fileURLToPath(import.meta.url)),
   },

@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties } from 'react'
+import { useCallback, useEffect, useRef, useState, type CSSProperties } from 'react'
 
 import { COMPANY_COLORS } from '@/lib/company-colors'
 
@@ -17,40 +17,45 @@ export function ExpertiseGallery({
 }) {
   const safeInitial = Math.max(0, Math.min(items.length - 1, initiallyActive ?? 0))
   const [activeItem, setActiveItem] = useState(safeInitial)
+  const activeIndex = useRef(safeInitial)
   const galleryRef = useRef<HTMLDivElement>(null)
-  const wheelLock = useRef(false)
+
+  const selectCard = useCallback((index: number) => {
+    activeIndex.current = index
+    setActiveItem(index)
+  }, [])
 
   useEffect(() => {
     const gallery = galleryRef.current
     if (!gallery) return
 
+    let lastChange = -Infinity
     const onWheel = (event: WheelEvent) => {
-      if (window.innerWidth < 760 || wheelLock.current) return
+      if (window.innerWidth < 760 || event.ctrlKey) return
       const direction = Math.sign(
         Math.abs(event.deltaY) > Math.abs(event.deltaX) ? event.deltaY : event.deltaX,
       )
       if (!direction) return
 
-      setActiveItem((current) => {
-        const next = Math.max(0, Math.min(items.length - 1, current + direction))
-        if (next === current) return current
-        event.preventDefault()
-        wheelLock.current = true
-        window.setTimeout(() => {
-          wheelLock.current = false
-        }, 520)
-        return next
-      })
+      const current = Math.min(activeIndex.current, items.length - 1)
+      const next = current + direction
+      if (next < 0 || next >= items.length) return
+
+      event.preventDefault()
+      if (event.timeStamp - lastChange < 450) return
+
+      lastChange = event.timeStamp
+      selectCard(next)
     }
 
     gallery.addEventListener('wheel', onWheel, { passive: false })
     return () => gallery.removeEventListener('wheel', onWheel)
-  }, [items.length])
+  }, [items.length, selectCard])
 
   return (
     <div className="expertise-gallery" ref={galleryRef}>
       {items.map((item, index) => {
-        const active = activeItem === index
+        const active = Math.min(activeItem, items.length - 1) === index
         const title = item.title || item.compactTitle
         const accentColor =
           (item.accentColorPreset && COMPANY_COLORS[item.accentColorPreset]) ||
@@ -76,14 +81,13 @@ export function ExpertiseGallery({
               aria-label={`Bekijk ${title || `expertisekaart ${index + 1}`}`}
               aria-pressed={active}
               className="expertise-card-trigger"
-              onClick={() => setActiveItem(index)}
+              onClick={() => selectCard(index)}
               type="button"
             />
             <MediaImage
               className="expertise-image"
               fill
               media={item.image}
-              priority={active}
               sizes={active ? '(max-width: 759px) 84vw, 50vw' : '(max-width: 759px) 84vw, 25vw'}
               style={{ objectPosition: item.objectPosition || 'center' }}
             />
@@ -103,7 +107,7 @@ export function ExpertiseGallery({
                 <span className="expertise-link">{linkContent}</span>
               ) : null}
             </span>
-            <span className="expertise-compact">
+            <span aria-hidden="true" className="expertise-compact">
               {title ? <strong>{title}</strong> : null}
               <span aria-hidden="true" className="expertise-arrow">
                 →

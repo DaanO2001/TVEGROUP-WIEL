@@ -36,7 +36,7 @@ export function ObjectPositionField({
         <summary>
           {label} · {selectedPosition?.label ?? 'Aangepast'}
         </summary>
-        <div aria-label={label} className="position-grid" role="group">
+        <div aria-label={label} className="object-position-grid" role="group">
           {POSITION_PRESETS.map((preset) => (
             <button
               aria-label={preset.label}
@@ -46,9 +46,7 @@ export function ObjectPositionField({
               onClick={() => setValue(preset.value)}
               title={preset.label}
               type="button"
-            >
-              <span />
-            </button>
+            />
           ))}
         </div>
       </details>

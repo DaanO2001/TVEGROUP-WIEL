@@ -11,41 +11,35 @@ export function MediaImage({
   media,
   className,
   fill = false,
-  priority = false,
+  loading,
+  preload = false,
   sizes,
   style,
 }: {
   media?: CMSMedia | string | number | null
   className?: string
   fill?: boolean
-  priority?: boolean
+  loading?: 'eager' | 'lazy'
+  preload?: boolean
   sizes?: string
   style?: CSSProperties
 }) {
   if (!isMedia(media) || !media.url) return null
 
+  const src =
+    media.updatedAt && media.url.startsWith('/api/media/file/')
+      ? `${media.url}${media.url.includes('?') ? '&' : '?'}v=${encodeURIComponent(media.updatedAt)}`
+      : media.url
+  const imageProps = { alt: media.alt ?? '', className, loading, preload, sizes, src, style }
+
   if (fill) {
-    return (
-      <Image
-        alt={media.alt ?? ''}
-        className={className}
-        fill
-        priority={priority}
-        sizes={sizes}
-        src={media.url}
-        style={style}
-      />
-    )
+    return <Image {...imageProps} fill />
   }
 
   return (
     <Image
-      alt={media.alt ?? ''}
-      className={className}
+      {...imageProps}
       height={media.height ?? 900}
-      priority={priority}
-      src={media.url}
-      style={style}
       width={media.width ?? 1600}
     />
   )

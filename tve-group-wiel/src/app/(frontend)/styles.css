@@ -202,6 +202,7 @@
 }
 
 .expertise-gallery {
+  --expertise-expand: 460ms cubic-bezier(0.22, 1, 0.36, 1);
   display: flex;
   width: 100%;
   height: 440px;
@@ -210,7 +211,6 @@
 
 .expertise-card {
   position: relative;
-  width: 23%;
   min-width: 0;
   height: 440px;
   flex: 1 1 0;
@@ -218,14 +218,11 @@
   background: #18213d;
   color: #fff;
   text-align: left;
-  transition:
-    flex 520ms cubic-bezier(0.22, 1, 0.36, 1),
-    width 520ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: flex-grow var(--expertise-expand);
 }
 
 .expertise-card.is-active {
-  width: 51%;
-  flex: 2.22 1 0;
+  flex-grow: 2.22;
 }
 
 .expertise-image,
@@ -238,15 +235,11 @@
 
 .expertise-image {
   object-fit: cover;
-  filter: blur(2.5px);
-  transform: scale(1.025);
-  transition:
-    filter 420ms ease,
-    transform 520ms ease;
+  transform: scale(1.045);
+  transition: transform var(--expertise-expand);
 }
 
 .expertise-card.is-active .expertise-image {
-  filter: none;
   transform: scale(1);
 }
 
@@ -258,6 +251,19 @@
     rgba(13, 22, 49, 0.86) 58%,
     rgba(13, 22, 49, 0.99) 100%
   );
+}
+
+.card-shade::after {
+  position: absolute;
+  inset: 0;
+  background: #0d1631;
+  opacity: 0.24;
+  transition: opacity 300ms ease;
+  content: '';
+}
+
+.is-active .card-shade::after {
+  opacity: 0;
 }
 
 .expertise-detail,
@@ -274,16 +280,33 @@
   bottom: 32px;
   gap: 16px;
   opacity: 0;
-  transform: translateY(18px);
+  transform: translateY(10px);
   pointer-events: none;
   transition:
-    opacity 220ms ease 80ms,
-    transform 420ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+    opacity 140ms ease,
+    transform 230ms ease;
 }
 
 .is-active .expertise-detail {
   opacity: 1;
   transform: translateY(0);
+  transition-delay: 105ms;
+  transition-duration: 250ms, 320ms;
+}
+
+@media (min-width: 760px) {
+  .expertise-detail > .expertise-link {
+    opacity: 0;
+    transform: translateY(6px);
+    transition: opacity 140ms ease, transform 180ms ease;
+  }
+
+  .is-active .expertise-detail > .expertise-link {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: 160ms;
+    transition-duration: 220ms;
+  }
 }
 
 .expertise-detail > strong,
@@ -343,13 +366,20 @@
   font-size: 24px;
   font-style: normal;
   font-weight: 400;
+  transition: transform 180ms ease;
+}
+
+a.expertise-link:hover .expertise-arrow,
+a.expertise-link:focus-visible .expertise-arrow {
+  transform: translateX(4px);
 }
 
 .expertise-compact {
   bottom: 32px;
   gap: 18px;
   opacity: 1;
-  transition: opacity 160ms ease;
+  transform: translateY(0);
+  transition: opacity 200ms ease 75ms, transform 230ms ease 75ms;
 }
 
 .expertise-compact strong {
@@ -359,6 +389,8 @@
 
 .is-active .expertise-compact {
   opacity: 0;
+  transform: translateY(6px);
+  transition-delay: 0ms;
   pointer-events: none;
 }
 
@@ -695,13 +727,17 @@
   }
 
   .expertise-card .expertise-image {
-    filter: none;
     transform: none;
+  }
+
+  .expertise-card .card-shade::after {
+    opacity: 0;
   }
 
   .expertise-card .expertise-detail {
     opacity: 1;
     transform: none;
+    transition: none;
   }
 
   .expertise-card .expertise-compact {
@@ -793,6 +829,7 @@
     scroll-behavior: auto !important;
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
 

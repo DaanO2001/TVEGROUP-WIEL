@@ -8,43 +8,55 @@
   cursor: pointer;
 }
 
-.position-grid {
+.object-position-field .object-position-grid {
   display: grid;
   width: fit-content;
   grid-template-columns: repeat(3, 40px);
-  grid-auto-rows: 40px;
+  grid-template-rows: repeat(3, 40px);
   gap: 3px;
   margin-top: 6px;
   padding: 6px;
-  border: 1px solid var(--theme-elevation-200);
-  border-radius: var(--style-radius-s);
-  background: var(--theme-elevation-50);
+  border: 1px solid var(--theme-elevation-400, #777);
+  border-radius: 6px;
+  color: var(--theme-text, inherit);
 }
 
-.position-grid button {
+.object-position-field .object-position-grid button {
   display: grid;
+  width: 40px;
+  height: 40px;
   place-items: center;
-  border: 0;
-  border-radius: 3px;
+  padding: 0;
+  border: 1px solid var(--theme-elevation-300, #888);
+  border-radius: 4px;
   background: transparent;
+  color: inherit;
   cursor: pointer;
 }
 
-.position-grid button:hover,
-.position-grid button[aria-pressed='true'] {
-  background: var(--theme-elevation-200);
+.object-position-field .object-position-grid button:hover {
+  background: var(--theme-elevation-150, #8884);
 }
 
-.position-grid button span {
-  width: 7px;
-  height: 7px;
-  border: 1px solid var(--theme-elevation-500);
-  border-radius: 999px;
-  background: var(--theme-elevation-0);
+.object-position-field .object-position-grid button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
 }
 
-.position-grid button[aria-pressed='true'] span {
-  border-color: var(--theme-success-500);
-  background: var(--theme-success-500);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--theme-success-500) 22%, transparent);
+.object-position-field .object-position-grid button::after {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentColor;
+  content: '';
+}
+
+.object-position-field .object-position-grid button[aria-pressed='true'] {
+  border-color: currentColor;
+  background: var(--theme-elevation-200, #8885);
+}
+
+.object-position-field .object-position-grid button[aria-pressed='true']::after {
+  outline: 1px solid currentColor;
+  outline-offset: 3px;
 }

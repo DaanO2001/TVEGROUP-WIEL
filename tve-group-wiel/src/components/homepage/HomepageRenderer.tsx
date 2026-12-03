@@ -24,7 +24,12 @@ function PresentationHeader({ block }: { block: PresentationHeaderBlock }) {
           className="tve-logo-link"
           href={block.backURL}
         >
-          <MediaImage className="tve-logo" media={block.logo} priority />
+          <MediaImage
+            className="tve-logo"
+            loading="eager"
+            media={block.logo}
+            sizes="(max-width: 759px) 120px, 158px"
+          />
         </SmartLink>
       ) : null}
       {block.descriptor ? <RefreshPageButton>{block.descriptor}</RefreshPageButton> : null}
@@ -34,7 +39,12 @@ function PresentationHeader({ block }: { block: PresentationHeaderBlock }) {
 
 function Intro({ block }: { block: IntroBlock }) {
   const image = isMedia(block.image) ? (
-    <MediaImage className="hero-image" media={block.image} priority />
+    <MediaImage
+      className="hero-image"
+      media={block.image}
+      preload
+      sizes="(max-width: 759px) calc(100vw - 40px), (max-width: 980px) 36vw, (max-width: 1352px) 34vw, 460px"
+    />
   ) : null
   const hasLink = block.linkLabel && block.linkURL
   const hasCopy = block.eyebrow || block.heading || block.body || hasLink
