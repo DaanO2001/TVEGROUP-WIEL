@@ -559,59 +559,36 @@ a.expertise-link:focus-visible .expertise-arrow {
   object-fit: contain;
 }
 
-.project-modal-stage.has-video {
-  display: flex;
-  flex-direction: column;
-}
-
 .project-modal-video {
+  display: block;
   width: 100%;
-  min-height: 0;
-  flex: 1;
+  height: 100%;
   object-fit: contain;
-  cursor: pointer;
 }
 
-.video-controls {
-  display: flex;
-  min-height: 66px;
-  flex: none;
-  align-items: center;
-  padding: 8px 14px;
-  background: #06070b;
-}
-
-.video-controls button {
+.project-video-sound {
+  position: absolute;
+  inset-inline-end: 12px;
+  inset-block-end: 12px;
   display: grid;
-  width: 48px;
-  height: 42px;
+  width: 44px;
+  height: 44px;
   place-items: center;
-  flex: 0 0 auto;
+  border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 999px;
-  color: #f7f8fb;
+  background: rgba(8, 13, 28, 0.68);
+  color: #fff;
   cursor: pointer;
+  transition: background-color 180ms ease;
 }
 
-.video-controls button:hover {
-  background: rgba(255, 255, 255, 0.1);
+.project-video-sound:hover {
+  background: rgba(8, 13, 28, 0.9);
 }
 
-.video-controls input[type='range'] {
-  height: 3px;
-  min-width: 0;
-  flex: 1;
-  margin-inline: 12px;
-  accent-color: #1480c3;
-  cursor: pointer;
-}
-
-.video-controls > span {
-  min-width: 92px;
-  color: #b8b8bf;
-  font-family: 'Cairo:SemiBold', sans-serif;
-  font-size: 13px;
-  font-weight: 600;
-  text-align: right;
+.project-video-sound:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
 }
 
 @keyframes fade-in {
@@ -770,19 +747,6 @@ a.expertise-link:focus-visible .expertise-arrow {
 
   .project-card > strong {
     font-size: 21px;
-  }
-
-  .video-controls {
-    min-height: 58px;
-    padding-inline: 6px;
-  }
-
-  .video-controls button {
-    width: 38px;
-  }
-
-  .video-controls > span {
-    display: none;
   }
 }
 

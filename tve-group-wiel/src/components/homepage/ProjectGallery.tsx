@@ -6,19 +6,10 @@ import { isMedia, MediaImage } from './MediaImage'
 import { SmartLink } from './SmartLink'
 import type { CMSMedia, ProjectItem } from './types'
 
-function Icon({
-  name,
-}: {
-  name: 'back' | 'close' | 'forward' | 'mute' | 'pause' | 'play' | 'replay' | 'volume'
-}) {
+function Icon({ name }: { name: 'close' | 'mute' | 'volume' }) {
   const paths = {
-    back: <path d="M11 8 5 12l6 4V8Zm8 0-6 4 6 4V8Z" />,
     close: <path d="m6 6 12 12M18 6 6 18" />,
-    forward: <path d="m13 8 6 4-6 4V8ZM5 8l6 4-6 4V8Z" />,
     mute: <path d="m5 10 4-3v10l-4-3H2v-4h3Zm8-1 6 6m0-6-6 6" />,
-    pause: <path d="M8 6h3v12H8V6Zm5 0h3v12h-3V6Z" />,
-    play: <path d="m9 6 10 6-10 6V6Z" />,
-    replay: <path d="M6 8H2V4m1 4a9 9 0 1 1-1 7m5-3a5 5 0 1 0 2-4" />,
     volume: <path d="m5 10 4-3v10l-4-3H2v-4h3Zm8-1a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12" />,
   }
 
@@ -29,14 +20,6 @@ function Icon({
       </g>
     </svg>
   )
-}
-
-function formatTime(seconds: number) {
-  if (!Number.isFinite(seconds)) return '0:00'
-  const minutes = Math.floor(seconds / 60)
-  return `${minutes}:${Math.floor(seconds % 60)
-    .toString()
-    .padStart(2, '0')}`
 }
 
 function ProjectVisual({ project }: { project: ProjectItem }) {
@@ -76,89 +59,40 @@ function ProjectCard({ project, clickable = false }: { project: ProjectItem; cli
 
 function VideoPlayer({ media, poster }: { media: CMSMedia; poster?: CMSMedia }) {
   const videoRef = useRef<HTMLVideoElement>(null)
-  const [duration, setDuration] = useState(0)
-  const [currentTime, setCurrentTime] = useState(0)
-  const [playing, setPlaying] = useState(false)
-  const [muted, setMuted] = useState(false)
+  const [muted, setMuted] = useState(true)
 
-  const seek = (amount: number) => {
+  const toggleSound = () => {
     const video = videoRef.current
     if (!video) return
-    video.currentTime = Math.max(0, Math.min(video.duration || 0, video.currentTime + amount))
-  }
-
-  const togglePlayback = async () => {
-    const video = videoRef.current
-    if (!video) return
-    if (video.paused) await video.play()
-    else video.pause()
+    video.muted = !video.muted
+    setMuted(video.muted)
+    if (video.paused && !video.ended) {
+      void video.play().catch(() => undefined)
+    }
   }
 
   return (
     <>
       <video
+        autoPlay
         className="project-modal-video"
-        onClick={togglePlayback}
-        onDurationChange={(event) => setDuration(event.currentTarget.duration || 0)}
-        onEnded={() => setPlaying(false)}
-        onPause={() => setPlaying(false)}
-        onPlay={() => setPlaying(true)}
-        onTimeUpdate={(event) => setCurrentTime(event.currentTarget.currentTime)}
+        disablePictureInPicture
+        muted={muted}
         playsInline
         poster={poster?.url ?? undefined}
         ref={videoRef}
         src={media.url ?? undefined}
       />
-      <div className="video-controls" role="group" aria-label="Video controls">
-        <button
-          aria-label="Replay"
-          onClick={() => {
-            if (!videoRef.current) return
-            videoRef.current.currentTime = 0
-            void videoRef.current.play()
-          }}
-          type="button"
-        >
-          <Icon name="replay" />
-        </button>
-        <button aria-label="Back 10 seconds" onClick={() => seek(-10)} type="button">
-          <Icon name="back" />
-        </button>
-        <button aria-label={playing ? 'Pause' : 'Play'} onClick={togglePlayback} type="button">
-          <Icon name={playing ? 'pause' : 'play'} />
-        </button>
-        <button aria-label="Forward 10 seconds" onClick={() => seek(10)} type="button">
-          <Icon name="forward" />
-        </button>
-        <button
-          aria-label={muted ? 'Unmute' : 'Mute'}
-          onClick={() => {
-            const video = videoRef.current
-            if (!video) return
-            video.muted = !video.muted
-            setMuted(video.muted)
-          }}
-          type="button"
-        >
-          <Icon name={muted ? 'mute' : 'volume'} />
-        </button>
-        <input
-          aria-label="Video progress"
-          max={duration || 0}
-          min="0"
-          onChange={(event) => {
-            const nextTime = Number(event.target.value)
-            if (videoRef.current) videoRef.current.currentTime = nextTime
-            setCurrentTime(nextTime)
-          }}
-          step="0.1"
-          type="range"
-          value={Math.min(currentTime, duration || 0)}
-        />
-        <span>
-          {formatTime(currentTime)} / {formatTime(duration)}
-        </span>
-      </div>
+      <button
+        aria-label="Videogeluid"
+        aria-pressed={!muted}
+        className="project-video-sound"
+        onClick={toggleSound}
+        title={muted ? 'Geluid aanzetten' : 'Geluid dempen'}
+        type="button"
+      >
+        <Icon name={muted ? 'mute' : 'volume'} />
+      </button>
     </>
   )
 }
@@ -171,7 +105,6 @@ function ProjectModal({ onClose, project }: { onClose: () => void; project: Proj
   const poster = isMedia(modalImage) ? modalImage : undefined
   const configuredVideo = project.modalVideo
   const video = configuredVideo && isMedia(configuredVideo) ? configuredVideo : undefined
-  const showVideo = Boolean(video)
 
   useEffect(() => {
     const previousOverflow = document.body.style.overflow
@@ -205,9 +138,9 @@ function ProjectModal({ onClose, project }: { onClose: () => void; project: Proj
             <Icon name="close" />
           </button>
         </header>
-        <div className={`project-modal-stage ${showVideo ? 'has-video' : ''}`}>
-          {showVideo ? (
-            <VideoPlayer media={video!} poster={poster} />
+        <div className="project-modal-stage">
+          {video ? (
+            <VideoPlayer media={video} poster={poster} />
           ) : (
             <MediaImage
               fill
