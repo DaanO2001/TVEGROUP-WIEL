@@ -1,18 +1,18 @@
 # TVE Group Wiel op Vercel
 
-De site draait op Next.js met een zelfstandige Payload CMS-installatie. De homepageblokken en hun bewerkvelden staan in `src/blocks/homepage.ts`. Payload slaat de inhoud op in MongoDB en de geüploade bestanden in Vercel Blob.
+De site draait op Next.js met een zelfstandige Payload CMS-installatie. De homepageblokken en hun bewerkvelden staan in `src/blocks/homepage.ts`. Payload slaat de inhoud op in Supabase PostgreSQL en de geüploade bestanden in Vercel Blob.
 
 ## Deployen
 
 1. Pak de ZIP uit. Open de hoofdmap van de GitHub-repository `TVEGROUP-WIEL` op de branch die Vercel bouwt. Kies **Add file → Upload files** en sleep de uitgepakte map `TVE GROUP WIEL` als geheel naar het uploadvak. De uploadlijst moet onder meer `TVE GROUP WIEL/src/payload.config.ts` tonen. Kies daarna **Commit changes**.
 2. Kies in Vercel **Next.js** en gebruik `TVE GROUP WIEL` als **Root Directory**. De build draait via `pnpm run build` op Node.js 26. Laat de Output Directory op de standaardwaarde staan.
-3. Maak een MongoDB-database aan, bijvoorbeeld bij MongoDB Atlas. Geef de databasegebruiker lees- en schrijfrechten voor die database en zorg dat de database bereikbaar is vanuit de Vercel Functions. Gebruik de volledige verbindings-URI met de databasenaam in het pad.
+3. Maak een Supabase-project aan voor deze site. Open het project en kies **Connect → Session pooler** (poort 5432). Kopieer de PostgreSQL-URI en vervang de wachtwoordplaceholder door je databasewachtwoord. Gebruik URL-codering voor speciale tekens in het wachtwoord. Voeg `?sslmode=require` toe als de URI nog geen queryparameters heeft, of `&sslmode=require` als die er al wel zijn. De Vercel-build past de Payload-migraties toe in het schema `payload`.
 4. Maak in Vercel Storage een **Public Blob**-store aan en verbind die met je project. Bestanden in Media zijn bedoeld voor gebruik op de publieke site.
 5. Voeg onder **Settings → Environment Variables** de volgende waarden toe voor Production. Gebruik voor Preview een aparte database en Blob-store als je preview-deployments gebruikt.
 
 | Variabele | Waarde |
 | --- | --- |
-| `DATABASE_URL` | MongoDB-verbindings-URI, inclusief databasenaam |
+| `DATABASE_URL` | PostgreSQL-URI uit **Supabase → Connect → Session pooler** |
 | `PAYLOAD_SECRET` | Een vaste willekeurige sleutel. Genereer er een met `openssl rand -hex 32`. |
 | `BLOB_READ_WRITE_TOKEN` | Wordt toegevoegd wanneer je de Blob-store aan je project koppelt. |
 | `NEXT_PUBLIC_SITE_URL` | Optioneel. Het volledige productieadres, bijvoorbeeld `https://www.jouwdomein.nl`. |
@@ -28,7 +28,7 @@ De nieuwe database begint leeg. De Figma Make-ZIP bevat het schema en de code. D
 ## Lokaal draaien of de eerste beheerder aanmaken
 
 1. Gebruik Node.js 26 en pnpm 10. Kopieer `.env.example` naar `.env.local` en vul `DATABASE_URL` en `PAYLOAD_SECRET` in. Voor een lokale test zonder Blob worden uploads lokaal opgeslagen.
-2. Voer `pnpm install --frozen-lockfile` en daarna `pnpm dev` uit.
+2. Voer `pnpm install --frozen-lockfile`, `pnpm payload migrate` en daarna `pnpm dev` uit.
 3. Ga naar `http://localhost:3000/admin`. Voor de eerste productiebeheerder gebruik je tijdelijk de productiedatabase in je lokale configuratie en maak je alleen het account aan. Daarna kun je de productieomgeving deployen en breng je wijzigingen aan in het gehoste CMS.
 
-[Payload op Vercel](https://payloadcms.com/docs/production/deployment) · [Vercel Blob](https://vercel.com/docs/vercel-blob) · [MongoDB Atlas verbinden](https://www.mongodb.com/docs/atlas/connect-to-database-deployment/)
+[Payload op Vercel](https://payloadcms.com/docs/production/deployment) · [Vercel Blob](https://vercel.com/docs/vercel-blob) · [Supabase PostgreSQL verbinden](https://supabase.com/docs/guides/database/connecting-to-postgres)

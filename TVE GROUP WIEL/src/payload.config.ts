@@ -1,4 +1,4 @@
-import { mongooseAdapter } from '@payloadcms/db-mongodb'
+import { postgresAdapter } from '@payloadcms/db-postgres'
 import { lexicalEditor } from '@payloadcms/richtext-lexical'
 import { vercelBlobStorage } from '@payloadcms/storage-vercel-blob'
 import { sharpTransformer } from '@payloadcms/transformer-sharp'
@@ -32,8 +32,17 @@ if (process.env.VERCEL === '1') {
 }
 
 export default buildConfig({
-  db: mongooseAdapter({
-    url: databaseURL ?? '',
+  db: postgresAdapter({
+    disableCreateDatabase: true,
+    migrationDir: path.join(dirname, 'migrations'),
+    pool: {
+      connectionString: databaseURL,
+      connectionTimeoutMillis: 10_000,
+      idleTimeoutMillis: 10_000,
+      max: 2,
+    },
+    push: false,
+    schemaName: 'payload',
   }),
   editor: lexicalEditor(),
   secret: secret ?? '',

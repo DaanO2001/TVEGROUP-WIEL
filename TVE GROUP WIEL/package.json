@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "next dev",
-    "build": "test -f src/payload.config.ts || { echo \"Run the build from the project directory containing src/payload.config.ts.\" >&2; exit 1; }; PAYLOAD_CONFIG_PATH=src/payload.config.ts payload build",
+    "build": "test -f src/payload.config.ts || { echo \"Run the build from the project directory containing src/payload.config.ts.\" >&2; exit 1; }; if [ \"$VERCEL\" = \"1\" ]; then pnpm payload migrate || exit 1; fi; PAYLOAD_CONFIG_PATH=src/payload.config.ts payload build",
     "start": "next start",
     "format": "oxfmt",
     "generate:importmap": "pnpm payload generate:importmap",
@@ -13,7 +13,7 @@
     "payload": "PAYLOAD_CONFIG_PATH=src/payload.config.ts payload"
   },
   "dependencies": {
-    "@payloadcms/db-mongodb": "4.0.0-beta.11",
+    "@payloadcms/db-postgres": "4.0.0-beta.11",
     "@payloadcms/next": "4.0.0-beta.11",
     "@payloadcms/richtext-lexical": "4.0.0-beta.11",
     "@payloadcms/storage-vercel-blob": "4.0.0-beta.11",
