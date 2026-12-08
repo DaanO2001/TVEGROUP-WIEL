@@ -79,13 +79,14 @@ export function DisciplineWheel({
           '--wheel-background': visual.backgroundColor,
           '--wheel-background-image': visual.backgroundUrl
             ? `url("${visual.backgroundUrl}")`
-            : 'none',
+            : undefined,
           '--wheel-text': visual.textColor,
           '--wheel-text-muted': visual.mutedTextColor,
           '--wheel-radius': `clamp(150px, 28vw, ${visual.wheelRadius}px)`,
           '--wheel-label-size': `clamp(14px, 4.4vw, ${visual.labelSize}px)`,
           '--wheel-logo-width': `clamp(86px, 30vw, ${visual.logoWidth}px)`,
-          '--wheel-label-inset': visual.logoUrl ? '0%' : '46.6%',
+          // The letters in the bundled 209px-high logo end at pixel 172.
+          '--wheel-logo-baseline': visual.logoUrl ? '100%' : '82.3%',
         } as CSSProperties
       }
     >
@@ -156,7 +157,7 @@ export function DisciplineWheel({
                     tabIndex={index === selected ? 0 : -1}
                     type="button"
                   >
-                    /{item.label}
+                    <span>/{item.label}</span>
                   </button>
                 </div>
               ))}

@@ -941,6 +941,7 @@ a.expertise-link:focus-visible .expertise-arrow {
 .discipline-wheel {
   --brand-left: max(4vw, calc(50% - 360px));
   --brand-width: var(--wheel-logo-width, clamp(86px, 30vw, 340px));
+  --brand-gap: clamp(8px, 1vw, 16px);
   --label-size: var(--wheel-label-size, clamp(14px, 4.4vw, 60px));
   --label-radius: calc(var(--wheel-radius) + 3 * var(--label-size));
   position: relative;
@@ -983,8 +984,8 @@ a.expertise-link:focus-visible .expertise-arrow {
 
 .discipline-wheel-spokes {
   position: absolute;
-  top: calc(100% + var(--label-size));
-  left: calc(var(--label-radius) + var(--wheel-label-inset));
+  top: var(--wheel-logo-baseline);
+  left: calc(100% + var(--brand-gap) + var(--label-radius));
   transform: rotate(var(--rotation));
   transition: transform 480ms cubic-bezier(0.2, 0.8, 0.2, 1);
 }
@@ -1000,9 +1001,8 @@ a.expertise-link:focus-visible .expertise-arrow {
 .discipline-wheel-label {
   position: absolute;
   left: calc(-1 * var(--label-radius));
-  transform: translateY(-50%);
-  padding-inline: 0;
-  padding-block: 0.2em;
+  transform: translateY(calc(-100% + 0.15em));
+  padding: 0;
   color: var(--wheel-text-muted, rgba(255, 255, 255, 0.6));
   font-family: 'Barlow Condensed:SemiBold', sans-serif;
   font-size: var(--label-size);
@@ -1011,6 +1011,17 @@ a.expertise-link:focus-visible .expertise-arrow {
   text-transform: uppercase;
   white-space: nowrap;
   cursor: pointer;
+}
+
+@supports (text-box: trim-end cap alphabetic) {
+  .discipline-wheel-label {
+    transform: translateY(-100%);
+  }
+
+  .discipline-wheel-label > span {
+    display: block;
+    text-box: trim-end cap alphabetic;
+  }
 }
 
 .discipline-wheel-label[aria-current='true'],
