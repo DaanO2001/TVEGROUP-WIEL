@@ -1004,6 +1004,8 @@ a.expertise-link:focus-visible .expertise-arrow {
   transform: translateY(calc(-100% + 0.15em));
   padding: 0;
   color: var(--wheel-text-muted, rgba(255, 255, 255, 0.6));
+  filter: blur(0.65px);
+  transition: filter 220ms ease;
   font-family: 'Barlow Condensed:SemiBold', sans-serif;
   font-size: var(--label-size);
   font-weight: 600;
@@ -1025,12 +1027,15 @@ a.expertise-link:focus-visible .expertise-arrow {
 }
 
 .discipline-wheel-label[aria-current='true'],
-.discipline-wheel-label:hover {
+.discipline-wheel-label:hover,
+.discipline-wheel-label:focus-visible {
   color: var(--wheel-text, #fff);
+  filter: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .discipline-wheel-spokes {
+  .discipline-wheel-spokes,
+  .discipline-wheel-label {
     transition: none;
   }
 }

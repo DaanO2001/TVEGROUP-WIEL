@@ -63,11 +63,11 @@ export function DisciplineWheel({
 
     const x = event.clientX - start.x
     const y = event.clientY - start.y
-    const delta = Math.abs(y) >= Math.abs(x) ? y : x
+    const delta = Math.abs(y) >= Math.abs(x) ? y : -x
     if (Math.abs(delta) < 38) return
 
     lastSwipe.current = event.timeStamp
-    setPosition((previous) => previous - Math.sign(delta))
+    setPosition((previous) => previous + Math.sign(delta))
   }
 
   return (
