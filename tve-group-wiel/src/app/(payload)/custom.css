@@ -58,6 +58,66 @@
   border-inline-start: 3px solid var(--cms-accent);
 }
 
+.nav:has(.website-content-nav) #nav-group-Website-inhoud {
+  display: none;
+}
+
+.website-content-nav {
+  width: 100%;
+  padding: 18px 12px;
+  border-top: 1px solid var(--cms-border);
+}
+
+.website-content-nav h2 {
+  margin: 0 12px 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--color-text-secondary);
+}
+
+.website-content-nav .nav__link {
+  padding-inline: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.website-content-nav .nav__link::before {
+  inset-inline: 0;
+}
+
+.website-content-nav__rad {
+  border: 1px solid var(--cms-border);
+  border-radius: 9px;
+  background: var(--cms-raised);
+  font-weight: 650;
+}
+
+.website-content-nav__rad::before {
+  inset-block: 0;
+}
+
+.website-content-nav__pages {
+  margin-top: 14px;
+  padding-top: 6px;
+  border-top: 1px solid var(--cms-border);
+}
+
+.website-content-nav__overview {
+  font-weight: 650;
+}
+
+.website-content-nav__pages ul {
+  margin: 0 0 0 12px;
+  padding: 0 0 0 8px;
+  border-inline-start: 1px solid var(--cms-border);
+  list-style: none;
+}
+
+.website-content-nav__pages li > .nav__link {
+  min-height: 42px;
+  font-size: 14px;
+}
+
 .doc-header {
   padding-block: 18px 22px;
 }

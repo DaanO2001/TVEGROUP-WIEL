@@ -102,6 +102,7 @@ export default buildConfig({
   admin: {
     user: Admins.slug,
     constrainWidth: true,
+    components: { afterNavLinks: ['@/components/admin/WebsiteContentNav#WebsiteContentNav'] },
     dashboard: {
       widgets: [],
       defaultLayout: [
