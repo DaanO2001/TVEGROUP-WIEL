@@ -383,11 +383,11 @@ export interface Page {
  * via the `definition` "PresentationHeaderBlock".
  */
 export interface PresentationHeaderBlock {
+  logo?: (number | null) | Media;
+  descriptor?: string | null;
   enabled?: boolean | null;
   backLabel?: string | null;
   backURL?: string | null;
-  logo?: (number | null) | Media;
-  descriptor?: string | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'presentationHeader';
@@ -397,17 +397,14 @@ export interface PresentationHeaderBlock {
  * via the `definition` "IntroBlock".
  */
 export interface IntroBlock {
-  enabled?: boolean | null;
   eyebrow?: string | null;
   heading?: string | null;
   body?: string | null;
   image?: (number | null) | Media;
   linkLabel?: string | null;
-  /**
-   * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
-   */
   linkURL?: string | null;
   openInNewTab?: boolean | null;
+  enabled?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'intro';
@@ -417,9 +414,7 @@ export interface IntroBlock {
  * via the `definition` "ExpertiseBlock".
  */
 export interface ExpertiseBlock {
-  enabled?: boolean | null;
   heading?: string | null;
-  initiallyActive?: number | null;
   hint?: string | null;
   items?:
     | {
@@ -447,14 +442,16 @@ export interface ExpertiseBlock {
             )
           | null;
         linkLabel?: string | null;
-        /**
-         * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
-         */
         linkURL?: string | null;
         openInNewTab?: boolean | null;
         id?: string | null;
       }[]
     | null;
+  enabled?: boolean | null;
+  /**
+   * De eerste kaart heeft nummer 0.
+   */
+  initiallyActive?: number | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'expertise';
@@ -464,7 +461,6 @@ export interface ExpertiseBlock {
  * via the `definition` "ProjectsBlock".
  */
 export interface ProjectsBlock {
-  enabled?: boolean | null;
   heading?: string | null;
   items?:
     | {
@@ -482,14 +478,12 @@ export interface ProjectsBlock {
          */
         modalVideo?: (number | null) | Media;
         linkLabel?: string | null;
-        /**
-         * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
-         */
         linkURL?: string | null;
         openInNewTab?: boolean | null;
         id?: string | null;
       }[]
     | null;
+  enabled?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'projects';
@@ -499,18 +493,15 @@ export interface ProjectsBlock {
  * via the `definition` "TextImageBlock".
  */
 export interface TextImageBlock {
-  enabled?: boolean | null;
   eyebrow?: string | null;
   heading?: string | null;
   body?: string | null;
   image?: (number | null) | Media;
-  imageSide?: ('left' | 'right') | null;
   linkLabel?: string | null;
-  /**
-   * Gebruik een intern pad, zoals /contact, of een volledige externe URL.
-   */
   linkURL?: string | null;
   openInNewTab?: boolean | null;
+  enabled?: boolean | null;
+  imageSide?: ('left' | 'right') | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'textImage';
@@ -747,11 +738,11 @@ export interface PagesSelect<T extends boolean = true> {
  * via the `definition` "PresentationHeaderBlock_select".
  */
 export interface PresentationHeaderBlockSelect<T extends boolean = true> {
+  logo?: T;
+  descriptor?: T;
   enabled?: T;
   backLabel?: T;
   backURL?: T;
-  logo?: T;
-  descriptor?: T;
   id?: T;
   blockName?: T;
 }
@@ -760,7 +751,6 @@ export interface PresentationHeaderBlockSelect<T extends boolean = true> {
  * via the `definition` "IntroBlock_select".
  */
 export interface IntroBlockSelect<T extends boolean = true> {
-  enabled?: T;
   eyebrow?: T;
   heading?: T;
   body?: T;
@@ -768,6 +758,7 @@ export interface IntroBlockSelect<T extends boolean = true> {
   linkLabel?: T;
   linkURL?: T;
   openInNewTab?: T;
+  enabled?: T;
   id?: T;
   blockName?: T;
 }
@@ -776,9 +767,7 @@ export interface IntroBlockSelect<T extends boolean = true> {
  * via the `definition` "ExpertiseBlock_select".
  */
 export interface ExpertiseBlockSelect<T extends boolean = true> {
-  enabled?: T;
   heading?: T;
-  initiallyActive?: T;
   hint?: T;
   items?:
     | T
@@ -795,6 +784,8 @@ export interface ExpertiseBlockSelect<T extends boolean = true> {
         openInNewTab?: T;
         id?: T;
       };
+  enabled?: T;
+  initiallyActive?: T;
   id?: T;
   blockName?: T;
 }
@@ -803,7 +794,6 @@ export interface ExpertiseBlockSelect<T extends boolean = true> {
  * via the `definition` "ProjectsBlock_select".
  */
 export interface ProjectsBlockSelect<T extends boolean = true> {
-  enabled?: T;
   heading?: T;
   items?:
     | T
@@ -820,6 +810,7 @@ export interface ProjectsBlockSelect<T extends boolean = true> {
         openInNewTab?: T;
         id?: T;
       };
+  enabled?: T;
   id?: T;
   blockName?: T;
 }
@@ -828,15 +819,15 @@ export interface ProjectsBlockSelect<T extends boolean = true> {
  * via the `definition` "TextImageBlock_select".
  */
 export interface TextImageBlockSelect<T extends boolean = true> {
-  enabled?: T;
   eyebrow?: T;
   heading?: T;
   body?: T;
   image?: T;
-  imageSide?: T;
   linkLabel?: T;
   linkURL?: T;
   openInNewTab?: T;
+  enabled?: T;
+  imageSide?: T;
   id?: T;
   blockName?: T;
 }

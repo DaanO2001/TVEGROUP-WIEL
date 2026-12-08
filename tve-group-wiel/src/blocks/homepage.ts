@@ -1,15 +1,24 @@
-import type { Block, Field } from 'payload'
+import type { Block, CollapsibleField, Field } from 'payload'
 
 import { COMPANY_COLOR_OPTIONS } from '@/lib/company-colors'
 
-const enabledField: Field = {
-  name: 'enabled',
-  type: 'checkbox',
-  defaultValue: true,
-  label: 'Toon dit blok',
+function folded(label: string, fields: Field[]): CollapsibleField {
+  return {
+    type: 'collapsible',
+    label,
+    admin: { initCollapsed: true, className: 'page-editor-secondary' },
+    fields,
+  }
 }
 
-const linkFields: Field[] = [
+function blockSettings(fields: Field[] = []): CollapsibleField {
+  return folded('Blokinstellingen', [
+    { name: 'enabled', type: 'checkbox', defaultValue: true, label: 'Tonen op de website' },
+    ...fields,
+  ])
+}
+
+const linkSettings = folded('Knop of link', [
   {
     type: 'row',
     fields: [
@@ -24,7 +33,7 @@ const linkFields: Field[] = [
         type: 'text',
         label: 'Link-URL',
         admin: {
-          description: 'Gebruik een intern pad, zoals /contact, of een volledige externe URL.',
+          placeholder: '/contact of https://…',
           width: '50%',
         },
       },
@@ -36,7 +45,7 @@ const linkFields: Field[] = [
     defaultValue: false,
     label: 'Open link in een nieuw tabblad',
   },
-]
+])
 
 export const PresentationHeaderBlock: Block = {
   slug: 'presentationHeader',
@@ -45,25 +54,16 @@ export const PresentationHeaderBlock: Block = {
     singular: 'Presentatiekop',
     plural: 'Presentatiekoppen',
   },
-  fields: [
-    enabledField,
-    {
-      type: 'row',
-      fields: [
-        {
-          name: 'backLabel',
-          type: 'text',
-          label: 'Teruglinktekst',
-          admin: { width: '50%' },
-        },
-        {
-          name: 'backURL',
-          type: 'text',
-          label: 'Teruglink-URL',
-          admin: { width: '50%' },
-        },
-      ],
+  admin: {
+    group: 'Pagina opbouwen',
+    images: {
+      thumbnail: {
+        url: '/admin-previews/presentatiekop.webp',
+        alt: 'Logo links en een ondertitel rechts',
+      },
     },
+  },
+  fields: [
     {
       name: 'logo',
       type: 'upload',
@@ -72,6 +72,15 @@ export const PresentationHeaderBlock: Block = {
       filterOptions: { mimeType: { contains: 'image' } },
     },
     { name: 'descriptor', type: 'text', label: 'Ondertitel' },
+    blockSettings([
+      {
+        type: 'row',
+        fields: [
+          { name: 'backLabel', type: 'text', label: 'Teruglinktekst', admin: { width: '50%' } },
+          { name: 'backURL', type: 'text', label: 'Teruglink-URL', admin: { width: '50%' } },
+        ],
+      },
+    ]),
   ],
 }
 
@@ -82,8 +91,16 @@ export const IntroBlock: Block = {
     singular: 'Introductieblok',
     plural: 'Introductieblokken',
   },
+  admin: {
+    group: 'Pagina opbouwen',
+    images: {
+      thumbnail: {
+        url: '/admin-previews/introductie.webp',
+        alt: 'Introductietekst links met een grote foto rechts',
+      },
+    },
+  },
   fields: [
-    enabledField,
     {
       type: 'row',
       fields: [
@@ -109,7 +126,8 @@ export const IntroBlock: Block = {
       relationTo: 'media',
       filterOptions: { mimeType: { contains: 'image' } },
     },
-    ...linkFields,
+    linkSettings,
+    blockSettings(),
   ],
 }
 
@@ -120,27 +138,17 @@ export const ExpertiseBlock: Block = {
     singular: 'Expertiseblok',
     plural: 'Expertiseblokken',
   },
-  fields: [
-    enabledField,
-    {
-      type: 'row',
-      fields: [
-        {
-          name: 'heading',
-          type: 'text',
-          label: 'Koptekst',
-          admin: { width: '65%' },
-        },
-        {
-          name: 'initiallyActive',
-          type: 'number',
-          defaultValue: 1,
-          min: 0,
-          label: 'Kaart die standaard actief is (begint bij 0)',
-          admin: { width: '35%' },
-        },
-      ],
+  admin: {
+    group: 'Werk en diensten tonen',
+    images: {
+      thumbnail: {
+        url: '/admin-previews/expertise.webp',
+        alt: 'Expertisekaarten naast elkaar met één uitgelichte kaart',
+      },
     },
+  },
+  fields: [
+    { name: 'heading', type: 'text', label: 'Koptekst' },
     { name: 'hint', type: 'text', admin: { hidden: true } },
     {
       name: 'items',
@@ -163,55 +171,69 @@ export const ExpertiseBlock: Block = {
           relationTo: 'media',
           filterOptions: { mimeType: { contains: 'image' } },
         },
-        {
-          name: 'objectPosition',
-          type: 'text',
-          label: 'Afbeeldingspositie',
-          defaultValue: 'center',
-          admin: {
-            components: {
-              Field: '@/components/admin/ObjectPositionField#ObjectPositionField',
+        folded('Kaartweergave', [
+          {
+            name: 'objectPosition',
+            type: 'text',
+            label: 'Afbeeldingspositie',
+            defaultValue: 'center',
+            admin: {
+              components: {
+                Field: '@/components/admin/ObjectPositionField#ObjectPositionField',
+              },
             },
           },
-        },
-        {
-          type: 'row',
-          fields: [
-            {
-              name: 'accentColor',
-              type: 'text',
-              defaultValue: '#EA6611',
-              label: 'Aangepaste kleur',
-              validate: (value: unknown) =>
-                value == null || value === '' || (typeof value === 'string' && /^#[0-9A-F]{6}$/i.test(value))
-                  ? true
-                  : 'Kies een geldige kleurcode van zes tekens.',
-              admin: {
-                hidden: true,
-              },
-            },
-            {
-              name: 'accentColorPreset',
-              type: 'select',
-              label: 'Bedrijfskleur',
-              defaultValue: 'custom',
-              options: [
-                ...COMPANY_COLOR_OPTIONS.map(({ label, value }) => ({ label, value })),
-                { label: 'Aangepaste kleur', value: 'custom' },
-              ],
-              admin: {
-                components: {
-                  Field: '@/components/admin/BrandColorField#BrandColorPresetField',
+          {
+            type: 'row',
+            fields: [
+              {
+                name: 'accentColor',
+                type: 'text',
+                defaultValue: '#EA6611',
+                label: 'Aangepaste kleur',
+                validate: (value: unknown) =>
+                  value == null ||
+                  value === '' ||
+                  (typeof value === 'string' && /^#[0-9A-F]{6}$/i.test(value))
+                    ? true
+                    : 'Kies een geldige kleurcode van zes tekens.',
+                admin: {
+                  hidden: true,
                 },
-                description: 'Kies een bedrijfskleur of stel hieronder een aangepaste kleur in.',
-                width: '50%',
               },
-            },
-          ],
-        },
-        ...linkFields,
+              {
+                name: 'accentColorPreset',
+                type: 'select',
+                label: 'Bedrijfskleur',
+                defaultValue: 'custom',
+                options: [
+                  ...COMPANY_COLOR_OPTIONS.map(({ label, value }) => ({ label, value })),
+                  { label: 'Aangepaste kleur', value: 'custom' },
+                ],
+                admin: {
+                  components: {
+                    Field: '@/components/admin/BrandColorField#BrandColorPresetField',
+                  },
+                  description: 'Kies een bedrijfskleur of stel hieronder een aangepaste kleur in.',
+                  width: '50%',
+                },
+              },
+            ],
+          },
+        ]),
+        linkSettings,
       ],
     },
+    blockSettings([
+      {
+        name: 'initiallyActive',
+        type: 'number',
+        defaultValue: 1,
+        min: 0,
+        label: 'Standaard geselecteerde kaart',
+        admin: { description: 'De eerste kaart heeft nummer 0.' },
+      },
+    ]),
   ],
 }
 
@@ -222,8 +244,16 @@ export const ProjectsBlock: Block = {
     singular: 'Projectenblok',
     plural: 'Projectenblokken',
   },
+  admin: {
+    group: 'Werk en diensten tonen',
+    images: {
+      thumbnail: {
+        url: '/admin-previews/projecten.webp',
+        alt: 'Drie projecttegels met een voorbeeldafbeelding en titel',
+      },
+    },
+  },
   fields: [
-    enabledField,
     { name: 'heading', type: 'text', label: 'Koptekst' },
     {
       name: 'items',
@@ -240,17 +270,19 @@ export const ProjectsBlock: Block = {
           relationTo: 'media',
           filterOptions: { mimeType: { contains: 'image' } },
         },
-        {
-          name: 'visualStyle',
-          type: 'select',
-          label: 'Weergavestijl',
-          defaultValue: 'cover',
-          options: [
-            { label: 'Volledige afbeelding', value: 'cover' },
-            { label: 'Apparaat op groene achtergrond', value: 'deviceGreen' },
-            { label: 'Apparaat op gouden achtergrond', value: 'deviceGold' },
-          ],
-        },
+        folded('Tegelweergave', [
+          {
+            name: 'visualStyle',
+            type: 'select',
+            label: 'Weergavestijl',
+            defaultValue: 'cover',
+            options: [
+              { label: 'Volledige afbeelding', value: 'cover' },
+              { label: 'Apparaat op groene achtergrond', value: 'deviceGreen' },
+              { label: 'Apparaat op gouden achtergrond', value: 'deviceGold' },
+            ],
+          },
+        ]),
         {
           type: 'row',
           fields: [
@@ -302,9 +334,10 @@ export const ProjectsBlock: Block = {
             description: 'Optioneel. Deze video wordt in plaats van de afbeelding getoond.',
           },
         },
-        ...linkFields,
+        linkSettings,
       ],
     },
+    blockSettings(),
   ],
 }
 
@@ -315,8 +348,16 @@ export const TextImageBlock: Block = {
     singular: 'Tekst met afbeelding',
     plural: 'Tekst met afbeelding',
   },
+  admin: {
+    group: 'Pagina opbouwen',
+    images: {
+      thumbnail: {
+        url: '/admin-previews/tekst-met-afbeelding.webp',
+        alt: 'Een tekstkolom naast een afbeelding',
+      },
+    },
+  },
   fields: [
-    enabledField,
     { name: 'eyebrow', type: 'text', label: 'Boventitel' },
     { name: 'heading', type: 'text', label: 'Koptekst' },
     { name: 'body', type: 'textarea', label: 'Tekst' },
@@ -327,18 +368,20 @@ export const TextImageBlock: Block = {
       relationTo: 'media',
       filterOptions: { mimeType: { contains: 'image' } },
     },
-    {
-      name: 'imageSide',
-      type: 'radio',
-      label: 'Afbeeldingspositie',
-      defaultValue: 'right',
-      options: [
-        { label: 'Links', value: 'left' },
-        { label: 'Rechts', value: 'right' },
-      ],
-      admin: { layout: 'horizontal' },
-    },
-    ...linkFields,
+    linkSettings,
+    blockSettings([
+      {
+        name: 'imageSide',
+        type: 'radio',
+        label: 'Afbeelding naast de tekst',
+        defaultValue: 'right',
+        options: [
+          { label: 'Links', value: 'left' },
+          { label: 'Rechts', value: 'right' },
+        ],
+        admin: { layout: 'horizontal' },
+      },
+    ]),
   ],
 }
 
@@ -354,6 +397,7 @@ export const pageLayoutField: Field = {
   name: 'layout',
   type: 'blocks',
   blocks: homepageBlocks,
-  label: 'Pagina-indeling',
+  label: 'Paginablokken',
   labels: { singular: 'Blok', plural: 'Blokken' },
+  admin: { initCollapsed: true, className: 'page-editor-blocks' },
 }

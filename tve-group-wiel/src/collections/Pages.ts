@@ -11,6 +11,21 @@ export const Pages: CollectionConfig = {
     group: 'Website-inhoud',
     useAsTitle: 'title',
     defaultColumns: ['title', '_status', 'updatedAt'],
+    components: {
+      edit: { editMenuItems: ['@/components/admin/PageHistoryMenuItem#PageHistoryMenuItem'] },
+      views: {
+        edit: {
+          api: { tab: { condition: () => false } },
+          default: {
+            tab: {
+              condition: ({ req }) => /\/versions(?:\/|$)/.test(req.pathname ?? ''),
+              label: 'Terug naar de pagina',
+            },
+          },
+          versions: { tab: { condition: () => false } },
+        },
+      },
+    },
   },
   access: {
     create: isAdmin,
@@ -21,7 +36,12 @@ export const Pages: CollectionConfig = {
   },
   versions: { drafts: { autosave: true } },
   fields: [
-    { name: 'title', type: 'text', label: 'Paginatitel' },
+    {
+      name: 'title',
+      type: 'text',
+      label: 'Paginatitel',
+      admin: { className: 'page-editor-title' },
+    },
     {
       name: 'legacyKey',
       type: 'text',

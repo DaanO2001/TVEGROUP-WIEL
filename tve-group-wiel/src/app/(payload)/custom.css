@@ -1,0 +1,56 @@
+.doc-tabs:not(:has(li)),
+.localizer,
+#copy-locale-data__button {
+  display: none;
+}
+
+.page-editor-title {
+  margin-bottom: var(--spacer-3);
+}
+
+.page-editor-blocks > .blocks-field__header .blocks-field__title {
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+
+.page-editor-blocks > .blocks-field__rows {
+  display: grid;
+  gap: var(--spacer-1);
+}
+
+.page-editor-blocks .blocks-field__block-pill {
+  font-weight: 600;
+}
+
+.page-editor-blocks .blocks-field__block-number,
+.page-editor-blocks .blocks-field__header-actions {
+  color: var(--color-text-secondary);
+}
+
+.page-editor-secondary {
+  margin-block: var(--spacer-1);
+}
+
+.page-editor-secondary > .collapsible > .collapsible__toggle-wrap {
+  background: transparent;
+  color: var(--color-text-secondary);
+}
+
+.page-editor-blocks > .blocks-field__drawer-toggler {
+  align-self: flex-start;
+  border: var(--stroke-width-small) solid var(--color-border);
+  border-radius: var(--radius-medium);
+}
+
+.blocks-drawer__blocks-wrapper {
+  --blocks-drawer-card-min-width: 148px;
+  --blocks-drawer-card-max-width: 230px;
+}
+
+.blocks-drawer__block .thumbnail-card__thumbnail {
+  aspect-ratio: 3 / 2;
+}
+
+.blocks-drawer__default-image img {
+  object-fit: contain;
+}
