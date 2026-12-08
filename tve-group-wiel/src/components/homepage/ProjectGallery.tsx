@@ -143,7 +143,6 @@ function ProjectModal({ onClose, project }: { onClose: () => void; project: Proj
             <VideoPlayer media={video} poster={poster} />
           ) : (
             <MediaImage
-              fill
               loading="eager"
               media={modalImage}
               sizes="(max-width: 1180px) 92vw, 1072px"
