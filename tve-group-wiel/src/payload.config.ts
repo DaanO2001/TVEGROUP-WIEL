@@ -13,6 +13,7 @@ import { Pages } from './collections/Pages'
 import { Tags } from './collections/Tags'
 import { Homepage } from './globals/Homepage'
 import { Wheel } from './globals/Wheel'
+import { MAX_WEB_IMAGE_DIMENSION } from './lib/media-image'
 import { supabaseRootCertificate } from './lib/supabase-ca'
 
 const filename = fileURLToPath(import.meta.url)
@@ -67,7 +68,29 @@ export default buildConfig({
   editor: lexicalEditor(),
   secret: secret ?? '',
   upload: {
-    transformers: [sharpTransformer({ collections: { media: { crop: true, focalPoint: true } } })],
+    transformers: [
+      sharpTransformer({
+        collections: {
+          media: {
+            crop: true,
+            focalPoint: true,
+            resizeOptions: {
+              fit: 'inside',
+              width: MAX_WEB_IMAGE_DIMENSION,
+              height: MAX_WEB_IMAGE_DIMENSION,
+              withoutEnlargement: true,
+            },
+          },
+        },
+        dynamic: {
+          collections: ['media'],
+          fit: 'inside',
+          maxWidth: MAX_WEB_IMAGE_DIMENSION,
+          maxHeight: MAX_WEB_IMAGE_DIMENSION,
+          withoutEnlargement: true,
+        },
+      }),
+    ],
   },
   storage: [
     vercelBlobStorage({

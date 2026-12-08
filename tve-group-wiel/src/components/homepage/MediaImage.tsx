@@ -1,6 +1,8 @@
 import Image from 'next/image'
 import type { CSSProperties } from 'react'
 
+import { getMediaImageSource } from '@/lib/media-image'
+
 import type { CMSMedia } from './types'
 
 export function isMedia(media: CMSMedia | string | number | null | undefined): media is CMSMedia {
@@ -24,19 +26,15 @@ export function MediaImage({
   sizes?: string
   style?: CSSProperties
 }) {
-  if (!isMedia(media) || !media.url) return null
+  if (!isMedia(media)) return null
+  const src = getMediaImageSource(media)
+  if (!src) return null
 
-  const imageProps = { alt: media.alt ?? '', className, loading, preload, sizes, src: media.url, style }
+  const imageProps = { alt: media.alt ?? '', className, loading, preload, sizes, src, style }
 
   if (fill) {
     return <Image {...imageProps} fill />
   }
 
-  return (
-    <Image
-      {...imageProps}
-      height={media.height ?? 900}
-      width={media.width ?? 1600}
-    />
-  )
+  return <Image {...imageProps} height={media.height ?? 900} width={media.width ?? 1600} />
 }

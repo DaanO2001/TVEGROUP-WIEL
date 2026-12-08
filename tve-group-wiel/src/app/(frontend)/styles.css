@@ -950,11 +950,13 @@ a.expertise-link:focus-visible .expertise-arrow {
   overflow: hidden;
   isolation: isolate;
   background-color: var(--wheel-background, #233059);
-  background-image: var(--wheel-background-image, url('/rad/achtergrond.jpg'));
-  background-position: left center;
-  background-size: cover;
-  background-repeat: no-repeat;
   color: var(--wheel-text, #fff);
+}
+
+.discipline-wheel-background {
+  object-fit: cover;
+  object-position: left center;
+  pointer-events: none;
 }
 
 .discipline-wheel-stage {
@@ -1041,5 +1043,6 @@ a.expertise-link:focus-visible .expertise-arrow {
 }
 
 .discipline-wheel-empty {
+  position: relative;
   padding: 84px 24px 24px;
 }

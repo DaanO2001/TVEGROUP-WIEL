@@ -4,6 +4,7 @@ import { getPayload } from 'payload'
 
 import config from '@payload-config'
 import { DisciplineWheel } from '@/components/wheel/DisciplineWheel'
+import { getMediaImageSource } from '@/lib/media-image'
 import { defaultWheelItems, getWheelLink } from '@/lib/wheel'
 import type { Rad } from '@/payload-types'
 
@@ -50,9 +51,11 @@ export default async function WheelPage() {
     return [{ label, href }]
   })
 
-  const background =
-    typeof wheel.background === 'object' && wheel.background?.url ? wheel.background.url : undefined
-  const logo = typeof wheel.logo === 'object' && wheel.logo?.url ? wheel.logo.url : undefined
+  const backgroundUrl = getMediaImageSource(
+    typeof wheel.background === 'object' ? wheel.background : null,
+  )
+  const logo = typeof wheel.logo === 'object' ? wheel.logo : null
+  const logoUrl = getMediaImageSource(logo)
 
   return (
     <DisciplineWheel
@@ -64,8 +67,8 @@ export default async function WheelPage() {
         wheelRadius: wheel.wheelRadius || 430,
         labelSize: wheel.labelSize || 60,
         logoWidth: wheel.logoWidth || 340,
-        backgroundUrl: background,
-        logoUrl: logo,
+        backgroundUrl,
+        logo: logoUrl ? { src: logoUrl, width: logo?.width, height: logo?.height } : undefined,
       }}
     />
   )

@@ -14,7 +14,7 @@ export type WheelVisualSettings = {
   labelSize: number
   logoWidth: number
   backgroundUrl?: string
-  logoUrl?: string
+  logo?: { src: string; width?: number | null; height?: number | null }
 }
 
 export function DisciplineWheel({
@@ -77,19 +77,26 @@ export function DisciplineWheel({
       style={
         {
           '--wheel-background': visual.backgroundColor,
-          '--wheel-background-image': visual.backgroundUrl
-            ? `url("${visual.backgroundUrl}")`
-            : undefined,
           '--wheel-text': visual.textColor,
           '--wheel-text-muted': visual.mutedTextColor,
           '--wheel-radius': `clamp(150px, 28vw, ${visual.wheelRadius}px)`,
           '--wheel-label-size': `clamp(14px, 4.4vw, ${visual.labelSize}px)`,
           '--wheel-logo-width': `clamp(86px, 30vw, ${visual.logoWidth}px)`,
           // The letters in the bundled 209px-high logo end at pixel 172.
-          '--wheel-logo-baseline': visual.logoUrl ? '100%' : '82.3%',
+          '--wheel-logo-baseline': visual.logo ? '100%' : '82.3%',
         } as CSSProperties
       }
     >
+      <Image
+        alt=""
+        className="discipline-wheel-background"
+        fetchPriority="high"
+        fill
+        loading="eager"
+        sizes="100vw"
+        src={visual.backgroundUrl ?? '/rad/achtergrond.jpg'}
+        unoptimized={!visual.backgroundUrl}
+      />
       {items.length > 0 ? (
         <section
           aria-label="Kies een discipline"
@@ -134,9 +141,12 @@ export function DisciplineWheel({
             <Image
               alt="TVE"
               className="discipline-wheel-logo"
-              height={209}
-              src={visual.logoUrl || '/rad/logo.png'}
-              width={517}
+              height={visual.logo?.height || 209}
+              loading="eager"
+              sizes={`clamp(86px, 30vw, ${visual.logoWidth}px)`}
+              src={visual.logo?.src ?? '/rad/logo.png'}
+              unoptimized={!visual.logo}
+              width={visual.logo?.width || 517}
             />
             <div
               className="discipline-wheel-spokes"
