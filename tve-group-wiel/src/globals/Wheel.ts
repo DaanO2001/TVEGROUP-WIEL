@@ -16,6 +16,94 @@ export const Wheel: GlobalConfig = {
   },
   fields: [
     {
+      type: 'collapsible',
+      label: 'Uiterlijk',
+      fields: [
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'background',
+              type: 'upload',
+              label: 'Achtergrondafbeelding',
+              relationTo: 'media',
+              filterOptions: { mimeType: { contains: 'image' } },
+              admin: {
+                width: '50%',
+                description: 'Wordt over het veld met de gekozen achtergrondkleur geplaatst.',
+              },
+            },
+            {
+              name: 'logo',
+              type: 'upload',
+              label: 'Logo',
+              relationTo: 'media',
+              filterOptions: { mimeType: { contains: 'image' } },
+              admin: { width: '50%' },
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'backgroundColor',
+              type: 'text',
+              label: 'Achtergrondkleur',
+              defaultValue: '#233059',
+              admin: { width: '33%' },
+            },
+            {
+              name: 'textColor',
+              type: 'text',
+              label: 'Tekstkleur',
+              defaultValue: '#FFFFFF',
+              admin: { width: '33%' },
+            },
+            {
+              name: 'mutedTextColor',
+              type: 'text',
+              label: 'Inactieve tekstkleur',
+              defaultValue: '#99A1B8',
+              admin: { width: '34%' },
+            },
+          ],
+        },
+        {
+          type: 'row',
+          fields: [
+            {
+              name: 'wheelRadius',
+              type: 'number',
+              label: 'Straal van het rad (px)',
+              defaultValue: 430,
+              min: 150,
+              max: 620,
+              admin: { width: '33%' },
+            },
+            {
+              name: 'labelSize',
+              type: 'number',
+              label: 'Tekstgrootte (px)',
+              defaultValue: 60,
+              min: 14,
+              max: 80,
+              admin: { width: '33%' },
+            },
+            {
+              name: 'logoWidth',
+              type: 'number',
+              label: 'Logobreedte (px)',
+              defaultValue: 340,
+              min: 80,
+              max: 600,
+              admin: { width: '34%' },
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: 'items',
       type: 'array',
       label: 'Woorden op het rad',

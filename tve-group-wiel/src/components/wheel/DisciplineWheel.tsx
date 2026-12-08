@@ -2,20 +2,46 @@
 
 import Image from 'next/image'
 import { useRouter } from 'next/navigation'
-import { useRef, useState, type CSSProperties, type PointerEvent } from 'react'
+import { useEffect, useRef, useState, type CSSProperties, type PointerEvent } from 'react'
 
 type WheelItem = { label: string; href?: string }
 
-export function DisciplineWheel({ items }: { items: WheelItem[] }) {
+export type WheelVisualSettings = {
+  backgroundColor: string
+  textColor: string
+  mutedTextColor: string
+  wheelRadius: number
+  labelSize: number
+  logoWidth: number
+  backgroundUrl?: string
+  logoUrl?: string
+}
+
+export function DisciplineWheel({
+  items,
+  visual,
+}: {
+  items: WheelItem[]
+  visual: WheelVisualSettings
+}) {
   const router = useRouter()
   const [position, setPosition] = useState(0)
+  const [hasFocus, setHasFocus] = useState(false)
+  const [isDragging, setIsDragging] = useState(false)
   const gesture = useRef<{ x: number; y: number } | null>(null)
   const lastMove = useRef(-Infinity)
   const lastSwipe = useRef(-Infinity)
   const count = items.length || 1
   const selected = ((position % count) + count) % count
   const step = 360 / count
-  const selectedItem = items[selected]
+
+  useEffect(() => {
+    if (count < 2 || hasFocus || isDragging) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+
+    const timer = window.setTimeout(() => setPosition(position + 1), 3000)
+    return () => window.clearTimeout(timer)
+  }, [count, hasFocus, isDragging, position])
 
   function choose(index: number) {
     if (index === selected) {
@@ -32,6 +58,7 @@ export function DisciplineWheel({ items }: { items: WheelItem[] }) {
   function handleSwipe(event: PointerEvent<HTMLElement>) {
     const start = gesture.current
     gesture.current = null
+    setIsDragging(false)
     if (!start) return
 
     const x = event.clientX - start.x
@@ -44,42 +71,70 @@ export function DisciplineWheel({ items }: { items: WheelItem[] }) {
   }
 
   return (
-    <main className="discipline-wheel" aria-label="Rad met TVE-disciplines">
-      {selectedItem ? (
-        <>
-          <section
-            aria-label="Kies een discipline"
-            className="discipline-wheel-stage"
-            onKeyDown={(event) => {
-              if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return
-              event.preventDefault()
-              const direction = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1
-              setPosition((previous) => previous + direction)
-              const next = (selected + direction + count) % count
-              event.currentTarget.querySelectorAll('button')[next]?.focus({ preventScroll: true })
-            }}
-            onPointerDown={(event) => {
-              if (event.isPrimary && event.button === 0)
-                gesture.current = { x: event.clientX, y: event.clientY }
-            }}
-            onPointerCancel={() => {
-              gesture.current = null
-            }}
-            onPointerUp={handleSwipe}
-            onWheel={(event) => {
-              if (event.ctrlKey || event.timeStamp - lastMove.current < 420) return
-              const delta =
-                Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX
-              if (!delta) return
-              lastMove.current = event.timeStamp
-              setPosition((previous) => previous + Math.sign(delta))
-            }}
-          >
+    <main
+      className="discipline-wheel"
+      aria-label="Rad met TVE-disciplines"
+      style={
+        {
+          '--wheel-background': visual.backgroundColor,
+          '--wheel-background-image': visual.backgroundUrl
+            ? `url("${visual.backgroundUrl}")`
+            : 'none',
+          '--wheel-text': visual.textColor,
+          '--wheel-text-muted': visual.mutedTextColor,
+          '--wheel-radius': `clamp(150px, 28vw, ${visual.wheelRadius}px)`,
+          '--wheel-label-size': `clamp(14px, 4.4vw, ${visual.labelSize}px)`,
+          '--wheel-logo-width': `clamp(86px, 30vw, ${visual.logoWidth}px)`,
+          '--wheel-label-inset': visual.logoUrl ? '0%' : '46.6%',
+        } as CSSProperties
+      }
+    >
+      {items.length > 0 ? (
+        <section
+          aria-label="Kies een discipline"
+          className="discipline-wheel-stage"
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget)) setHasFocus(false)
+          }}
+          onFocus={(event) => setHasFocus(event.target.matches(':focus-visible'))}
+          onKeyDown={(event) => {
+            if (!['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(event.key)) return
+            event.preventDefault()
+            const direction = event.key === 'ArrowDown' || event.key === 'ArrowRight' ? 1 : -1
+            setPosition((previous) => previous + direction)
+            const next = (selected + direction + count) % count
+            event.currentTarget.querySelectorAll('button')[next]?.focus({ preventScroll: true })
+          }}
+          onPointerDown={(event) => {
+            if (!event.isPrimary || event.button !== 0) return
+            setHasFocus(false)
+            setIsDragging(true)
+            gesture.current = { x: event.clientX, y: event.clientY }
+          }}
+          onPointerCancel={() => {
+            gesture.current = null
+            setIsDragging(false)
+          }}
+          onPointerLeave={() => {
+            gesture.current = null
+            setIsDragging(false)
+          }}
+          onPointerUp={handleSwipe}
+          onWheel={(event) => {
+            if (event.ctrlKey || event.timeStamp - lastMove.current < 420) return
+            const delta =
+              Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX
+            if (!delta) return
+            lastMove.current = event.timeStamp
+            setPosition((previous) => previous + Math.sign(delta))
+          }}
+        >
+          <div className="discipline-wheel-brand">
             <Image
               alt="TVE"
               className="discipline-wheel-logo"
               height={209}
-              src="/rad/logo.png"
+              src={visual.logoUrl || '/rad/logo.png'}
               width={517}
             />
             <div
@@ -106,27 +161,8 @@ export function DisciplineWheel({ items }: { items: WheelItem[] }) {
                 </div>
               ))}
             </div>
-          </section>
-          <nav aria-label="Bediening van het rad" className="discipline-wheel-controls">
-            <button
-              aria-label="Vorige discipline"
-              onClick={() => setPosition(position - 1)}
-              type="button"
-            >
-              ←
-            </button>
-            <button disabled={!selectedItem.href} onClick={() => choose(selected)} type="button">
-              {selectedItem.label}
-            </button>
-            <button
-              aria-label="Volgende discipline"
-              onClick={() => setPosition(position + 1)}
-              type="button"
-            >
-              →
-            </button>
-          </nav>
-        </>
+          </div>
+        </section>
       ) : (
         <p className="discipline-wheel-empty">Er staan nog geen woorden op het rad.</p>
       )}

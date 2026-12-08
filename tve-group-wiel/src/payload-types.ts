@@ -923,6 +923,17 @@ export interface Homepage {
  */
 export interface Rad {
   id: number;
+  /**
+   * Wordt over het veld met de gekozen achtergrondkleur geplaatst.
+   */
+  background?: (number | null) | Media;
+  logo?: (number | null) | Media;
+  backgroundColor?: string | null;
+  textColor?: string | null;
+  mutedTextColor?: string | null;
+  wheelRadius?: number | null;
+  labelSize?: number | null;
+  logoWidth?: number | null;
   items?:
     | {
         label?: string | null;
@@ -969,6 +980,14 @@ export interface HomepageSelect<T extends boolean = true> {
  * via the `definition` "rad_select".
  */
 export interface RadSelect<T extends boolean = true> {
+  background?: T;
+  logo?: T;
+  backgroundColor?: T;
+  textColor?: T;
+  mutedTextColor?: T;
+  wheelRadius?: T;
+  labelSize?: T;
+  logoWidth?: T;
   items?:
     | T
     | {

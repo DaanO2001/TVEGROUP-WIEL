@@ -12,10 +12,14 @@ export const metadata: Metadata = { title: 'TVE Group Wiel – Rad' }
 export default async function WheelPage() {
   await connection()
   const payload = await getPayload({ config })
-  const wheel = await payload.findGlobal({ slug: 'rad', depth: 0, overrideAccess: true })
+  const wheel = await payload.findGlobal({ slug: 'rad', depth: 1, overrideAccess: true })
   const configured: NonNullable<Rad['items']> = wheel.id ? (wheel.items ?? []) : defaultWheelItems
-  const pageIDs = configured.flatMap((item) =>
-    item.destination === 'page' && typeof item.page === 'number' ? [item.page] : [],
+  const entries = configured.map(({ page, ...item }) => ({
+    ...item,
+    pageID: typeof page === 'number' ? page : page?.id,
+  }))
+  const pageIDs = entries.flatMap(({ destination, pageID }) =>
+    destination === 'page' && pageID !== undefined ? [pageID] : [],
   )
   const publishedIDs = new Set(
     pageIDs.length
@@ -33,20 +37,36 @@ export default async function WheelPage() {
       : [],
   )
 
-  const items = configured.flatMap((item) => {
+  const items = entries.flatMap((item) => {
     const label = item.label?.trim()
     if (!label) return []
 
     const href =
       item.destination === 'link'
         ? getWheelLink(item.url)
-        : item.destination === 'page' &&
-            typeof item.page === 'number' &&
-            publishedIDs.has(item.page)
-          ? `/pagina/${item.page}`
+        : item.destination === 'page' && item.pageID !== undefined && publishedIDs.has(item.pageID)
+          ? `/pagina/${item.pageID}`
           : undefined
     return [{ label, href }]
   })
 
-  return <DisciplineWheel items={items} />
+  const background =
+    typeof wheel.background === 'object' && wheel.background?.url ? wheel.background.url : undefined
+  const logo = typeof wheel.logo === 'object' && wheel.logo?.url ? wheel.logo.url : undefined
+
+  return (
+    <DisciplineWheel
+      items={items}
+      visual={{
+        backgroundColor: wheel.backgroundColor || '#233059',
+        textColor: wheel.textColor || '#FFFFFF',
+        mutedTextColor: wheel.mutedTextColor || '#99A1B8',
+        wheelRadius: wheel.wheelRadius || 430,
+        labelSize: wheel.labelSize || 60,
+        logoWidth: wheel.logoWidth || 340,
+        backgroundUrl: background,
+        logoUrl: logo,
+      }}
+    />
+  )
 }
