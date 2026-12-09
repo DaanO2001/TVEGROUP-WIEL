@@ -405,8 +405,7 @@ a.expertise-link:focus-visible .expertise-arrow {
   align-items: flex-start;
   overflow: hidden;
   border-radius: 6px;
-  background: var(--action-surface);
-  color: var(--action-ink);
+  color: #fff;
   text-align: left;
 }
 
@@ -458,9 +457,16 @@ a.expertise-link:focus-visible .expertise-arrow {
   object-fit: cover;
 }
 
-.project-still--idaita,
+.project-still--idaita {
+  background:
+    radial-gradient(circle at 45% 45%, #f2f7ea 0 24%, transparent 68%),
+    linear-gradient(135deg, #cbdabb, #f1f6ea);
+}
+
 .project-still--lifestyle {
-  background: var(--action-surface);
+  background:
+    radial-gradient(circle at 58% 42%, #fff7d9 0 23%, transparent 68%),
+    linear-gradient(135deg, #d9bd6c, #fff5d4);
 }
 
 .site-device {
@@ -477,7 +483,7 @@ a.expertise-link:focus-visible .expertise-arrow {
 }
 
 .project-still--lifestyle .site-device {
-  border-color: #6d572b;
+  border-color: #171815;
 }
 
 .site-device > img {
@@ -539,8 +545,7 @@ a.expertise-link:focus-visible .expertise-arrow {
   flex: 0 0 auto;
   border: 1px solid rgba(255, 255, 255, 0.55);
   border-radius: 999px;
-  background: var(--action-surface);
-  color: var(--action-ink);
+  color: #fff;
   cursor: pointer;
   transition:
     border-color 180ms ease,
@@ -549,7 +554,7 @@ a.expertise-link:focus-visible .expertise-arrow {
 
 .project-modal-panel header button:hover {
   border-color: #fff;
-  background: var(--action-hover);
+  background: rgba(255, 255, 255, 0.09);
 }
 
 .project-modal-stage {
@@ -581,14 +586,14 @@ a.expertise-link:focus-visible .expertise-arrow {
   place-items: center;
   border: 1px solid rgba(255, 255, 255, 0.3);
   border-radius: 999px;
-  background: var(--action-surface);
-  color: var(--action-ink);
+  background: rgba(8, 13, 28, 0.68);
+  color: #fff;
   cursor: pointer;
   transition: background-color 180ms ease;
 }
 
 .project-video-sound:hover {
-  background: var(--action-hover);
+  background: rgba(8, 13, 28, 0.9);
 }
 
 .project-video-sound:focus-visible {
@@ -828,8 +833,7 @@ a.expertise-link:focus-visible .expertise-arrow {
   text-decoration: none;
 }
 
-.section-link:hover,
-.project-card-link:hover .project-card {
+.section-link:hover {
   background: var(--action-hover);
 }
 
@@ -858,10 +862,16 @@ a.expertise-link:focus-visible .expertise-arrow {
   display: block;
   width: 100%;
   border-radius: 6px;
+  background: rgba(255, 255, 255, 0.035);
   color: inherit;
   cursor: pointer;
   text-decoration: none;
   text-align: left;
+  transition: background 180ms ease;
+}
+
+.project-card-link:hover {
+  background: rgba(255, 255, 255, 0.07);
 }
 
 .project-still--cover img {

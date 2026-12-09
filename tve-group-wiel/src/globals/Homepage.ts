@@ -18,5 +18,5 @@ export const Homepage: GlobalConfig = {
       autosave: true,
     },
   },
-  fields: [{ ...pageLayoutField, blocks: homepageBlocks }],
+  fields: [{ ...pageLayoutField, blocks: homepageBlocks, filterOptions: undefined }],
 }

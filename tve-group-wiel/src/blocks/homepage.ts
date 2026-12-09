@@ -1,6 +1,7 @@
 import type { Block, BlocksField } from 'payload'
 
 import { COMPANY_COLOR_OPTIONS } from '@/lib/company-colors'
+import { retiredLayeredCase } from '@/lib/sales-layouts'
 
 import { salesBlocks } from './sales'
 import { blockComponents, blockVisibility, cardAdmin, folded, linkSettings } from './shared'
@@ -234,8 +235,8 @@ export const ProjectsBlock: Block = {
             defaultValue: 'cover',
             options: [
               { label: 'Volledige afbeelding', value: 'cover' },
-              { label: 'Apparaat met groen kader', value: 'deviceGreen' },
-              { label: 'Apparaat met goudkleurig kader', value: 'deviceGold' },
+              { label: 'Apparaat op groene achtergrond', value: 'deviceGreen' },
+              { label: 'Apparaat op gouden achtergrond', value: 'deviceGold' },
             ],
           },
         ]),
@@ -353,6 +354,18 @@ export const pageLayoutField: BlocksField = {
   name: 'layout',
   type: 'blocks',
   blocks: [...homepageBlocks, ...salesBlocks],
+  filterOptions: ({ siblingData }) => {
+    // Keep an archived block valid on documents that already contain it.
+    const layout =
+      siblingData && typeof siblingData === 'object' && 'layout' in siblingData
+        ? siblingData.layout
+        : undefined
+    return Array.isArray(layout) && layout.some((block) => block?.blockType === retiredLayeredCase)
+      ? true
+      : [...homepageBlocks, ...salesBlocks]
+          .map((block) => block.slug)
+          .filter((slug) => slug !== retiredLayeredCase)
+  },
   label: 'Paginablokken',
   labels: { singular: 'Blok', plural: 'Blokken' },
   admin: {

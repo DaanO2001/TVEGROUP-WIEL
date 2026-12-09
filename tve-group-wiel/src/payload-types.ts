@@ -811,7 +811,7 @@ export interface SalesImageGallery {
   heading?: string | null;
   body?: string | null;
   /**
-   * Kies meerdere beelden. Gebruik Beelden bewerken om per beeld een titel, formaat of focuspunt in te stellen.
+   * Kies meerdere beelden. Gebruik Beelden bewerken om per beeld een titel of focuspunt in te stellen.
    */
   images?: (number | Media)[] | null;
   items?:

@@ -55,6 +55,9 @@ export async function GET() {
         })
       } else if (block.blockType === 'interactiveTimeline' || block.blockType === 'hotspotImage') {
         collectMedia(block.items, media)
+      } else if (block.blockType === 'imageGallery') {
+        collectMedia(block.items, media)
+        collectMedia(block.images, media)
       }
     }),
   )

@@ -48,19 +48,18 @@ Klik op je e-mailadres om je rol te zien. Via **Beheerders** kunnen admins accou
 Open een pagina in **Pagina’s → Voeg Blok toe**. Naast de bestaande blokken vind je drie nieuwe groepen.
 Klik op een miniatuur om het blok direct toe te voegen. Elke nieuwe pagina begint met een **Presentatiekop** waarin je de ondertitel kunt invullen. Gebruik **Bewaar concept** of **Publiceer wijzigingen** om een nieuwe pagina voor het eerst op te slaan.
 
-- **Presentatie & introductie** — Split screen, Fullscreen hero, Editorial grid en Gelaagde projectcase.
+- **Presentatie & introductie** — Split screen, Fullscreen hero en Editorial grid.
 - **Interactief & visueel** — Beeldcarrousel, Voor & na slider, Interactieve hotspots en Beeldgalerij.
 - **Informatie & resultaten** — Interactieve tijdlijn en Impact in cijfers.
 
-Vul eerst de tekst en beelden in. Gebruik **Weergave aanpassen** voor de beeldverhouding, uitsnede en andere opties. Bij Editorial grid en Gelaagde projectcase kies je de indeling aan de hand van miniaturen. Klik in de focuspunt-editor op het belangrijkste onderdeel van de foto.
+Vul eerst de tekst en beelden in. Gebruik **Weergave aanpassen** voor de beeldverhouding, uitsnede en andere opties. Bij Editorial grid kies je de indeling aan de hand van miniaturen. Klik in de focuspunt-editor op het belangrijkste onderdeel van de foto.
 
-- Open **Afbeeldingen finetunen** om lagen van een projectcase te slepen, vergroten, draaien of stapelen. Met **Herstel compositie** keer je terug naar de gekozen voorinstelling.
 - Open **Afbeeldingen uitlijnen** om de twee vergelijkingsbeelden apart te verschuiven en in te zoomen.
 - Kies de hoofdafbeelding en klik op **Hotspot toevoegen**. Klik op de foto om een punt te plaatsen. Sleep het daarna waar nodig. Via **Test hotspots** kun je het informatiepaneel aantikken zoals op de presentatiepagina.
-- In **Beeldgalerij** kies je desgewenst meerdere bestanden tegelijk. Klik op **Voeg selectie toe aan bewerkbare beelden** om die beelden te sorteren of een eigen titel, formaat of focuspunt te geven.
+- In **Beeldgalerij** kies je desgewenst meerdere bestanden tegelijk. Klik op **Voeg selectie toe aan bewerkbare beelden** om die beelden te sorteren of een eigen titel of focuspunt te geven. Bezoekers kunnen door de eerste rij swipen en met **Bekijk meer** extra rijen tonen.
 
 Publiceer via **Publiceer wijzigingen**. Open op de iPad het rad terwijl je online bent en kies **Presentatie offline opslaan**. Wacht tot de app bevestigt dat de presentatie offline beschikbaar is. Na het publiceren van wijzigingen werk je de lokale kopie bij via **Offline versie vernieuwen**. Die kopie is per browser of geïnstalleerde webapp. Sla haar daarom op vanuit de versie die je tijdens het gesprek gebruikt. Voor externe websites achter een link blijft internet nodig.
 
-Kies **TESTPAGINA** op het rad om voorbeelden van alle vijftien blokken te bekijken. De beelden komen uit bestaande gepubliceerde pagina’s en de resultaatcijfers zijn fictief.
+Kies **TESTPAGINA** op het rad om voorbeelden van alle veertien blokken te bekijken. De beelden komen uit bestaande gepubliceerde pagina’s en de resultaatcijfers zijn fictief.
 
-Open lokaal **`/layout-playground`** om de tien nieuwe blokken tegelijk of afzonderlijk te bekijken. Gebruik bij een lokale productiebuild `TVE_LAYOUT_PLAYGROUND=1` om de route te openen. De Playground is op Vercel-productie afgeschermd.
+Open lokaal **`/layout-playground`** om de negen interactieve blokken tegelijk of afzonderlijk te bekijken. Gebruik bij een lokale productiebuild `TVE_LAYOUT_PLAYGROUND=1` om de route te openen. De Playground is op Vercel-productie afgeschermd.

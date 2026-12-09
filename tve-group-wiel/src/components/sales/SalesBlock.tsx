@@ -2,14 +2,7 @@ import type { CSSProperties } from 'react'
 
 import { isMedia } from '@/components/homepage/MediaImage'
 import { getMediaImageSource } from '@/lib/media-image'
-import {
-  editorialKeys,
-  editorialLayouts,
-  focusPosition,
-  layerKeys,
-  layerStyle,
-  layerTransform,
-} from '@/lib/sales-layouts'
+import { editorialKeys, editorialLayouts, focusPosition } from '@/lib/sales-layouts'
 import type {
   SalesSplitScreen,
   SalesFullscreenHero,
@@ -142,37 +135,6 @@ function Editorial({ block }: { block: SalesEditorialGrid }) {
   )
 }
 
-function LayeredCase({ block }: { block: SalesLayeredCase }) {
-  const layers = layerKeys.flatMap((key, index) =>
-    isMedia(block[key]?.image) ? [{ index, item: block[key] }] : [],
-  )
-
-  return (
-    <section className="sales-block sales-case">
-      <SectionIntro {...block}>
-        <SalesLink link={block} />
-      </SectionIntro>
-      {layers.length > 0 && (
-        <div className={`sales-composition sales-composition-${block.composition ?? 'devices'}`}>
-          {layers.map(({ item, index }) => (
-            <div
-              className={`sales-frame sales-layer sales-layer-${index}`}
-              key={index}
-              style={
-                layers.length === 1
-                  ? layerStyle({ x: 50, y: 50, width: 78, rotation: 0, order: 1 })
-                  : layerStyle(layerTransform(block.composition, index, item))
-              }
-            >
-              <SalesImage media={item?.image} focus={item?.focus} />
-            </div>
-          ))}
-        </div>
-      )}
-    </section>
-  )
-}
-
 export function SalesBlock({ block }: { block: SalesBlockData }) {
   switch (block.blockType) {
     case 'splitScreen':
@@ -182,7 +144,7 @@ export function SalesBlock({ block }: { block: SalesBlockData }) {
     case 'editorialGrid':
       return <Editorial block={block} />
     case 'layeredCase':
-      return <LayeredCase block={block} />
+      return null
   }
 
   return (

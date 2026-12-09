@@ -4,6 +4,13 @@ import type { Media, Page } from '@/payload-types'
 export const testPageTitle = 'TESTPAGINA'
 export const testPageKey = 'tve-layout-demonstratie'
 
+export function extraGalleryExamples(images: Array<Media | number | null | undefined>) {
+  return ['Detail van de entree', 'Materialen', 'Afwerking', 'Toepassing'].map((title, index) => ({
+    title,
+    image: images[index],
+  }))
+}
+
 export function getSalesExamples(
   [main, second, third, fourth]: Array<Media | number>,
   linkURL = '/rad',
@@ -42,18 +49,6 @@ export function getSalesExamples(
         heading: 'Van totaalbeeld tot materiaal',
         body: 'Bekijk de samenhang tussen het hoofdbeeld, de grafische details en de afwerking.',
         variant: 'magazine',
-        main: { image: main },
-        second: { image: second },
-        third: { image: third },
-      },
-    },
-    {
-      label: 'Gelaagde projectcase',
-      block: {
-        blockType: 'layeredCase',
-        heading: 'Eén campagne op meerdere schermen',
-        body: 'Laat het totaalconcept en de uitwerkingen per formaat naast elkaar zien.',
-        composition: 'devices',
         main: { image: main },
         second: { image: second },
         third: { image: third },
@@ -119,6 +114,7 @@ export function getSalesExamples(
           { title: 'Detail', size: 'medium', image: second },
           { title: 'Merkbeeld', size: 'small', image: third },
           { title: 'Compositie', size: 'large', image: fourth },
+          ...extraGalleryExamples([main, second, third, fourth]),
         ],
       },
     },

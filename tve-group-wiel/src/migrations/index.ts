@@ -9,6 +9,7 @@ import * as migration_20261209_084254_paginas_op_het_rad from './20261209_084254
 import * as migration_20261209_091750_bestaande_radkoppelingen from './20261209_091750_bestaande_radkoppelingen';
 import * as migration_20261209_102233_interactieve_paginablokken from './20261209_102233_interactieve_paginablokken';
 import * as migration_20261209_110800_presentatiekop_en_testpagina from './20261209_110800_presentatiekop_en_testpagina';
+import * as migration_20261209_155500_galerij_en_testpagina from './20261209_155500_galerij_en_testpagina';
 
 export const migrations = [
   {
@@ -66,4 +67,5 @@ export const migrations = [
     down: migration_20261209_110800_presentatiekop_en_testpagina.down,
     name: '20261209_110800_presentatiekop_en_testpagina',
   },
+  { up: migration_20261209_155500_galerij_en_testpagina.up, down: migration_20261209_155500_galerij_en_testpagina.down, name: '20261209_155500_galerij_en_testpagina' },
 ];

@@ -1,4 +1,4 @@
-import type { Block, Field, SelectField, TextField, UploadField } from 'payload'
+import type { Block, CheckboxField, Field, SelectField, TextField, UploadField } from 'payload'
 
 import { COMPANY_COLOR_OPTIONS } from '@/lib/company-colors'
 import {
@@ -31,7 +31,7 @@ const media = (name = 'image', label = 'Afbeelding', kind = 'image'): UploadFiel
 })
 
 const appearance = (fields: Field[]) => folded('Weergave aanpassen', fields)
-const flag = (name: string, label: string, defaultValue = true): Field => ({
+const flag = (name: string, label: string, defaultValue = true): CheckboxField => ({
   name,
   label,
   type: 'checkbox',
@@ -312,8 +312,8 @@ export const salesBlocks = [
           { label: 'Normaal', value: 'normal' },
           { label: 'Ruim', value: 'wide' },
         ]),
-        flag('arrows', 'Pijlen tonen'),
-        flag('indicators', 'Positie-indicator tonen'),
+        { ...flag('arrows', 'Pijlen tonen'), admin: { hidden: true } },
+        { ...flag('indicators', 'Positie-indicator tonen'), admin: { hidden: true } },
       ]),
     ],
   ),
@@ -371,7 +371,7 @@ export const salesBlocks = [
     'imageGallery',
     'Beeldgalerij',
     visual,
-    'Asymmetrische galerij met schermvullende lightbox',
+    'Swipebare fotogalerij met extra rijen en schermvullende lightbox',
     [
       heading,
       copy('Introductie'),
@@ -384,7 +384,7 @@ export const salesBlocks = [
         filterOptions: { mimeType: { contains: 'image' } },
         admin: {
           description:
-            'Kies meerdere beelden. Gebruik Beelden bewerken om per beeld een titel, formaat of focuspunt in te stellen.',
+            'Kies meerdere beelden. Gebruik Beelden bewerken om per beeld een titel of focuspunt in te stellen.',
         },
       },
       list(
@@ -395,11 +395,10 @@ export const salesBlocks = [
           title,
           description,
           text('alt', 'Alternatieve tekst'),
-          select('size', 'Beeldformaat', 'medium', [
-            { label: 'Klein', value: 'small' },
-            { label: 'Middel', value: 'medium' },
-            { label: 'Groot', value: 'large' },
-          ]),
+          {
+            ...select('size', 'Beeldformaat', 'medium', ['small', 'medium', 'large']),
+            admin: { hidden: true },
+          },
           appearance([focus()]),
         ],
         'GalleryImagesField',

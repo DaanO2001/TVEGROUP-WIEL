@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 
 import { isMedia } from '@/components/homepage/MediaImage'
 import { SmartLink } from '@/components/homepage/SmartLink'
@@ -110,94 +110,71 @@ export function PresentationVideo({
   )
 }
 
+const swipeHintThreshold = 3
+
+function SwipeHint() {
+  return (
+    <p className="sales-swipe-hint">
+      <span aria-hidden="true">↔</span> Swipe voor meer
+    </p>
+  )
+}
+
 export function Carousel({ block }: { block: SalesImageCarousel }) {
   const items = (block.items ?? []).filter(
     (item) => item.title || item.description || isMedia(item.image) || item.linkURL,
   )
-  const track = useRef<HTMLDivElement>(null)
-  const [position, setPosition] = useState({ index: 0, end: true })
-  useEffect(() => {
-    const element = track.current
-    if (!element) return
-    const resize = new ResizeObserver(() =>
-      setPosition((previous) => ({
-        ...previous,
-        end: element.scrollLeft + element.clientWidth >= element.scrollWidth - 3,
-      })),
-    )
-    resize.observe(element)
-    return () => resize.disconnect()
-  }, [items.length])
-
-  function move(direction: number) {
-    const element = track.current
-    const first = element?.children[0]
-    const second = element?.children[1]
-    if (!(first instanceof HTMLElement) || !(second instanceof HTMLElement)) return
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    element?.scrollBy({
-      left: direction * (second.offsetLeft - first.offsetLeft),
-      behavior: reduced ? 'instant' : 'smooth',
-    })
-  }
+  const visibleCount = Math.max(
+    1,
+    Math.min(items.length, Math.round(clamp(block.visibleCount ?? 3, 1, 3))),
+  )
 
   return (
-    <>
+    <div className="sales-scroll-group">
       <div
-        className={`sales-carousel sales-gap-${block.spacing ?? 'normal'}`}
-        ref={track}
-        style={
-          { '--sales-count': Math.round(clamp(block.visibleCount ?? 3, 1, 4)) } as CSSProperties
-        }
+        className={`sales-carousel sales-swipe-row sales-gap-${block.spacing ?? 'normal'}`}
+        style={{ '--sales-count': visibleCount } as CSSProperties}
         tabIndex={0}
         role="region"
         aria-label="Swipebare beeldcarrousel"
-        onScroll={(event) => {
-          const element = event.currentTarget
-          const first = element.children[0]
-          const second = element.children[1]
-          if (!(first instanceof HTMLElement) || !(second instanceof HTMLElement)) return
-          setPosition({
-            index: Math.round(element.scrollLeft / (second.offsetLeft - first.offsetLeft)),
-            end: element.scrollLeft + element.clientWidth >= element.scrollWidth - 3,
-          })
-        }}
       >
         {items.map((item, index) => (
-          <article className="sales-carousel-card" style={accentStyle(item)} key={item.id ?? index}>
+          <article
+            className="sales-carousel-card"
+            style={{ ...ratioStyle(block.ratio ?? '4:3'), ...accentStyle(item) }}
+            key={item.id ?? index}
+          >
             {isMedia(item.image) && (
-              <div className="sales-frame" style={ratioStyle(block.ratio ?? '4:3')}>
+              <div className="sales-frame">
                 <SalesImage
                   media={item.image}
                   focus={item.focus}
-                  sizes="(max-width: 650px) 85vw, 33vw"
+                  sizes="(max-width: 690px) 86vw, (max-width: 900px) 50vw, 33vw"
                 />
               </div>
             )}
-            <div className="sales-card-copy">
+            <span className="card-shade" aria-hidden="true" />
+            <div className="sales-carousel-caption">
               {item.title && <h3>{item.title}</h3>}
               {item.description && <p>{item.description}</p>}
-              <SalesLink link={item} />
+              {item.linkURL && (
+                <SmartLink
+                  className="expertise-link"
+                  href={item.linkURL}
+                  newTab={item.openInNewTab}
+                >
+                  <span>{item.linkLabel || 'Meer informatie'}</span>
+                  <span aria-hidden="true" className="expertise-arrow">
+                    →
+                  </span>
+                </SmartLink>
+              )}
             </div>
           </article>
         ))}
       </div>
-      {items.length > 1 && (
-        <div className="sales-carousel-controls">
-          {block.indicators !== false && (
-            <span aria-live="polite">
-              {position.index + 1} / {items.length}
-            </span>
-          )}
-          {block.arrows !== false && (
-            <div className="sales-button-pair">
-              <Arrow direction="prev" onClick={() => move(-1)} disabled={position.index === 0} />
-              <Arrow direction="next" onClick={() => move(1)} disabled={position.end} />
-            </div>
-          )}
-        </div>
-      )}
-    </>
+      {items.length > swipeHintThreshold && <SwipeHint />}
+    </div>
   )
 }
 
@@ -357,9 +334,15 @@ export function Gallery({ block }: { block: SalesImageGallery }) {
       isMedia(image) && !configuredIDs.has(image.id) ? [{ image }] : [],
     ),
   ]
+  const previewSize = 6
+  const pageSize = 6
   const dialog = useRef<HTMLDialogElement>(null)
   const swipeStart = useRef<number | null>(null)
   const lastTrigger = useRef<HTMLButtonElement>(null)
+  const moreButton = useRef<HTMLButtonElement>(null)
+  const extraTiles = useRef<HTMLDivElement>(null)
+  const extraId = useId()
+  const [visible, setVisible] = useState(previewSize)
   const [active, setActive] = useState<number | null>(null)
   const selected = active === null ? null : gallery[active]
   const advance = (delta: number) => {
@@ -367,37 +350,83 @@ export function Gallery({ block }: { block: SalesImageGallery }) {
       setActive((current) => ((current ?? 0) + delta + gallery.length) % gallery.length)
   }
 
+  function showMore() {
+    const firstNewIndex = visible - previewSize
+    setVisible((previous) => previous + pageSize)
+    if (document.activeElement === moreButton.current) {
+      requestAnimationFrame(() => {
+        extraTiles.current?.querySelectorAll('button')[firstNewIndex]?.focus()
+      })
+    }
+  }
+
+  function tile(item: GalleryItem, index: number) {
+    return (
+      <button
+        className="sales-gallery-tile"
+        type="button"
+        key={item.id ?? index}
+        aria-label={
+          item.title ||
+          item.alt ||
+          (isMedia(item.image) && item.image.alt) ||
+          `Open afbeelding ${index + 1}`
+        }
+        onClick={(event) => {
+          lastTrigger.current = event.currentTarget
+          setActive(index)
+          dialog.current?.showModal()
+        }}
+      >
+        <div className="sales-frame">
+          <SalesImage
+            media={item.image}
+            focus={item.focus}
+            alt={item.alt}
+            sizes="(max-width: 690px) 74vw, (max-width: 900px) 50vw, 33vw"
+          />
+        </div>
+        {block.showTitles !== false && item.title && <span>{item.title}</span>}
+      </button>
+    )
+  }
+
+  if (!gallery.length) return null
+
   return (
     <>
-      <div className="sales-gallery">
-        {gallery.map((item, index) => (
+      <div className="sales-scroll-group">
+        <div
+          className="sales-gallery-track sales-swipe-row"
+          tabIndex={0}
+          role="region"
+          aria-label="Swipebare beeldgalerij"
+          style={{ '--sales-count': Math.min(gallery.length, swipeHintThreshold) } as CSSProperties}
+        >
+          {gallery.slice(0, previewSize).map(tile)}
+        </div>
+        {gallery.length > swipeHintThreshold && <SwipeHint />}
+        <div
+          id={extraId}
+          className="sales-gallery-extra"
+          ref={extraTiles}
+          hidden={visible <= previewSize}
+        >
+          {gallery
+            .slice(previewSize, visible)
+            .map((item, index) => tile(item, index + previewSize))}
+        </div>
+        {visible < gallery.length && (
           <button
-            className={`sales-gallery-tile sales-gallery-${item.size ?? (index % 5 === 0 ? 'large' : 'medium')}`}
+            className="sales-gallery-more"
             type="button"
-            key={item.id ?? index}
-            aria-label={
-              item.title ||
-              item.alt ||
-              (isMedia(item.image) && item.image.alt) ||
-              `Open afbeelding ${index + 1}`
-            }
-            onClick={(event) => {
-              lastTrigger.current = event.currentTarget
-              setActive(index)
-              dialog.current?.showModal()
-            }}
+            ref={moreButton}
+            onClick={showMore}
+            aria-controls={extraId}
           >
-            <div className="sales-frame">
-              <SalesImage
-                media={item.image}
-                focus={item.focus}
-                alt={item.alt}
-                sizes="(max-width: 760px) 70vw, 50vw"
-              />
-            </div>
-            {block.showTitles !== false && item.title && <span>{item.title}</span>}
+            Bekijk meer
           </button>
-        ))}
+        )}
       </div>
       <dialog
         ref={dialog}
@@ -492,7 +521,6 @@ export function Timeline({ block }: { block: SalesInteractiveTimeline }) {
       <article
         key={index}
         className={block.animate !== false ? 'sales-enter' : undefined}
-        style={accentStyle(selected)}
         aria-live="polite"
       >
         {isMedia(selected.image) && (
@@ -549,7 +577,7 @@ export function Stats({ block }: { block: SalesImpactStats }) {
       {(block.items ?? [])
         .filter((item) => item.amount != null || item.title || item.description)
         .map((item, index) => (
-          <article key={item.id ?? index} style={accentStyle(item)}>
+          <article key={item.id ?? index}>
             {block.showImages !== false && isMedia(item.image) && (
               <div className="sales-frame">
                 <SalesImage

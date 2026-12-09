@@ -1,3 +1,5 @@
+export const retiredLayeredCase = 'layeredCase'
+
 export const editorialLayouts = [
   { value: 'feature', label: 'Hoofdbeeld en twee details', slots: 3 },
   { value: 'story', label: 'Twee beelden en een groot tekstvlak', slots: 2 },

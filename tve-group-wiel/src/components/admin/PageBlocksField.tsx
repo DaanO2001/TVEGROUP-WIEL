@@ -15,6 +15,8 @@ import {
 import type { BlocksFieldClientProps } from 'payload'
 import { useId, useLayoutEffect, useRef } from 'react'
 
+import { retiredLayeredCase } from '@/lib/sales-layouts'
+
 export function PageBlocksField(props: BlocksFieldClientProps) {
   const { field, path, readOnly, schemaPath } = props
   const pathname = usePathname()
@@ -55,10 +57,10 @@ export function PageBlocksField(props: BlocksFieldClientProps) {
     if (changed) dispatchFields({ type: 'SET_ROW_COLLAPSED', path, updatedRows })
   }, [dispatchFields, path, rows])
 
-  const allowedBlocks = field.blocks.filter(
-    (block) =>
-      !Array.isArray(filter) || filter.includes(typeof block === 'string' ? block : block.slug),
-  )
+  const allowedBlocks = field.blocks.filter((block) => {
+    const slug = typeof block === 'string' ? block : block.slug
+    return slug !== retiredLayeredCase && (!Array.isArray(filter) || filter.includes(slug))
+  })
   const canAdd = !readOnly && (!field.maxRows || (rows?.length ?? 0) < field.maxRows)
 
   return (
