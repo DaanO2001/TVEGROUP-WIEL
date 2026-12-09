@@ -26,6 +26,7 @@ export function PageBlocksField(props: BlocksFieldClientProps) {
   const { closeModal } = useModal()
   const drawer = useId()
   const openedPath = useRef<string | null>(null)
+  const pendingRows = useRef(new Set<string>())
 
   useLayoutEffect(() => {
     if (initializing || !rows || openedPath.current === pathname) return
@@ -39,6 +40,20 @@ export function PageBlocksField(props: BlocksFieldClientProps) {
       })
     }
   }, [dispatchFields, initializing, path, pathname, rows])
+
+  useLayoutEffect(() => {
+    if (!rows || !pendingRows.current.size) return
+
+    let changed = false
+    const updatedRows = rows.map((row) => {
+      if (!row.id || row.isLoading || !pendingRows.current.delete(row.id) || !row.collapsed) {
+        return row
+      }
+      changed = true
+      return { ...row, collapsed: false }
+    })
+    if (changed) dispatchFields({ type: 'SET_ROW_COLLAPSED', path, updatedRows })
+  }, [dispatchFields, path, rows])
 
   const allowedBlocks = field.blocks.filter(
     (block) =>
@@ -63,7 +78,16 @@ export function PageBlocksField(props: BlocksFieldClientProps) {
             <BlockSelector
               blocks={allowedBlocks}
               onSelect={(blockType) => {
-                addFieldRow({ blockType, path, schemaPath: schemaPath ?? field.name })
+                const id = Array.from(crypto.getRandomValues(new Uint8Array(12)), (byte) =>
+                  byte.toString(16).padStart(2, '0'),
+                ).join('')
+                pendingRows.current.add(id)
+                addFieldRow({
+                  blockType,
+                  path,
+                  schemaPath: schemaPath ?? field.name,
+                  subFieldState: { id: { initialValue: id, value: id, valid: true } },
+                })
                 closeModal(drawer)
               }}
             />

@@ -356,7 +356,7 @@ export const pageLayoutField: BlocksField = {
   label: 'Paginablokken',
   labels: { singular: 'Blok', plural: 'Blokken' },
   admin: {
-    initCollapsed: false,
+    initCollapsed: true,
     className: 'page-editor-blocks',
     components: { Field: '@/components/admin/PageBlocksField#PageBlocksField' },
   },
