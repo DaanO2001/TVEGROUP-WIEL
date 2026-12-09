@@ -335,14 +335,12 @@ export function Gallery({ block }: { block: SalesImageGallery }) {
     ),
   ]
   const previewSize = 6
-  const pageSize = 6
   const dialog = useRef<HTMLDialogElement>(null)
   const swipeStart = useRef<number | null>(null)
   const lastTrigger = useRef<HTMLButtonElement>(null)
-  const moreButton = useRef<HTMLButtonElement>(null)
-  const extraTiles = useRef<HTMLDivElement>(null)
-  const extraId = useId()
-  const [visible, setVisible] = useState(previewSize)
+  const tiles = useRef<HTMLDivElement>(null)
+  const galleryId = useId()
+  const [expanded, setExpanded] = useState(false)
   const [active, setActive] = useState<number | null>(null)
   const selected = active === null ? null : gallery[active]
   const advance = (delta: number) => {
@@ -350,13 +348,11 @@ export function Gallery({ block }: { block: SalesImageGallery }) {
       setActive((current) => ((current ?? 0) + delta + gallery.length) % gallery.length)
   }
 
-  function showMore() {
-    const firstNewIndex = visible - previewSize
-    setVisible((previous) => previous + pageSize)
-    if (document.activeElement === moreButton.current) {
-      requestAnimationFrame(() => {
-        extraTiles.current?.querySelectorAll('button')[firstNewIndex]?.focus()
-      })
+  function toggleGallery() {
+    if (tiles.current) tiles.current.scrollLeft = 0
+    setExpanded(!expanded)
+    if (expanded) {
+      requestAnimationFrame(() => tiles.current?.scrollIntoView({ block: 'nearest' }))
     }
   }
 
@@ -383,10 +379,19 @@ export function Gallery({ block }: { block: SalesImageGallery }) {
             media={item.image}
             focus={item.focus}
             alt={item.alt}
-            sizes="(max-width: 690px) 74vw, (max-width: 900px) 50vw, 33vw"
+            sizes={
+              expanded
+                ? '(max-width: 900px) 50vw, 33vw'
+                : '(max-width: 690px) 74vw, (max-width: 900px) 50vw, 33vw'
+            }
           />
         </div>
-        {block.showTitles !== false && item.title && <span>{item.title}</span>}
+        {block.showTitles !== false && item.title && (
+          <>
+            <span className="card-shade" aria-hidden="true" />
+            <strong className="sales-gallery-title">{item.title}</strong>
+          </>
+        )}
       </button>
     )
   }
@@ -397,34 +402,26 @@ export function Gallery({ block }: { block: SalesImageGallery }) {
     <>
       <div className="sales-scroll-group">
         <div
-          className="sales-gallery-track sales-swipe-row"
-          tabIndex={0}
+          id={galleryId}
+          ref={tiles}
+          className={expanded ? 'sales-gallery-grid' : 'sales-gallery-track sales-swipe-row'}
+          tabIndex={expanded ? undefined : 0}
           role="region"
-          aria-label="Swipebare beeldgalerij"
+          aria-label={expanded ? 'Alle galerijbeelden' : 'Swipebare beeldgalerij'}
           style={{ '--sales-count': Math.min(gallery.length, swipeHintThreshold) } as CSSProperties}
         >
-          {gallery.slice(0, previewSize).map(tile)}
+          {(expanded ? gallery : gallery.slice(0, previewSize)).map(tile)}
         </div>
-        {gallery.length > swipeHintThreshold && <SwipeHint />}
-        <div
-          id={extraId}
-          className="sales-gallery-extra"
-          ref={extraTiles}
-          hidden={visible <= previewSize}
-        >
-          {gallery
-            .slice(previewSize, visible)
-            .map((item, index) => tile(item, index + previewSize))}
-        </div>
-        {visible < gallery.length && (
+        {gallery.length > swipeHintThreshold && !expanded && <SwipeHint />}
+        {gallery.length > swipeHintThreshold && (
           <button
             className="sales-gallery-more"
             type="button"
-            ref={moreButton}
-            onClick={showMore}
-            aria-controls={extraId}
+            onClick={toggleGallery}
+            aria-controls={galleryId}
+            aria-expanded={expanded}
           >
-            Bekijk meer
+            {expanded ? 'Bekijk minder' : 'Bekijk meer'}
           </button>
         )}
       </div>

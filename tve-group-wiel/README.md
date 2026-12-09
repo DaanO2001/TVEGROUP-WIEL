@@ -56,7 +56,7 @@ Vul eerst de tekst en beelden in. Gebruik **Weergave aanpassen** voor de beeldve
 
 - Open **Afbeeldingen uitlijnen** om de twee vergelijkingsbeelden apart te verschuiven en in te zoomen.
 - Kies de hoofdafbeelding en klik op **Hotspot toevoegen**. Klik op de foto om een punt te plaatsen. Sleep het daarna waar nodig. Via **Test hotspots** kun je het informatiepaneel aantikken zoals op de presentatiepagina.
-- In **Beeldgalerij** kies je desgewenst meerdere bestanden tegelijk. Klik op **Voeg selectie toe aan bewerkbare beelden** om die beelden te sorteren of een eigen titel of focuspunt te geven. Bezoekers kunnen door de eerste rij swipen en met **Bekijk meer** extra rijen tonen.
+- In **Beeldgalerij** kies je desgewenst meerdere bestanden tegelijk. Klik op **Voeg selectie toe aan bewerkbare beelden** om die beelden te sorteren of een eigen titel of focuspunt te geven. Bezoekers kunnen door de eerste rij swipen of met **Bekijk meer** alle foto’s in rijen zien. **Bekijk minder** gaat terug naar de swipebare rij.
 
 Publiceer via **Publiceer wijzigingen**. Open op de iPad het rad terwijl je online bent en kies **Presentatie offline opslaan**. Wacht tot de app bevestigt dat de presentatie offline beschikbaar is. Na het publiceren van wijzigingen werk je de lokale kopie bij via **Offline versie vernieuwen**. Die kopie is per browser of geïnstalleerde webapp. Sla haar daarom op vanuit de versie die je tijdens het gesprek gebruikt. Voor externe websites achter een link blijft internet nodig.
 
