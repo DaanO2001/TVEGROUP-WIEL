@@ -7,6 +7,7 @@ import { PageBlockLabel as PageBlockLabel_630e8df5a29629f60606b21169247305 } fro
 import { ObjectPositionField as ObjectPositionField_58d7db81105ffbc00184e6ba84c6c9d2 } from '@/components/admin/ObjectPositionField'
 import { BrandColorPresetField as BrandColorPresetField_11ac12b8ab2e4d6c4fa4eb1497c28a57 } from '@/components/admin/BrandColorField'
 import { CardTitleLabel as CardTitleLabel_69840381c6b74c447f747b43cb746ea9 } from '@/components/admin/CardTitleLabel'
+import { PageBlocksField as PageBlocksField_8cd5e2793c3b1e072189aa7bde7b2dcd } from '@/components/admin/PageBlocksField'
 import { PageHistoryMenuItem as PageHistoryMenuItem_856a41ef5b5e661299c9d09b810d3daf } from '@/components/admin/PageHistoryMenuItem'
 import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -22,7 +23,7 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { HeadingFeatureClient as HeadingFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ParagraphFeatureClient as ParagraphFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
-import { WheelAppearanceLabel as WheelAppearanceLabel_de68f0d482577f96e557d85fcd972bdd } from '@/components/admin/WheelLabels'
+import { WheelAppearanceField as WheelAppearanceField_993fa5e174a88c830d753df1f4e78a35 } from '@/components/admin/WheelAppearanceField'
 import { WheelWordLabel as WheelWordLabel_de68f0d482577f96e557d85fcd972bdd } from '@/components/admin/WheelLabels'
 import { WebsiteContentNav as WebsiteContentNav_3fcd056792f7de0eed4a2a43191642f3 } from '@/components/admin/WebsiteContentNav'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
@@ -51,6 +52,7 @@ export const importMap = {
   "@/components/admin/ObjectPositionField#ObjectPositionField": ObjectPositionField_58d7db81105ffbc00184e6ba84c6c9d2,
   "@/components/admin/BrandColorField#BrandColorPresetField": BrandColorPresetField_11ac12b8ab2e4d6c4fa4eb1497c28a57,
   "@/components/admin/CardTitleLabel#CardTitleLabel": CardTitleLabel_69840381c6b74c447f747b43cb746ea9,
+  "@/components/admin/PageBlocksField#PageBlocksField": PageBlocksField_8cd5e2793c3b1e072189aa7bde7b2dcd,
   "@/components/admin/PageHistoryMenuItem#PageHistoryMenuItem": PageHistoryMenuItem_856a41ef5b5e661299c9d09b810d3daf,
   "@payloadcms/ui#LLMInstructionsDescription": LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,
@@ -66,7 +68,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#HeadingFeatureClient": HeadingFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ParagraphFeatureClient": ParagraphFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/ui/rsc#LLMInstructionsCell": LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a,
-  "@/components/admin/WheelLabels#WheelAppearanceLabel": WheelAppearanceLabel_de68f0d482577f96e557d85fcd972bdd,
+  "@/components/admin/WheelAppearanceField#WheelAppearanceField": WheelAppearanceField_993fa5e174a88c830d753df1f4e78a35,
   "@/components/admin/WheelLabels#WheelWordLabel": WheelWordLabel_de68f0d482577f96e557d85fcd972bdd,
   "@/components/admin/WebsiteContentNav#WebsiteContentNav": WebsiteContentNav_3fcd056792f7de0eed4a2a43191642f3,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e,

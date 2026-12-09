@@ -11,7 +11,7 @@ export function WheelWordLabel() {
 export function WheelAppearanceLabel() {
   return (
     <>
-      <span className="sr-only">Uiterlijk</span>
+      <span>Uiterlijk instellingen</span>
       <svg
         aria-hidden="true"
         fill="none"

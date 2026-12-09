@@ -391,5 +391,9 @@ export const pageLayoutField: Field = {
   blocks: homepageBlocks,
   label: 'Paginablokken',
   labels: { singular: 'Blok', plural: 'Blokken' },
-  admin: { initCollapsed: true, className: 'page-editor-blocks' },
+  admin: {
+    initCollapsed: true,
+    className: 'page-editor-blocks',
+    components: { Field: '@/components/admin/PageBlocksField#PageBlocksField' },
+  },
 }
