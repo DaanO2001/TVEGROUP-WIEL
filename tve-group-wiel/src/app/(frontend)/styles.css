@@ -1005,7 +1005,8 @@ a.expertise-link:focus-visible .expertise-arrow {
   padding: 0;
   color: var(--wheel-text-muted, rgba(255, 255, 255, 0.6));
   filter: blur(0.65px);
-  transition: filter 220ms ease;
+  opacity: 0.72;
+  transition: filter 220ms ease, opacity 220ms ease;
   font-family: 'Barlow Condensed:SemiBold', sans-serif;
   font-size: var(--label-size);
   font-weight: 600;
@@ -1031,6 +1032,7 @@ a.expertise-link:focus-visible .expertise-arrow {
 .discipline-wheel-label:focus-visible {
   color: var(--wheel-text, #fff);
   filter: none;
+  opacity: 1;
 }
 
 @media (prefers-reduced-motion: reduce) {

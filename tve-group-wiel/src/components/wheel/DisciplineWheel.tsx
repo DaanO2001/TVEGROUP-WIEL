@@ -32,10 +32,32 @@ export function DisciplineWheel({
   const gesture = useRef<{ x: number; y: number } | null>(null)
   const lastMove = useRef(-Infinity)
   const lastSwipe = useRef(-Infinity)
+  const spokes = useRef<HTMLDivElement>(null)
+  const previousPosition = useRef(position)
   const count = items.length || 1
   const selected = ((position % count) + count) % count
   const step = 360 / count
   const durationMultiplier = 100 / visual.rotationSpeed
+  const turnDuration = 480 * durationMultiplier
+
+  useEffect(() => {
+    const hasTurned = previousPosition.current !== position
+    previousPosition.current = position
+    const wheel = spokes.current
+    if (!hasTurned || !wheel || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+
+    const motionBlur = wheel.animate(
+      [
+        { filter: 'blur(0px)' },
+        { filter: 'blur(2.2px)', offset: 0.18 },
+        { filter: 'blur(0px)' },
+      ],
+      { duration: turnDuration },
+    )
+    return () => motionBlur.cancel()
+  }, [position, turnDuration])
 
   useEffect(() => {
     if (count < 2 || hasFocus || isDragging) return
@@ -82,7 +104,7 @@ export function DisciplineWheel({
           '--wheel-text': visual.textColor,
           '--wheel-text-muted': visual.mutedTextColor,
           '--wheel-radius': `clamp(150px, 28vw, ${visual.wheelRadius}px)`,
-          '--wheel-turn-duration': `${480 * durationMultiplier}ms`,
+          '--wheel-turn-duration': `${turnDuration}ms`,
           '--wheel-label-size': `clamp(14px, 4.4vw, ${visual.labelSize}px)`,
           '--wheel-logo-width': `clamp(86px, 30vw, ${visual.logoWidth}px)`,
           // The letters in the bundled 209px-high logo end at pixel 172.
@@ -153,6 +175,7 @@ export function DisciplineWheel({
             />
             <div
               className="discipline-wheel-spokes"
+              ref={spokes}
               style={{ '--rotation': `${-position * step}deg` } as CSSProperties}
             >
               {items.map((item, index) => (

@@ -23,7 +23,7 @@ import { ItalicFeatureClient as ItalicFeatureClient_e70f5e05f09f93e00b997edb1ef0
 import { HeadingFeatureClient as HeadingFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { ParagraphFeatureClient as ParagraphFeatureClient_e70f5e05f09f93e00b997edb1ef0c864 } from '@payloadcms/richtext-lexical/client'
 import { LLMInstructionsCell as LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
-import { WheelAppearanceField as WheelAppearanceField_993fa5e174a88c830d753df1f4e78a35 } from '@/components/admin/WheelAppearanceField'
+import { WheelSettingsField as WheelSettingsField_87454de2318bc243cb5962f52dd90f0e } from '@/components/admin/WheelSettingsField'
 import { WheelWordLabel as WheelWordLabel_de68f0d482577f96e557d85fcd972bdd } from '@/components/admin/WheelLabels'
 import { WebsiteContentNav as WebsiteContentNav_3fcd056792f7de0eed4a2a43191642f3 } from '@/components/admin/WebsiteContentNav'
 import { VercelBlobClientUploadHandler as VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e } from '@payloadcms/storage-vercel-blob/client'
@@ -68,7 +68,7 @@ export const importMap = {
   "@payloadcms/richtext-lexical/client#HeadingFeatureClient": HeadingFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/richtext-lexical/client#ParagraphFeatureClient": ParagraphFeatureClient_e70f5e05f09f93e00b997edb1ef0c864,
   "@payloadcms/ui/rsc#LLMInstructionsCell": LLMInstructionsCell_ab83ff7e88da8d3530831f296ec4756a,
-  "@/components/admin/WheelAppearanceField#WheelAppearanceField": WheelAppearanceField_993fa5e174a88c830d753df1f4e78a35,
+  "@/components/admin/WheelSettingsField#WheelSettingsField": WheelSettingsField_87454de2318bc243cb5962f52dd90f0e,
   "@/components/admin/WheelLabels#WheelWordLabel": WheelWordLabel_de68f0d482577f96e557d85fcd972bdd,
   "@/components/admin/WebsiteContentNav#WebsiteContentNav": WebsiteContentNav_3fcd056792f7de0eed4a2a43191642f3,
   "@payloadcms/storage-vercel-blob/client#VercelBlobClientUploadHandler": VercelBlobClientUploadHandler_16c82c5e25f430251a3e3ba57219ff4e,

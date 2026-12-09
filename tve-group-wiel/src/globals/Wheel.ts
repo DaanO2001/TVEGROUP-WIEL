@@ -18,9 +18,9 @@ export const Wheel: GlobalConfig = {
   fields: [
     {
       type: 'collapsible',
-      label: 'Uiterlijk instellingen',
+      label: 'Rad-instellingen',
       admin: {
-        components: { Field: '@/components/admin/WheelAppearanceField#WheelAppearanceField' },
+        components: { Field: '@/components/admin/WheelSettingsField#WheelSettingsField' },
       },
       fields: [
         {

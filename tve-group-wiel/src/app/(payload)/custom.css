@@ -213,11 +213,11 @@
   background: var(--cms-raised);
 }
 
-.wheel-appearance > .collapsible {
+.wheel-settings > .collapsible {
   background: transparent;
 }
 
-.wheel-appearance > .collapsible > .collapsible__toggle-wrap {
+.wheel-settings > .collapsible > .collapsible__toggle-wrap {
   width: fit-content;
   max-width: 100%;
   height: 44px;
@@ -228,19 +228,19 @@
   font-weight: 650;
 }
 
-.wheel-appearance > .collapsible:not(.collapsible--style-error) > .collapsible__toggle-wrap {
+.wheel-settings > .collapsible:not(.collapsible--style-error) > .collapsible__toggle-wrap {
   background: var(--cms-raised);
   border-color: var(--cms-border);
 }
 
-.wheel-appearance > .collapsible:not(.collapsible--style-error) > .collapsible__toggle-wrap:hover,
-.wheel-appearance
+.wheel-settings > .collapsible:not(.collapsible--style-error) > .collapsible__toggle-wrap:hover,
+.wheel-settings
   > .collapsible:not(.collapsible--style-error, .collapsible--collapsed)
   > .collapsible__toggle-wrap {
   background: var(--cms-selected);
 }
 
-.wheel-appearance
+.wheel-settings
   .collapsible-field__collapsible
   > .collapsible__toggle-wrap
   .collapsible__toggle:focus-visible {
@@ -248,7 +248,7 @@
   animation: none;
 }
 
-.wheel-appearance
+.wheel-settings
   .collapsible-field__collapsible
   > .collapsible__toggle-wrap
   .collapsible__header-wrap {
@@ -256,27 +256,50 @@
   padding: 0;
 }
 
-.wheel-appearance .collapsible-field__row-label-wrap svg {
+.wheel-settings .collapsible-field__row-label-wrap svg {
   flex-shrink: 0;
 }
 
-.wheel-appearance
+.wheel-settings
   .collapsible-field__collapsible
   > .collapsible__toggle-wrap
   .collapsible__actions-wrap {
   display: none;
 }
 
-.wheel-appearance .collapsible-field__collapsible > .collapsible__toggle-wrap .error-pill {
+.wheel-settings .collapsible-field__collapsible > .collapsible__toggle-wrap .error-pill {
   position: absolute;
   inset-inline-end: calc(100% + 8px);
 }
 
-.wheel-appearance > .collapsible .collapsible__content {
+.wheel-settings > .collapsible .collapsible__content {
   margin-top: 12px;
   background: var(--cms-surface);
   border: 1px solid var(--cms-border);
   border-radius: 12px;
+}
+
+.wheel-speed-control {
+  display: grid;
+  gap: 10px;
+  max-width: 520px;
+}
+
+.wheel-speed-control__label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.wheel-speed-control output {
+  font-variant-numeric: tabular-nums;
+}
+
+.wheel-speed-control input {
+  width: 100%;
+  margin: 0;
+  accent-color: var(--cms-accent);
 }
 
 .wheel-word-editor {

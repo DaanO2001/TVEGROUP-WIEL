@@ -29,7 +29,7 @@ De nieuwe database begint leeg. De Figma Make-ZIP bevat het schema en de code. D
 
 ## Rad en pagina’s
 
-De tool opent met het rad. Zet in de pagina-editor **Tonen op het rad** aan om de pagina na publicatie te tonen. Via **Rad** kun je de volgorde en de getoonde woorden aanpassen. Het gedeelde logo voor het rad en alle presentatiekoppen stel je in via **Rad → Uiterlijk**. De oorspronkelijke **Startpagina** staat ook onder **Pagina’s**. Vanuit elke CMS-pagina kun je terug naar het rad.
+De tool opent met het rad. Zet in de pagina-editor **Tonen op het rad** aan om de pagina na publicatie te tonen. Via **Rad** kun je de volgorde en de getoonde woorden aanpassen. Onder **Rad-instellingen** regel je de draaisnelheid met een slider. De oorspronkelijke **Startpagina** staat ook onder **Pagina’s**. Vanuit elke CMS-pagina kun je terug naar het rad.
 
 ## Accounts en rechten
 

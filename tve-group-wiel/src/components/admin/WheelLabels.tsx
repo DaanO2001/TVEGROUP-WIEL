@@ -8,10 +8,10 @@ export function WheelWordLabel() {
   return <span className="wheel-word-label">{data?.label?.trim() || 'Nieuw woord'}</span>
 }
 
-export function WheelAppearanceLabel() {
+export function WheelSettingsLabel() {
   return (
     <>
-      <span>Uiterlijk instellingen</span>
+      <span>Rad-instellingen</span>
       <svg
         aria-hidden="true"
         fill="none"
