@@ -24,10 +24,7 @@ export const metadata: Metadata = {
   title,
   description,
   robots: makeSiteSettings.robots?.index === false ? { follow: false, index: false } : undefined,
-  icons: {
-    icon: favicon || undefined,
-    apple: { url: '/apple-touch-icon.png', sizes: '180x180', type: 'image/png' },
-  },
+  icons: favicon ? { icon: favicon } : undefined,
   openGraph: {
     title,
     description,
@@ -49,6 +46,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang={language}>
       <head>
+        <link rel="manifest" href="/manifest.webmanifest" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon-152x152.png" sizes="152x152" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon-167x167.png" sizes="167x167" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" sizes="180x180" />
         {renderHeadCustomCode(customScripts?.headStart, 'head-start')}
         {renderHeadCustomCode(customScripts?.headEnd, 'head-end')}
       </head>

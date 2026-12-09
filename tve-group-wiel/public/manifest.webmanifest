@@ -1,0 +1,13 @@
+{
+  "id": "/",
+  "name": "TVE Group Wiel",
+  "short_name": "TVE Wiel",
+  "start_url": "/rad",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#1e335d",
+  "theme_color": "#1e335d",
+  "icons": [
+    { "src": "/webapp-icon-512x512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
