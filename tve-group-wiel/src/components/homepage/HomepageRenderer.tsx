@@ -42,13 +42,13 @@ function PresentationHeader({
           />
         ) : (
           <Image
-            alt="TVE"
-            className="tve-logo"
-            height={209}
+            alt="TVE Group — Visualizing your world"
+            className="tve-logo tve-logo--full"
+            height={291}
             loading="eager"
-            src="/rad/logo.png"
+            src="/brand/tve-group-logo-diap.svg"
             unoptimized
-            width={517}
+            width={858}
           />
         )}
       </SmartLink>

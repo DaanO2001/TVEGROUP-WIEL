@@ -105,7 +105,7 @@
 
 .presentation-header {
   display: flex;
-  height: 56px;
+  min-height: 56px;
   align-items: center;
   gap: 14px;
   padding-bottom: 12px;
@@ -123,6 +123,12 @@
   height: 43px;
   object-fit: contain;
   object-position: left center;
+}
+
+.tve-logo.tve-logo--full {
+  width: clamp(172px, 26vw, 264px);
+  max-width: none;
+  height: auto;
 }
 
 .presentation-subtitle {
@@ -600,10 +606,6 @@ a.expertise-link:focus-visible .expertise-arrow {
   .page-shell {
     gap: 40px;
     padding: 24px 20px 48px;
-  }
-
-  .presentation-header {
-    height: auto;
   }
 
   .tve-logo {
