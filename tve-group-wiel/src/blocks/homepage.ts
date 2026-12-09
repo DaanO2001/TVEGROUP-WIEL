@@ -270,8 +270,8 @@ export const ProjectsBlock: Block = {
             defaultValue: 'cover',
             options: [
               { label: 'Volledige afbeelding', value: 'cover' },
-              { label: 'Apparaat op groene achtergrond', value: 'deviceGreen' },
-              { label: 'Apparaat op gouden achtergrond', value: 'deviceGold' },
+              { label: 'Apparaat met groen kader', value: 'deviceGreen' },
+              { label: 'Apparaat met goudkleurig kader', value: 'deviceGold' },
             ],
           },
         ]),

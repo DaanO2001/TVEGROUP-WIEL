@@ -16,7 +16,7 @@
   padding: 8px 11px;
   border: 1px solid var(--theme-elevation-150);
   border-radius: var(--style-radius-s);
-  background: var(--theme-input-bg);
+  background: var(--cms-action-surface);
   cursor: pointer;
 }
 
@@ -52,7 +52,7 @@
   justify-content: flex-start;
   border: 0;
   border-radius: 0;
-  background: transparent;
+  background: var(--cms-action-surface);
   text-align: left;
 }
 
@@ -62,7 +62,7 @@
 
 .brand-color-options button:hover,
 .brand-color-options button[aria-pressed='true'] {
-  background: var(--theme-elevation-150);
+  background: var(--cms-action-hover);
 }
 
 .brand-color-options button > :last-child:not(:nth-child(2)) {
@@ -117,10 +117,6 @@
   flex: 0 0 auto;
   border-radius: 999px;
   box-shadow: 0 0 0 4px color-mix(in srgb, currentColor 8%, transparent);
-}
-
-.brand-color-dot--custom {
-  background: conic-gradient(#e31480, #ea6611, #b69c38, #1480c3, #7f1c5f, #e31480);
 }
 
 @media (max-width: 720px) {

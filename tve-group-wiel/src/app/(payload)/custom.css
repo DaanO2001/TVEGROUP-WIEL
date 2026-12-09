@@ -5,7 +5,8 @@
   --cms-selected: #e7edff;
   --cms-border: #d7dfea;
   --cms-accent: #385ac9;
-  --cms-accent-hover: #2e49a5;
+  --cms-action-surface: #e4edf5;
+  --cms-action-hover: #dae6f0;
 }
 
 [data-theme='dark'] {
@@ -15,7 +16,8 @@
   --cms-selected: #2b3e62;
   --cms-border: #39495f;
   --cms-accent: #4567d9;
-  --cms-accent-hover: #3a57bd;
+  --cms-action-surface: #2b3b4e;
+  --cms-action-hover: #32465c;
 }
 
 .doc-tabs:not(:has(li)),
@@ -178,15 +180,27 @@
   line-height: 1.15;
 }
 
-.doc-controls .btn--style-primary:not(:disabled, [aria-disabled='true']),
-.collection-list--pages .list-controls__create-new {
-  background: var(--cms-accent);
-  color: #fff;
+/* Give filled actions the same surface as the tiles, including split buttons. */
+:is(.btn--style-primary, .btn--style-secondary, .btn--style-pill):not(
+  .btn--disabled,
+  :disabled,
+  [aria-disabled='true']
+),
+.btn--withPopup:is(.btn--style-primary, .btn--style-secondary):not(.btn--disabled)
+  :is(.btn, .popup-button):not(:disabled, [aria-disabled='true']) {
+  background: var(--cms-action-surface);
+  color: var(--color-text);
+  border-color: var(--cms-border);
 }
 
-.doc-controls .btn--style-primary:not(:disabled, [aria-disabled='true']):hover,
-.collection-list--pages .list-controls__create-new:hover {
-  background: var(--cms-accent-hover);
+:is(.btn--style-primary, .btn--style-secondary, .btn--style-pill):not(
+    .btn--disabled,
+    :disabled,
+    [aria-disabled='true']
+  ):hover,
+.btn--withPopup:is(.btn--style-primary, .btn--style-secondary):not(.btn--disabled)
+  :is(.btn, .popup-button):not(:disabled, [aria-disabled='true']):hover {
+  background: var(--cms-action-hover);
 }
 
 .template-default__wrap .collection-list .table {
@@ -229,7 +243,7 @@
 }
 
 .wheel-settings > .collapsible:not(.collapsible--style-error) > .collapsible__toggle-wrap {
-  background: var(--cms-raised);
+  background: var(--cms-action-surface);
   border-color: var(--cms-border);
 }
 
@@ -237,7 +251,7 @@
 .wheel-settings
   > .collapsible:not(.collapsible--style-error, .collapsible--collapsed)
   > .collapsible__toggle-wrap {
-  background: var(--cms-selected);
+  background: var(--cms-action-hover);
 }
 
 .wheel-settings
@@ -303,12 +317,7 @@
 }
 
 .wheel-word-editor {
-  --wheel-card-bg: #e4edf5;
   gap: 12px;
-}
-
-[data-theme='dark'] .wheel-word-editor {
-  --wheel-card-bg: #2b3b4e;
 }
 
 .wheel-word-editor .array-field__title {
@@ -335,8 +344,8 @@
 .wheel-word-editor .array-field__row--no-errors > .collapsible__toggle-wrap,
 .wheel-word-editor .array-field__row--no-errors > .collapsible__toggle-wrap:hover,
 .wheel-word-editor .array-field__row--no-errors .collapsible__content {
-  background: var(--wheel-card-bg);
-  border-color: var(--wheel-card-bg);
+  background: var(--cms-action-surface);
+  border-color: var(--cms-action-surface);
 }
 
 .wheel-word-editor .array-field__row-header {
@@ -398,14 +407,23 @@
 }
 
 .page-editor-blocks .blocks-field__row:not(.collapsible--style-error) > .collapsible__toggle-wrap {
-  background: var(--cms-surface);
+  background: var(--cms-action-surface);
   border-color: var(--cms-border);
 }
 
 .page-editor-blocks
   .blocks-field__row:not(.collapsible--style-error)
   > .collapsible__toggle-wrap:hover {
-  background: var(--cms-raised);
+  background: var(--cms-action-hover);
+}
+
+.page-editor-blocks .array-field__row--no-errors > .collapsible__toggle-wrap,
+.document-card {
+  background: var(--cms-action-surface);
+}
+
+.page-editor-blocks .array-field__row--no-errors > .collapsible__toggle-wrap:hover {
+  background: var(--cms-action-hover);
 }
 
 .page-editor-blocks .collapsible.blocks-field__row > .collapsible__toggle-wrap {
@@ -522,7 +540,7 @@
 }
 
 .page-editor-secondary > .collapsible > .collapsible__toggle-wrap {
-  background: var(--cms-raised);
+  background: var(--cms-action-surface);
   color: var(--color-text-secondary);
 }
 
@@ -531,7 +549,7 @@
   min-height: 60px;
   align-items: center;
   justify-content: center;
-  background: var(--cms-selected);
+  background: var(--cms-action-surface);
   border: 1px dashed var(--cms-accent);
   border-radius: 14px;
 }
@@ -580,11 +598,11 @@
   gap: 10px;
   border: 1px solid var(--cms-border);
   border-radius: 12px;
-  background: var(--cms-surface);
+  background: var(--cms-action-surface);
 }
 
 .blocks-drawer__block .thumbnail-card--selected {
-  background: var(--cms-selected);
+  background: var(--cms-action-hover);
   border-color: var(--cms-accent);
 }
 

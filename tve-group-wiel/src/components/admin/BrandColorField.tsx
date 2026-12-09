@@ -48,8 +48,8 @@ export function BrandColorPresetField({
         >
           <span
             aria-hidden="true"
-            className={`brand-color-dot ${selectedOption ? '' : 'brand-color-dot--custom'}`}
-            style={selectedOption ? { background: selectedOption.color } : undefined}
+            className="brand-color-dot"
+            style={{ backgroundColor: selectedOption?.color ?? customColor }}
           />
           <span>{selectedOption?.label ?? 'Aangepaste kleur'}</span>
           <svg aria-hidden="true" fill="none" height="18" viewBox="0 0 18 18" width="18">
@@ -82,7 +82,11 @@ export function BrandColorPresetField({
               onClick={() => setValue('custom')}
               type="button"
             >
-              <span aria-hidden="true" className="brand-color-dot brand-color-dot--custom" />
+              <span
+                aria-hidden="true"
+                className="brand-color-dot"
+                style={{ backgroundColor: customColor }}
+              />
               <span>Aangepaste kleur</span>
               {!value || value === 'custom' ? <span aria-hidden="true">✓</span> : null}
             </button>
