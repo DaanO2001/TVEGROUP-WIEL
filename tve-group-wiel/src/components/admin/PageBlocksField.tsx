@@ -1,15 +1,30 @@
 'use client'
 
-import { BlocksField, useFormFields, useFormInitializing, usePathname } from '@payloadcms/ui'
+import {
+  BlockSelector,
+  BlocksField,
+  CirclePlusIcon,
+  Drawer,
+  DrawerToggler,
+  useForm,
+  useFormFields,
+  useFormInitializing,
+  useModal,
+  usePathname,
+} from '@payloadcms/ui'
 import type { BlocksFieldClientProps } from 'payload'
-import { useLayoutEffect, useRef } from 'react'
+import { useId, useLayoutEffect, useRef } from 'react'
 
 export function PageBlocksField(props: BlocksFieldClientProps) {
-  const { path } = props
+  const { field, path, readOnly, schemaPath } = props
   const pathname = usePathname()
   const initializing = useFormInitializing()
   const rows = useFormFields(([fields]) => fields[path]?.rows)
   const dispatchFields = useFormFields(([, dispatch]) => dispatch)
+  const filter = useFormFields(([fields]) => fields[path]?.filterOptions)
+  const { addFieldRow, disabled } = useForm()
+  const { closeModal } = useModal()
+  const drawer = useId()
   const openedPath = useRef<string | null>(null)
 
   useLayoutEffect(() => {
@@ -25,5 +40,36 @@ export function PageBlocksField(props: BlocksFieldClientProps) {
     }
   }, [dispatchFields, initializing, path, pathname, rows])
 
-  return <BlocksField {...props} />
+  const allowedBlocks = field.blocks.filter(
+    (block) =>
+      !Array.isArray(filter) || filter.includes(typeof block === 'string' ? block : block.slug),
+  )
+  const canAdd = !readOnly && (!field.maxRows || (rows?.length ?? 0) < field.maxRows)
+
+  return (
+    <div className="page-block-editor">
+      <BlocksField {...props} />
+      {canAdd && (
+        <>
+          <DrawerToggler
+            className="page-editor-add-block"
+            disabled={disabled || initializing}
+            slug={drawer}
+          >
+            <CirclePlusIcon />
+            Voeg blok toe
+          </DrawerToggler>
+          <Drawer slug={drawer} title="Voeg blok toe">
+            <BlockSelector
+              blocks={allowedBlocks}
+              onSelect={(blockType) => {
+                addFieldRow({ blockType, path, schemaPath: schemaPath ?? field.name })
+                closeModal(drawer)
+              }}
+            />
+          </Drawer>
+        </>
+      )}
+    </div>
+  )
 }

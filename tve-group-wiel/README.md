@@ -46,6 +46,7 @@ Klik op je e-mailadres om je rol te zien. Via **Beheerders** kunnen admins accou
 ## Interactieve presentatieblokken
 
 Open een pagina in **Pagina’s → Voeg Blok toe**. Naast de bestaande blokken vind je drie nieuwe groepen.
+Klik op een miniatuur om het blok direct toe te voegen. Elke nieuwe pagina begint met een **Presentatiekop** waarin je de ondertitel kunt invullen. Gebruik **Bewaar concept** of **Publiceer wijzigingen** om een nieuwe pagina voor het eerst op te slaan.
 
 - **Presentatie & introductie** — Split screen, Fullscreen hero, Editorial grid en Gelaagde projectcase.
 - **Interactief & visueel** — Beeldcarrousel, Voor & na slider, Interactieve hotspots en Beeldgalerij.
@@ -60,4 +61,6 @@ Vul eerst de tekst en beelden in. Gebruik **Weergave aanpassen** voor de beeldve
 
 Publiceer via **Publiceer wijzigingen**. Open op de iPad het rad terwijl je online bent en kies **Presentatie offline opslaan**. Wacht tot de app bevestigt dat de presentatie offline beschikbaar is. Na het publiceren van wijzigingen werk je de lokale kopie bij via **Offline versie vernieuwen**. Die kopie is per browser of geïnstalleerde webapp. Sla haar daarom op vanuit de versie die je tijdens het gesprek gebruikt. Voor externe websites achter een link blijft internet nodig.
 
-Open lokaal **`/layout-playground`** om alle tien voorbeelden of één blok tegelijk te bekijken. De pagina gebruikt de gewone paginarenderer, lokale voorbeeldbeelden en waar beschikbaar beelden uit de lokale mediabibliotheek. Alle resultaatcijfers zijn fictief. Gebruik bij een lokale productiebuild `TVE_LAYOUT_PLAYGROUND=1` om de route te openen. De Playground is op Vercel-productie afgeschermd.
+Kies **TESTPAGINA** op het rad om voorbeelden van alle vijftien blokken te bekijken. De beelden komen uit bestaande gepubliceerde pagina’s en de resultaatcijfers zijn fictief.
+
+Open lokaal **`/layout-playground`** om de tien nieuwe blokken tegelijk of afzonderlijk te bekijken. Gebruik bij een lokale productiebuild `TVE_LAYOUT_PLAYGROUND=1` om de route te openen. De Playground is op Vercel-productie afgeschermd.

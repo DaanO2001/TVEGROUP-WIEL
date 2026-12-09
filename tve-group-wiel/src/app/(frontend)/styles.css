@@ -64,6 +64,7 @@
 }
 
 :root {
+  --tve-orange: #ea6611;
   --action-surface: #e4edf5;
   --action-hover: #dae6f0;
   --action-ink: #233059;
@@ -104,12 +105,22 @@
 }
 
 .presentation-header {
+  position: relative;
   display: flex;
   min-height: 56px;
   align-items: center;
   gap: 14px;
   padding-bottom: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.presentation-header::after {
+  position: absolute;
+  inset: auto auto -1px 0;
+  width: 52px;
+  height: 2px;
+  background: var(--tve-orange);
+  content: '';
 }
 
 .tve-logo-link {
@@ -788,9 +799,13 @@ a.expertise-link:focus-visible .expertise-arrow {
 .section-link span {
   display: grid;
   width: 40px;
-  height: 40px;
   place-items: center;
   margin-inline-end: -14px;
+  align-self: stretch;
+  height: auto;
+  min-height: 40px;
+  border-radius: 0 6px 6px 0;
+  background: var(--tve-orange);
 }
 
 .hero-image-link {

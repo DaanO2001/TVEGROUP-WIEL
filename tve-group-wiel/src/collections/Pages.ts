@@ -3,6 +3,7 @@ import type { CollectionConfig, PayloadRequest } from 'payload'
 import { pageLayoutField } from '@/blocks/homepage'
 
 const isAdmin = ({ req }: { req: PayloadRequest }) => req.user?.collection === 'admins'
+const presentationHeader = { blockType: 'presentationHeader', enabled: true } as const
 
 export const Pages: CollectionConfig = {
   slug: 'pages',
@@ -34,7 +35,28 @@ export const Pages: CollectionConfig = {
     delete: isAdmin,
     readVersions: isAdmin,
   },
-  versions: { drafts: { autosave: true } },
+  // Keep the new-page form in place until the editor saves or publishes it.
+  versions: { drafts: { validate: true, autosave: { showSaveDraftButton: true } } },
+  hooks: {
+    beforeValidate: [
+      ({ data, operation }) => {
+        if (!data || (operation !== 'create' && data.layout === undefined)) return data
+        if (data.layout != null && !Array.isArray(data.layout)) return data
+        const layout: unknown[] = data.layout ?? []
+        if (
+          layout.some(
+            (block) =>
+              block &&
+              typeof block === 'object' &&
+              'blockType' in block &&
+              block.blockType === 'presentationHeader',
+          )
+        )
+          return data
+        return { ...data, layout: [{ ...presentationHeader }, ...layout] }
+      },
+    ],
+  },
   fields: [
     {
       name: 'addToWheel',
@@ -59,6 +81,6 @@ export const Pages: CollectionConfig = {
       admin: { hidden: true },
       hooks: { beforeDuplicate: [() => null] },
     },
-    pageLayoutField,
+    { ...pageLayoutField, defaultValue: () => [{ ...presentationHeader }] },
   ],
 }

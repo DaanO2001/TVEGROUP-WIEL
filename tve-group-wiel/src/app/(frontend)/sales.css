@@ -639,6 +639,7 @@
 }
 .presentation-offline button {
   min-height: 44px;
+  border-inline-start: 4px solid var(--tve-orange);
   border-radius: 6px;
   padding: 8px 12px;
   background: #e4edf5;

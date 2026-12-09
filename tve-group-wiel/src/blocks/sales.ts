@@ -124,6 +124,7 @@ const list = (singular: string, plural: string, fields: Field[], component?: str
   fields,
   admin: {
     ...cardAdmin,
+    initCollapsed: false,
     components: { ...cardAdmin.components, ...(component ? { Field: editor + component } : {}) },
   },
 })
@@ -159,7 +160,7 @@ function block(
       group,
       components: blockComponents,
       images: {
-        thumbnail: { url: `/admin-previews/${slug}.svg`, alt: description },
+        thumbnail: { url: `/admin-previews/${slug}.webp`, alt: description },
       },
     },
     fields: [...fields, blockVisibility],

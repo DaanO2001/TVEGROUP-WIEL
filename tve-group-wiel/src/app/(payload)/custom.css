@@ -1,4 +1,6 @@
 :root {
+  --tve-orange: #ea6611;
+  --tve-orange-hover: #f17b32;
   --cms-canvas: #f0f3f8;
   --cms-surface: #fff;
   --cms-raised: #f7f9fc;
@@ -544,25 +546,33 @@
   color: var(--color-text-secondary);
 }
 
-.page-editor-blocks > .blocks-field__drawer-toggler {
+.page-block-editor .page-editor-blocks > .blocks-field__drawer-toggler {
+  display: none;
+}
+
+.page-editor-add-block {
+  display: flex;
   width: 100%;
   min-height: 60px;
   align-items: center;
   justify-content: center;
-  background: var(--cms-action-surface);
-  border: 1px dashed var(--cms-accent);
+  gap: 6px;
+  background: var(--tve-orange);
+  border: 1px solid var(--tve-orange);
   border-radius: 14px;
-}
-
-.page-editor-blocks > .blocks-field__drawer-toggler:hover {
-  border-style: solid;
-}
-
-.page-editor-blocks > .blocks-field__drawer-toggler > .btn {
-  margin: 0;
-  color: var(--color-text);
+  color: #141923;
   font-size: 16px;
   font-weight: 650;
+  cursor: pointer;
+}
+
+.page-editor-add-block:hover:not(:disabled) {
+  background: var(--tve-orange-hover);
+}
+
+.page-editor-add-block:disabled {
+  opacity: 0.6;
+  cursor: default;
 }
 
 .drawer:has(.blocks-drawer__blocks-wrapper) {
