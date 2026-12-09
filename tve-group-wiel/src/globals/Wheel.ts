@@ -9,7 +9,7 @@ export const Wheel: GlobalConfig = {
   admin: {
     group: 'Website-inhoud',
     description:
-      'Bewerk de woorden op het rad en kies hun volgorde. Pagina’s met automatische toevoeging verschijnen na deze woorden zodra ze gepubliceerd zijn.',
+      'Bewerk de woorden op het rad en kies hun volgorde. De schakelaar Tonen op het rad bepaalt welke gepubliceerde pagina’s verschijnen.',
   },
   access: {
     read: ({ req }) => canManageWheel(req.user),
@@ -152,7 +152,10 @@ export const Wheel: GlobalConfig = {
           relationTo: 'pages',
           label: 'Pagina',
           filterOptions: { _status: { equals: 'published' } },
-          admin: { condition: (_, siblingData) => siblingData?.destination === 'page' },
+          admin: {
+            condition: (_, siblingData) => siblingData?.destination === 'page',
+            description: 'Zet Tonen op het rad aan in de pagina-editor om dit woord te tonen.',
+          },
         },
         {
           name: 'url',

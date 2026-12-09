@@ -2,15 +2,11 @@
 
 import { getTranslation } from '@payloadcms/translations'
 import {
-  Drawer,
-  DrawerContentContainer,
   Pill,
   PopupList,
-  RenderFields,
   SectionTitle,
   useConfig,
-  useDrawerSlug,
-  useModal,
+  useField,
   useRowLabel,
   useTranslation,
 } from '@payloadcms/ui'
@@ -21,12 +17,11 @@ import { createPortal } from 'react-dom'
 export function PageBlockLabel({ readOnly }: BlockRowLabelClientProps) {
   const { data, path, rowNumber } = useRowLabel<{ blockType?: string }>()
   const blockType = data?.blockType ?? ''
+  const { value, setValue, disabled } = useField<boolean | null>({ path: `${path}.enabled` })
+  const visible = value !== false
   const { getEntityConfig } = useConfig()
   const { i18n } = useTranslation()
-  const { openModal } = useModal()
-  const drawer = useDrawerSlug('page-block-settings')
   const labelRef = useRef<HTMLSpanElement>(null)
-  const triggerRef = useRef<HTMLButtonElement | null>(null)
   const [menuTarget, setMenuTarget] = useState<Element | null>(null)
   const layout = getEntityConfig({ collectionSlug: 'pages' }).fields.find(
     (field) => field.type === 'blocks',
@@ -34,13 +29,6 @@ export function PageBlockLabel({ readOnly }: BlockRowLabelClientProps) {
   const block =
     layout?.type === 'blocks' &&
     layout.blocks.find((candidate) => typeof candidate !== 'string' && candidate.slug === blockType)
-  const settings =
-    typeof block === 'object' &&
-    block.fields.find(
-      (field) =>
-        field.type === 'collapsible' && field.admin?.className === 'page-block-settings-fields',
-    )
-
   useEffect(() => {
     const header = labelRef.current
       ?.closest('.blocks-field__row')
@@ -50,7 +38,6 @@ export function PageBlockLabel({ readOnly }: BlockRowLabelClientProps) {
     // Payload beta.11 has no block menu slot. Locate this row's native menu through its trigger.
     const locateMenu = () => {
       const trigger = header.querySelector<HTMLButtonElement>('.array-actions__button')
-      triggerRef.current = trigger
       const popupID = trigger?.getAttribute('aria-controls')
       const popup = popupID ? document.getElementById(popupID) : null
       setMenuTarget(popup?.querySelector('.popup__scroll-container') ?? null)
@@ -64,7 +51,11 @@ export function PageBlockLabel({ readOnly }: BlockRowLabelClientProps) {
 
   return (
     <>
-      <span className="blocks-field__block-number" ref={labelRef}>
+      <span
+        className="blocks-field__block-number"
+        data-block-hidden={!visible || undefined}
+        ref={labelRef}
+      >
         {String((rowNumber ?? 0) + 1).padStart(2, '0')}
       </span>
       <Pill
@@ -77,36 +68,24 @@ export function PageBlockLabel({ readOnly }: BlockRowLabelClientProps) {
           : blockType}
       </Pill>
       <SectionTitle path={`${path}.blockName`} readOnly={Boolean(readOnly)} />
-      {menuTarget && settings && settings.type === 'collapsible' && (
-        <>
-          {createPortal(
+      {menuTarget &&
+        createPortal(
+          <div data-popup-prevent-close role="none">
             <PopupList.MenuItem>
               <PopupList.Button
-                onClick={() => {
-                  triggerRef.current?.click()
-                  openModal(drawer)
-                }}
+                ariaChecked={visible}
+                className="block-visibility-toggle"
+                disabled={readOnly || disabled}
+                icon={<span aria-hidden="true" className="block-visibility-toggle__track" />}
+                onClick={() => setValue(!visible)}
+                role="menuitemcheckbox"
               >
-                Blokinstellingen
+                {visible ? 'Zichtbaar' : 'Verborgen'}
               </PopupList.Button>
-            </PopupList.MenuItem>,
-            menuTarget,
-          )}
-          <Drawer slug={drawer} title="Blokinstellingen">
-            <DrawerContentContainer>
-              <RenderFields
-                fields={settings.fields}
-                forceRender
-                parentIndexPath=""
-                parentPath={path}
-                parentSchemaPath={`layout${blockType}`}
-                permissions={true}
-                readOnly={Boolean(readOnly)}
-              />
-            </DrawerContentContainer>
-          </Drawer>
-        </>
-      )}
+            </PopupList.MenuItem>
+          </div>,
+          menuTarget,
+        )}
     </>
   )
 }

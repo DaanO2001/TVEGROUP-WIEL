@@ -456,11 +456,11 @@ export interface ExpertiseBlock {
         id?: string | null;
       }[]
     | null;
-  enabled?: boolean | null;
   /**
    * De eerste kaart heeft nummer 0.
    */
   initiallyActive?: number | null;
+  enabled?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'expertise';
@@ -509,8 +509,8 @@ export interface TextImageBlock {
   linkLabel?: string | null;
   linkURL?: string | null;
   openInNewTab?: boolean | null;
-  enabled?: boolean | null;
   imageSide?: ('left' | 'right') | null;
+  enabled?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'textImage';
@@ -796,8 +796,8 @@ export interface ExpertiseBlockSelect<T extends boolean = true> {
         openInNewTab?: T;
         id?: T;
       };
-  enabled?: T;
   initiallyActive?: T;
+  enabled?: T;
   id?: T;
   blockName?: T;
 }
@@ -838,8 +838,8 @@ export interface TextImageBlockSelect<T extends boolean = true> {
   linkLabel?: T;
   linkURL?: T;
   openInNewTab?: T;
-  enabled?: T;
   imageSide?: T;
+  enabled?: T;
   id?: T;
   blockName?: T;
 }
@@ -919,7 +919,7 @@ export interface Homepage {
   createdAt?: string | null;
 }
 /**
- * Bewerk de woorden op het rad en kies hun volgorde. Pagina’s met automatische toevoeging verschijnen na deze woorden zodra ze gepubliceerd zijn.
+ * Bewerk de woorden op het rad en kies hun volgorde. De schakelaar Tonen op het rad bepaalt welke gepubliceerde pagina’s verschijnen.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "rad".
@@ -948,6 +948,9 @@ export interface Rad {
     | {
         label?: string | null;
         destination?: ('page' | 'link') | null;
+        /**
+         * Zet Tonen op het rad aan in de pagina-editor om dit woord te tonen.
+         */
         page?: (number | null) | Page;
         url?: string | null;
         id?: string | null;

@@ -85,12 +85,25 @@ export function WebsiteContentLinks({
   }, [apiRoute, mostRecentUpdate, pageLinks, pagesHref])
 
   const visiblePageLinks = refreshedPages?.initial === pageLinks ? refreshedPages.links : pageLinks
-  const isManaging = [wheel, ...mediaLibrary].some(
-    (link) => link && (pathname === link.href || pathname.startsWith(`${link.href}/`)),
+  const isBrowsingMedia = mediaLibrary.some(
+    ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
   )
 
   return (
     <nav aria-label="Hoofdnavigatie" className="nav__wrap website-content-nav">
+      {wheel && <NavigationLink {...wheel} />}
+      {mediaLibrary.length > 0 && (
+        <details className="website-content-nav__media" open={isBrowsingMedia || undefined}>
+          <summary className="nav__link">Mediabibliotheek</summary>
+          <ul>
+            {mediaLibrary.map((item) => (
+              <li key={item.href}>
+                <NavigationLink {...item} />
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
       {pages && (
         <div className="website-content-nav__pages">
           <NavigationLink {...pages} exact />
@@ -117,24 +130,6 @@ export function WebsiteContentLinks({
             )}
           </ul>
         </div>
-      )}
-      {(wheel || mediaLibrary.length > 0) && (
-        <details className="website-content-nav__management" open={isManaging || undefined}>
-          <summary className="nav__link">Beheer</summary>
-          {wheel && <NavigationLink {...wheel} />}
-          {mediaLibrary.length > 0 && (
-            <section aria-labelledby="admin-media-library">
-              <h2 id="admin-media-library">Mediabibliotheek</h2>
-              <ul>
-                {mediaLibrary.map((item) => (
-                  <li key={item.href}>
-                    <NavigationLink {...item} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-        </details>
       )}
     </nav>
   )

@@ -11,19 +11,12 @@ function folded(label: string, fields: Field[]): CollapsibleField {
   }
 }
 
-function blockSettings(fields: Field[] = []): CollapsibleField {
-  return {
-    type: 'collapsible',
-    label: 'Blokinstellingen',
-    admin: {
-      className: 'page-block-settings-fields',
-      components: { Field: '@payloadcms/ui#NullField' },
-    },
-    fields: [
-      { name: 'enabled', type: 'checkbox', defaultValue: true, label: 'Tonen op de website' },
-      ...fields,
-    ],
-  }
+const blockVisibility: Field = {
+  name: 'enabled',
+  type: 'checkbox',
+  defaultValue: true,
+  label: 'Zichtbaar',
+  admin: { hidden: true },
 }
 
 const linkSettings = folded('Knop of link', [
@@ -77,7 +70,7 @@ export const PresentationHeaderBlock: Block = {
     { name: 'descriptor', type: 'text', label: 'Ondertitel' },
     { name: 'backLabel', type: 'text', admin: { hidden: true } },
     { name: 'backURL', type: 'text', admin: { hidden: true } },
-    blockSettings(),
+    blockVisibility,
   ],
 }
 
@@ -125,7 +118,7 @@ export const IntroBlock: Block = {
       filterOptions: { mimeType: { contains: 'image' } },
     },
     linkSettings,
-    blockSettings(),
+    blockVisibility,
   ],
 }
 
@@ -223,16 +216,15 @@ export const ExpertiseBlock: Block = {
         linkSettings,
       ],
     },
-    blockSettings([
-      {
-        name: 'initiallyActive',
-        type: 'number',
-        defaultValue: 1,
-        min: 0,
-        label: 'Standaard geselecteerde kaart',
-        admin: { description: 'De eerste kaart heeft nummer 0.' },
-      },
-    ]),
+    {
+      name: 'initiallyActive',
+      type: 'number',
+      defaultValue: 1,
+      min: 0,
+      label: 'Standaard geselecteerde kaart',
+      admin: { description: 'De eerste kaart heeft nummer 0.' },
+    },
+    blockVisibility,
   ],
 }
 
@@ -337,7 +329,7 @@ export const ProjectsBlock: Block = {
         linkSettings,
       ],
     },
-    blockSettings(),
+    blockVisibility,
   ],
 }
 
@@ -370,19 +362,18 @@ export const TextImageBlock: Block = {
       filterOptions: { mimeType: { contains: 'image' } },
     },
     linkSettings,
-    blockSettings([
-      {
-        name: 'imageSide',
-        type: 'radio',
-        label: 'Afbeelding naast de tekst',
-        defaultValue: 'right',
-        options: [
-          { label: 'Links', value: 'left' },
-          { label: 'Rechts', value: 'right' },
-        ],
-        admin: { layout: 'horizontal' },
-      },
-    ]),
+    {
+      name: 'imageSide',
+      type: 'radio',
+      label: 'Afbeelding naast de tekst',
+      defaultValue: 'right',
+      options: [
+        { label: 'Links', value: 'left' },
+        { label: 'Rechts', value: 'right' },
+      ],
+      admin: { layout: 'horizontal' },
+    },
+    blockVisibility,
   ],
 }
 

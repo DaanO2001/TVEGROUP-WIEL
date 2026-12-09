@@ -11,10 +11,10 @@ export function AddToWheelField({ path, readOnly }: CheckboxFieldClientProps) {
       <Switch
         checked={value === true}
         disabled={readOnly || disabled}
-        label="Automatisch toevoegen aan het rad"
+        label="Tonen op het rad"
         onChange={setValue}
       />
-      <p>De pagina verschijnt op het rad zodra je haar publiceert.</p>
+      <p>Na publicatie bepaalt deze schakelaar of de pagina op het rad staat.</p>
     </div>
   )
 }

@@ -39,7 +39,7 @@ export const Pages: CollectionConfig = {
     {
       name: 'addToWheel',
       type: 'checkbox',
-      label: 'Automatisch toevoegen aan het rad',
+      label: 'Tonen op het rad',
       defaultValue: false,
       hooks: { beforeDuplicate: [() => false] },
       admin: {

@@ -65,23 +65,20 @@
   border-inline-start: 3px solid var(--cms-accent);
 }
 
-.website-content-nav__management {
+.website-content-nav__media {
   width: 100%;
-  padding-top: 8px;
-  border-top: 1px solid var(--cms-border);
 }
 
-.website-content-nav__management > summary.nav__link {
+.website-content-nav__media > summary.nav__link {
   justify-content: space-between;
-  color: var(--color-text-secondary);
   cursor: pointer;
 }
 
-.website-content-nav__management > summary::-webkit-details-marker {
+.website-content-nav__media > summary::-webkit-details-marker {
   display: none;
 }
 
-.website-content-nav__management > summary::after {
+.website-content-nav__media > summary::after {
   content: '';
   width: 7px;
   height: 7px;
@@ -90,33 +87,16 @@
   transform: rotate(45deg);
 }
 
-.website-content-nav__management[open] > summary::after {
+.website-content-nav__media[open] > summary::after {
   transform: rotate(225deg);
 }
 
-.website-content-nav__management > summary:hover {
+.website-content-nav__media > summary:hover {
   background: var(--cms-raised);
   border-radius: 8px;
 }
 
-.website-content-nav__management > a.nav__link {
-  min-height: 40px;
-  font-size: 14px;
-}
-
-.website-content-nav__management section {
-  margin-block-start: 10px;
-}
-
-.website-content-nav__management h2 {
-  margin: 0;
-  padding-inline: 12px;
-  color: var(--color-text-secondary);
-  font-size: 12px;
-  font-weight: 600;
-}
-
-.website-content-nav__management ul {
+.website-content-nav__media ul {
   margin: 4px 0 0;
   padding: 0 0 0 12px;
   list-style: none;
@@ -124,6 +104,8 @@
 
 .website-content-nav__pages {
   width: 100%;
+  padding-top: 8px;
+  border-top: 1px solid var(--cms-border);
 }
 
 .website-content-nav__pages ul {
@@ -149,9 +131,39 @@
   font-size: 13px;
 }
 
-.website-content-nav__management li > .nav__link {
+.website-content-nav__media li > .nav__link {
   min-height: 40px;
   font-size: 14px;
+}
+
+.page-editor-blocks .blocks-field__row:has(> .collapsible__toggle-wrap [data-block-hidden]) {
+  > .collapsible__toggle-wrap,
+  .blocks-field__fields {
+    opacity: 0.55;
+  }
+}
+
+.block-visibility-toggle__track {
+  display: inline-flex;
+  align-items: center;
+  width: 24px;
+  height: 14px;
+  padding-inline: 2px;
+  border-radius: 999px;
+  background: #64748b;
+}
+
+.block-visibility-toggle__track::before {
+  content: '';
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.block-visibility-toggle[aria-checked='true'] .block-visibility-toggle__track {
+  justify-content: flex-end;
+  background: #4567d9;
 }
 
 .doc-header {

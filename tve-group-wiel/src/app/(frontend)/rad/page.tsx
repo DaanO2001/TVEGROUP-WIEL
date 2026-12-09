@@ -5,7 +5,13 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { DisciplineWheel } from '@/components/wheel/DisciplineWheel'
 import { getMediaImageSource } from '@/lib/media-image'
-import { defaultWheelItems, getWheelLink, wheelRotationSpeed } from '@/lib/wheel'
+import {
+  defaultWheelItems,
+  getWheelLink,
+  getWheelPageTarget,
+  LEGACY_HOMEPAGE_KEY,
+  wheelRotationSpeed,
+} from '@/lib/wheel'
 import type { Rad } from '@/payload-types'
 
 export const metadata: Metadata = { title: 'TVE Group Wiel – Rad' }
@@ -15,55 +21,44 @@ export default async function WheelPage() {
   const payload = await getPayload({ config })
   const wheel = await payload.findGlobal({ slug: 'rad', depth: 1, overrideAccess: true })
   const configured: NonNullable<Rad['items']> = wheel.id ? (wheel.items ?? []) : defaultWheelItems
-  const entries = configured.map(({ page, ...item }) => ({
-    ...item,
-    pageID: typeof page === 'number' ? page : page?.id,
-  }))
-  const pageIDs = entries.flatMap(({ destination, pageID }) =>
-    destination === 'page' && pageID !== undefined ? [pageID] : [],
-  )
-  const [linkedPages, automaticPages] = await Promise.all([
-    pageIDs.length
-      ? payload.find({
-          collection: 'pages',
-          depth: 0,
-          draft: false,
-          overrideAccess: false,
-          pagination: false,
-          select: { title: true },
-          where: { id: { in: pageIDs } },
-        })
-      : null,
-    payload.find({
-      collection: 'pages',
-      depth: 0,
-      draft: false,
-      overrideAccess: false,
-      pagination: false,
-      select: { title: true },
-      sort: 'id',
-      where: { addToWheel: { equals: true } },
-    }),
-  ])
-  const publishedIDs = new Set(linkedPages?.docs.map(({ id }) => id))
+  const { docs: visiblePages } = await payload.find({
+    collection: 'pages',
+    depth: 0,
+    draft: false,
+    overrideAccess: false,
+    pagination: false,
+    select: { title: true, legacyKey: true },
+    sort: 'id',
+    where: { addToWheel: { equals: true } },
+  })
+  const visibleIDs = new Set(visiblePages.map(({ id }) => id))
+  const legacyPageID = visiblePages.find(({ legacyKey }) => legacyKey === LEGACY_HOMEPAGE_KEY)?.id
+  const linkedIDs = new Set<number>()
 
-  const items = entries.flatMap((item) => {
+  const items = configured.flatMap((item) => {
     const label = item.label?.trim()
     if (!label) return []
 
-    const href =
-      item.destination === 'link'
-        ? getWheelLink(item.url)
-        : item.destination === 'page' && item.pageID !== undefined && publishedIDs.has(item.pageID)
-          ? `/pagina/${item.pageID}`
-          : undefined
-    return [{ label, href }]
+    const url = item.destination === 'link' ? getWheelLink(item.url) : undefined
+    const target = url ? getWheelPageTarget(url) : undefined
+    const relatedPageID = typeof item.page === 'number' ? item.page : item.page?.id
+    const isPage = item.destination === 'page' && relatedPageID != null
+    const pageID = isPage ? relatedPageID : target === LEGACY_HOMEPAGE_KEY ? legacyPageID : target
+    if (isPage || target !== undefined) {
+      if (pageID === undefined || !visibleIDs.has(pageID)) return []
+      linkedIDs.add(pageID)
+    }
+
+    return [
+      {
+        label,
+        href: isPage ? `/pagina/${pageID}` : url,
+      },
+    ]
   })
-  const itemLinks = new Set(items.map(({ href }) => href))
-  for (const { id, title } of automaticPages.docs) {
-    const label = title?.trim()
-    const href = `/pagina/${id}`
-    if (label && !itemLinks.has(href)) items.push({ label, href })
+  for (const { id, title } of visiblePages) {
+    if (!linkedIDs.has(id))
+      items.push({ label: title?.trim() || 'Naamloze pagina', href: `/pagina/${id}` })
   }
 
   const backgroundUrl = getMediaImageSource(
