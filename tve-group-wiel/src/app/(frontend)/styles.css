@@ -112,15 +112,17 @@
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
 }
 
-.tve-logo-link,
-.tve-logo {
+.tve-logo-link {
   flex: none;
 }
 
 .tve-logo {
-  width: 158px;
+  display: block;
+  width: auto;
+  max-width: 158px;
   height: 43px;
-  object-fit: cover;
+  object-fit: contain;
+  object-position: left center;
 }
 
 .presentation-subtitle {
@@ -605,7 +607,7 @@ a.expertise-link:focus-visible .expertise-arrow {
   }
 
   .tve-logo {
-    width: 120px;
+    max-width: 120px;
     height: 33px;
   }
 
