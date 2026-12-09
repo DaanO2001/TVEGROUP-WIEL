@@ -1,45 +1,9 @@
-import type { Block, CollapsibleField, Field } from 'payload'
+import type { Block, BlocksField } from 'payload'
 
 import { COMPANY_COLOR_OPTIONS } from '@/lib/company-colors'
 
-function folded(label: string, fields: Field[]): CollapsibleField {
-  return {
-    type: 'collapsible',
-    label,
-    admin: { initCollapsed: true, className: 'page-editor-secondary' },
-    fields,
-  }
-}
-
-const blockVisibility: Field = {
-  name: 'enabled',
-  type: 'checkbox',
-  defaultValue: true,
-  label: 'Zichtbaar',
-  admin: { hidden: true },
-}
-
-const linkSettings = folded('Knop of link', [
-  { name: 'linkLabel', type: 'text', admin: { hidden: true } },
-  {
-    name: 'linkURL',
-    type: 'text',
-    label: 'Link-URL',
-    admin: { placeholder: '/contact of https://…' },
-  },
-  {
-    name: 'openInNewTab',
-    type: 'checkbox',
-    defaultValue: false,
-    label: 'Open link in een nieuw tabblad',
-  },
-])
-
-const blockComponents = { Label: '@/components/admin/PageBlockLabel#PageBlockLabel' }
-const cardAdmin = {
-  initCollapsed: true,
-  components: { RowLabel: '@/components/admin/CardTitleLabel#CardTitleLabel' },
-}
+import { salesBlocks } from './sales'
+import { blockComponents, blockVisibility, cardAdmin, folded, linkSettings } from './shared'
 
 export const PresentationHeaderBlock: Block = {
   slug: 'presentationHeader',
@@ -385,10 +349,10 @@ export const homepageBlocks = [
   TextImageBlock,
 ]
 
-export const pageLayoutField: Field = {
+export const pageLayoutField: BlocksField = {
   name: 'layout',
   type: 'blocks',
-  blocks: homepageBlocks,
+  blocks: [...homepageBlocks, ...salesBlocks],
   label: 'Paginablokken',
   labels: { singular: 'Blok', plural: 'Blokken' },
   admin: {

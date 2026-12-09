@@ -1,5 +1,7 @@
 import Image from 'next/image'
 
+import { SalesBlock } from '@/components/sales/SalesBlock'
+
 import { ExpertiseGallery } from './ExpertiseGallery'
 import { isMedia, MediaImage } from './MediaImage'
 import { ProjectGallery } from './ProjectGallery'
@@ -179,6 +181,8 @@ function renderBlock(block: HomepageBlock, backToWheel: boolean, logo?: CMSMedia
       return <Projects block={block} />
     case 'textImage':
       return <TextImage block={block} />
+    default:
+      return <SalesBlock block={block} />
   }
 }
 

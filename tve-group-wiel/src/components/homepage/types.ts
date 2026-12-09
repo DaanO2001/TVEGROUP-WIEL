@@ -1,3 +1,5 @@
+import type { SalesBlockData } from '@/components/sales/SalesBlock'
+
 export type CMSMedia = {
   id: string | number
   alt?: string | null
@@ -91,6 +93,7 @@ export type HomepageBlock =
   | ExpertiseBlock
   | ProjectsBlock
   | TextImageBlock
+  | SalesBlockData
 
 export type HomepageData = {
   layout?: HomepageBlock[] | null

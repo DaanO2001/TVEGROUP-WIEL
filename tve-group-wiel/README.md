@@ -42,3 +42,22 @@ Klik op je e-mailadres om je rol te zien. Via **Beheerders** kunnen admins accou
 3. Ga naar `http://localhost:3000/admin`. Voor de eerste productiebeheerder gebruik je tijdelijk de productiedatabase in je lokale configuratie en maak je alleen het account aan. Daarna kun je de productieomgeving deployen en breng je wijzigingen aan in het gehoste CMS.
 
 [Payload op Vercel](https://payloadcms.com/docs/production/deployment) · [Vercel Blob](https://vercel.com/docs/vercel-blob) · [Supabase PostgreSQL verbinden](https://supabase.com/docs/guides/database/connecting-to-postgres)
+
+## Interactieve presentatieblokken
+
+Open een pagina in **Pagina’s → Voeg Blok toe**. Naast de bestaande blokken vind je drie nieuwe groepen.
+
+- **Presentatie & introductie** — Split screen, Fullscreen hero, Editorial grid en Gelaagde projectcase.
+- **Interactief & visueel** — Beeldcarrousel, Voor & na slider, Interactieve hotspots en Beeldgalerij.
+- **Informatie & resultaten** — Interactieve tijdlijn en Impact in cijfers.
+
+Vul eerst de tekst en beelden in. Gebruik **Weergave aanpassen** voor de beeldverhouding, uitsnede en andere opties. Bij Editorial grid en Gelaagde projectcase kies je de indeling aan de hand van miniaturen. Klik in de focuspunt-editor op het belangrijkste onderdeel van de foto.
+
+- Open **Afbeeldingen finetunen** om lagen van een projectcase te slepen, vergroten, draaien of stapelen. Met **Herstel compositie** keer je terug naar de gekozen voorinstelling.
+- Open **Afbeeldingen uitlijnen** om de twee vergelijkingsbeelden apart te verschuiven en in te zoomen.
+- Kies de hoofdafbeelding en klik op **Hotspot toevoegen**. Klik op de foto om een punt te plaatsen. Sleep het daarna waar nodig. Via **Test hotspots** kun je het informatiepaneel aantikken zoals op de presentatiepagina.
+- In **Beeldgalerij** kies je desgewenst meerdere bestanden tegelijk. Klik op **Voeg selectie toe aan bewerkbare beelden** om die beelden te sorteren of een eigen titel, formaat of focuspunt te geven.
+
+Publiceer via **Publiceer wijzigingen**. Open op de iPad het rad terwijl je online bent en kies **Presentatie offline opslaan**. Wacht tot de app bevestigt dat de presentatie offline beschikbaar is. Na het publiceren van wijzigingen werk je de lokale kopie bij via **Offline versie vernieuwen**. Die kopie is per browser of geïnstalleerde webapp. Sla haar daarom op vanuit de versie die je tijdens het gesprek gebruikt. Voor externe websites achter een link blijft internet nodig.
+
+Open lokaal **`/layout-playground`** om alle tien voorbeelden of één blok tegelijk te bekijken. De pagina gebruikt de gewone paginarenderer, lokale voorbeeldbeelden en waar beschikbaar beelden uit de lokale mediabibliotheek. Alle resultaatcijfers zijn fictief. Gebruik bij een lokale productiebuild `TVE_LAYOUT_PLAYGROUND=1` om de route te openen. De Playground is op Vercel-productie afgeschermd.

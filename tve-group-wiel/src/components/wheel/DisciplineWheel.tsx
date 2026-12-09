@@ -70,7 +70,7 @@ export function DisciplineWheel({
   function choose(index: number) {
     if (index === selected) {
       const href = items[index]?.href
-      if (href?.startsWith('/')) router.push(href)
+      if (href?.startsWith('/') && !/^\/(?:rad(?:\/startpagina)?|pagina\/\d+)(?:[?#]|$)/.test(href)) router.push(href)
       else if (href) window.location.assign(href)
       return
     }

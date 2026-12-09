@@ -4,6 +4,7 @@ import Script from 'next/script'
 import { BodyCustomCode, renderHeadCustomCode } from '@/lib/make-custom-code'
 import { makeSiteSettings, sanitizeHtmlAttribute } from '@/lib/make-site-settings'
 import './styles.css'
+import './sales.css'
 
 const defaultTitle = 'TVE Group Wiel'
 const title = makeSiteSettings.title ?? defaultTitle

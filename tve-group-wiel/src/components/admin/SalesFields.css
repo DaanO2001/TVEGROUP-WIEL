@@ -1,0 +1,159 @@
+.sales-field {
+  display: grid;
+  gap: 12px;
+  margin-block: 10px 20px;
+}
+.sales-field > summary {
+  width: fit-content;
+  min-height: 36px;
+  padding: 8px 12px;
+  border-radius: 6px;
+  background: var(--cms-action-surface);
+  font-weight: 600;
+  cursor: pointer;
+}
+.sales-field > summary:not(:only-child) {
+  margin-block-end: 10px;
+}
+.sales-field p {
+  margin-block: 4px;
+}
+.sales-layout-choices,
+.sales-field-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-block: 10px;
+}
+.sales-layout-choices > button,
+.sales-field-actions > button {
+  min-height: 40px;
+  padding: 8px 12px;
+  border: 1px solid var(--cms-border);
+  border-radius: 6px;
+  background: var(--cms-action-surface);
+  color: var(--color-text);
+  cursor: pointer;
+}
+.sales-layout-choices > button[aria-pressed='true'],
+.sales-field-actions > button[aria-pressed='true'] {
+  border-color: var(--cms-accent);
+  box-shadow: inset 0 0 0 1px var(--cms-accent);
+}
+.sales-layout-choices > button {
+  width: min(150px, 46%);
+  text-align: left;
+}
+.sales-layout-choices img {
+  display: block;
+  width: 100%;
+  margin-block-end: 5px;
+}
+.sales-field button:disabled {
+  cursor: default;
+  opacity: 0.6;
+}
+.sales-field-focus {
+  margin-block: 8px;
+}
+.sales-field-focus-canvas,
+.sales-field-hotspots {
+  position: relative;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 8px 0;
+  padding: 0;
+  border: 0;
+}
+.sales-field-focus-canvas {
+  cursor: crosshair;
+}
+.sales-field-focus-canvas > img,
+.sales-field-hotspots > img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 420px;
+}
+.sales-field-focus-canvas > img {
+  max-height: 230px;
+}
+.sales-field-focus-canvas > span,
+.sales-field-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  border: 2px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #223055;
+  background: #e4edf5;
+  color: #233059;
+}
+.sales-field-focus-canvas > span {
+  width: 17px;
+  height: 17px;
+  pointer-events: none;
+}
+.sales-field-marker {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  touch-action: none;
+  cursor: grab;
+}
+.sales-field-marker[aria-pressed='true'] {
+  z-index: 1;
+  background: #233059;
+  color: #fff;
+}
+.sales-field-placing,
+.sales-field-placing .sales-field-marker {
+  cursor: crosshair;
+}
+.sales-field-composition {
+  max-width: 780px;
+  width: 100%;
+}
+.sales-field-composition > button {
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid #314b69;
+  background: #e4edf5;
+  color: #233059;
+  touch-action: none;
+  cursor: grab;
+}
+.sales-field-composition > button[aria-pressed='true'] {
+  outline: 2px solid #385ac9;
+  outline-offset: 3px;
+}
+.sales-field-composition > button > img,
+.sales-field-comparison .sales-frame > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.sales-field-ranges {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 10px;
+  margin-block: 10px;
+}
+.sales-field-range {
+  display: grid;
+  gap: 5px;
+}
+.sales-field-range [aria-hidden] {
+  margin-inline-start: 4px;
+}
+.sales-field-range input {
+  width: 100%;
+  accent-color: var(--cms-accent);
+}
+.sales-field-comparison {
+  max-width: 780px;
+  background: #182440;
+}

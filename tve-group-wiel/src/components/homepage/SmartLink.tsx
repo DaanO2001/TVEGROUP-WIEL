@@ -22,7 +22,7 @@ export function SmartLink({
     ...(newTab ? { rel: 'noreferrer', target: '_blank' } : {}),
   }
 
-  if (external) {
+  if (external || /^\/(?:rad(?:\/startpagina)?|pagina\/\d+)(?:[?#]|$)/.test(href)) {
     return (
       <a className={className} href={href} {...props}>
         {children}

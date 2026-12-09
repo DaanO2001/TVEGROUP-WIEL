@@ -7,6 +7,14 @@ import { PageBlockLabel as PageBlockLabel_630e8df5a29629f60606b21169247305 } fro
 import { ObjectPositionField as ObjectPositionField_58d7db81105ffbc00184e6ba84c6c9d2 } from '@/components/admin/ObjectPositionField'
 import { BrandColorPresetField as BrandColorPresetField_11ac12b8ab2e4d6c4fa4eb1497c28a57 } from '@/components/admin/BrandColorField'
 import { CardTitleLabel as CardTitleLabel_69840381c6b74c447f747b43cb746ea9 } from '@/components/admin/CardTitleLabel'
+import { FocusField as FocusField_5199931f15fad75dc572ec225a56793e } from '@/components/admin/SalesFields'
+import { LayoutChoiceField as LayoutChoiceField_5199931f15fad75dc572ec225a56793e } from '@/components/admin/SalesFields'
+import { EditorialNotice as EditorialNotice_5199931f15fad75dc572ec225a56793e } from '@/components/admin/SalesFields'
+import { LayerMediaField as LayerMediaField_5199931f15fad75dc572ec225a56793e } from '@/components/admin/SalesFields'
+import { CompositionEditor as CompositionEditor_5199931f15fad75dc572ec225a56793e } from '@/components/admin/SalesFields'
+import { AlignmentEditor as AlignmentEditor_5199931f15fad75dc572ec225a56793e } from '@/components/admin/SalesFields'
+import { HotspotField as HotspotField_5199931f15fad75dc572ec225a56793e } from '@/components/admin/SalesFields'
+import { GalleryImagesField as GalleryImagesField_5199931f15fad75dc572ec225a56793e } from '@/components/admin/SalesFields'
 import { PageBlocksField as PageBlocksField_8cd5e2793c3b1e072189aa7bde7b2dcd } from '@/components/admin/PageBlocksField'
 import { PageHistoryMenuItem as PageHistoryMenuItem_856a41ef5b5e661299c9d09b810d3daf } from '@/components/admin/PageHistoryMenuItem'
 import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
@@ -52,6 +60,14 @@ export const importMap = {
   "@/components/admin/ObjectPositionField#ObjectPositionField": ObjectPositionField_58d7db81105ffbc00184e6ba84c6c9d2,
   "@/components/admin/BrandColorField#BrandColorPresetField": BrandColorPresetField_11ac12b8ab2e4d6c4fa4eb1497c28a57,
   "@/components/admin/CardTitleLabel#CardTitleLabel": CardTitleLabel_69840381c6b74c447f747b43cb746ea9,
+  "@/components/admin/SalesFields#FocusField": FocusField_5199931f15fad75dc572ec225a56793e,
+  "@/components/admin/SalesFields#LayoutChoiceField": LayoutChoiceField_5199931f15fad75dc572ec225a56793e,
+  "@/components/admin/SalesFields#EditorialNotice": EditorialNotice_5199931f15fad75dc572ec225a56793e,
+  "@/components/admin/SalesFields#LayerMediaField": LayerMediaField_5199931f15fad75dc572ec225a56793e,
+  "@/components/admin/SalesFields#CompositionEditor": CompositionEditor_5199931f15fad75dc572ec225a56793e,
+  "@/components/admin/SalesFields#AlignmentEditor": AlignmentEditor_5199931f15fad75dc572ec225a56793e,
+  "@/components/admin/SalesFields#HotspotField": HotspotField_5199931f15fad75dc572ec225a56793e,
+  "@/components/admin/SalesFields#GalleryImagesField": GalleryImagesField_5199931f15fad75dc572ec225a56793e,
   "@/components/admin/PageBlocksField#PageBlocksField": PageBlocksField_8cd5e2793c3b1e072189aa7bde7b2dcd,
   "@/components/admin/PageHistoryMenuItem#PageHistoryMenuItem": PageHistoryMenuItem_856a41ef5b5e661299c9d09b810d3daf,
   "@payloadcms/ui#LLMInstructionsDescription": LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de,

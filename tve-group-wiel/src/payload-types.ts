@@ -374,7 +374,25 @@ export interface Page {
   addToWheel?: boolean | null;
   title?: string | null;
   legacyKey?: string | null;
-  layout?: (PresentationHeaderBlock | IntroBlock | ExpertiseBlock | ProjectsBlock | TextImageBlock)[] | null;
+  layout?:
+    | (
+        | PresentationHeaderBlock
+        | IntroBlock
+        | ExpertiseBlock
+        | ProjectsBlock
+        | TextImageBlock
+        | SalesSplitScreen
+        | SalesFullscreenHero
+        | SalesEditorialGrid
+        | SalesLayeredCase
+        | SalesImageCarousel
+        | SalesBeforeAfter
+        | SalesHotspotImage
+        | SalesImageGallery
+        | SalesInteractiveTimeline
+        | SalesImpactStats
+      )[]
+    | null;
   createdBy?: {
     relationTo: 'admins';
     value: number | Admin;
@@ -514,6 +532,389 @@ export interface TextImageBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'textImage';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesSplitScreen".
+ */
+export interface SalesSplitScreen {
+  eyebrow?: string | null;
+  heading?: string | null;
+  subtitle?: string | null;
+  body?: string | null;
+  image?: (number | null) | Media;
+  linkLabel?: string | null;
+  linkURL?: string | null;
+  openInNewTab?: boolean | null;
+  imageSide?: ('left' | 'right') | null;
+  balance?: ('50' | '55' | '60') | null;
+  fit?: ('cover' | 'contain') | null;
+  focus?: string | null;
+  accentColor?: string | null;
+  accentColorPreset?:
+    | (
+        | 'licht-reclame'
+        | 'xieoe'
+        | 'reclamespecialisten'
+        | 'bergslot-tve-sport'
+        | 'tve-reclameproducties'
+        | 'forty-five'
+        | 'expocare'
+        | 'guyiday'
+        | 'van-doren'
+        | 'custom'
+      )
+    | null;
+  enabled?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'splitScreen';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesFullscreenHero".
+ */
+export interface SalesFullscreenHero {
+  eyebrow?: string | null;
+  heading?: string | null;
+  body?: string | null;
+  image?: (number | null) | Media;
+  video?: (number | null) | Media;
+  poster?: (number | null) | Media;
+  linkLabel?: string | null;
+  linkURL?: string | null;
+  openInNewTab?: boolean | null;
+  horizontal?: ('left' | 'center' | 'right') | null;
+  vertical?: ('start' | 'center' | 'end') | null;
+  overlay?: number | null;
+  focus?: string | null;
+  animate?: boolean | null;
+  enabled?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'fullscreenHero';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesEditorialGrid".
+ */
+export interface SalesEditorialGrid {
+  eyebrow?: string | null;
+  heading?: string | null;
+  body?: string | null;
+  linkLabel?: string | null;
+  linkURL?: string | null;
+  openInNewTab?: boolean | null;
+  variant?: ('feature' | 'story' | 'panorama' | 'magazine') | null;
+  main?: {
+    image?: (number | null) | Media;
+    focus?: string | null;
+  };
+  second?: {
+    image?: (number | null) | Media;
+    focus?: string | null;
+  };
+  third?: {
+    image?: (number | null) | Media;
+    focus?: string | null;
+  };
+  fourth?: {
+    image?: (number | null) | Media;
+    focus?: string | null;
+  };
+  enabled?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'editorialGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesLayeredCase".
+ */
+export interface SalesLayeredCase {
+  heading?: string | null;
+  body?: string | null;
+  linkLabel?: string | null;
+  linkURL?: string | null;
+  openInNewTab?: boolean | null;
+  composition?: ('devices' | 'floating' | 'details' | 'product') | null;
+  main?: {
+    image?: (number | null) | Media;
+    focus?: string | null;
+    x?: number | null;
+    y?: number | null;
+    width?: number | null;
+    rotation?: number | null;
+    order?: number | null;
+  };
+  second?: {
+    image?: (number | null) | Media;
+    focus?: string | null;
+    x?: number | null;
+    y?: number | null;
+    width?: number | null;
+    rotation?: number | null;
+    order?: number | null;
+  };
+  third?: {
+    image?: (number | null) | Media;
+    focus?: string | null;
+    x?: number | null;
+    y?: number | null;
+    width?: number | null;
+    rotation?: number | null;
+    order?: number | null;
+  };
+  enabled?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'layeredCase';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesImageCarousel".
+ */
+export interface SalesImageCarousel {
+  eyebrow?: string | null;
+  heading?: string | null;
+  body?: string | null;
+  items?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        image?: (number | null) | Media;
+        linkLabel?: string | null;
+        linkURL?: string | null;
+        openInNewTab?: boolean | null;
+        focus?: string | null;
+        accentColor?: string | null;
+        accentColorPreset?:
+          | (
+              | 'licht-reclame'
+              | 'xieoe'
+              | 'reclamespecialisten'
+              | 'bergslot-tve-sport'
+              | 'tve-reclameproducties'
+              | 'forty-five'
+              | 'expocare'
+              | 'guyiday'
+              | 'van-doren'
+              | 'custom'
+            )
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  visibleCount?: number | null;
+  ratio?: ('16:9' | '4:3' | '3:2' | '1:1') | null;
+  spacing?: ('compact' | 'normal' | 'wide') | null;
+  arrows?: boolean | null;
+  indicators?: boolean | null;
+  enabled?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'imageCarousel';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesBeforeAfter".
+ */
+export interface SalesBeforeAfter {
+  heading?: string | null;
+  body?: string | null;
+  before?: (number | null) | Media;
+  after?: (number | null) | Media;
+  beforeLabel?: string | null;
+  afterLabel?: string | null;
+  start?: number | null;
+  showLabels?: boolean | null;
+  ratio?: ('16:9' | '4:3' | '3:2' | '1:1') | null;
+  accentColor?: string | null;
+  accentColorPreset?:
+    | (
+        | 'licht-reclame'
+        | 'xieoe'
+        | 'reclamespecialisten'
+        | 'bergslot-tve-sport'
+        | 'tve-reclameproducties'
+        | 'forty-five'
+        | 'expocare'
+        | 'guyiday'
+        | 'van-doren'
+        | 'custom'
+      )
+    | null;
+  beforeAlignment?: {
+    x?: number | null;
+    y?: number | null;
+    zoom?: number | null;
+  };
+  afterAlignment?: {
+    x?: number | null;
+    y?: number | null;
+    zoom?: number | null;
+  };
+  enabled?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'beforeAfter';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesHotspotImage".
+ */
+export interface SalesHotspotImage {
+  heading?: string | null;
+  body?: string | null;
+  image?: (number | null) | Media;
+  items?:
+    | {
+        title?: string | null;
+        displayTitle?: string | null;
+        description?: string | null;
+        image?: (number | null) | Media;
+        linkLabel?: string | null;
+        linkURL?: string | null;
+        openInNewTab?: boolean | null;
+        accentColor?: string | null;
+        accentColorPreset?:
+          | (
+              | 'licht-reclame'
+              | 'xieoe'
+              | 'reclamespecialisten'
+              | 'bergslot-tve-sport'
+              | 'tve-reclameproducties'
+              | 'forty-five'
+              | 'expocare'
+              | 'guyiday'
+              | 'van-doren'
+              | 'custom'
+            )
+          | null;
+        icon?: ('plus' | 'info' | 'star' | 'arrow') | null;
+        visible?: boolean | null;
+        x?: number | null;
+        y?: number | null;
+        id?: string | null;
+      }[]
+    | null;
+  enabled?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'hotspotImage';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesImageGallery".
+ */
+export interface SalesImageGallery {
+  heading?: string | null;
+  body?: string | null;
+  /**
+   * Kies meerdere beelden. Gebruik Beelden bewerken om per beeld een titel, formaat of focuspunt in te stellen.
+   */
+  images?: (number | Media)[] | null;
+  items?:
+    | {
+        image?: (number | null) | Media;
+        title?: string | null;
+        description?: string | null;
+        alt?: string | null;
+        size?: ('small' | 'medium' | 'large') | null;
+        focus?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  showTitles?: boolean | null;
+  enabled?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'imageGallery';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesInteractiveTimeline".
+ */
+export interface SalesInteractiveTimeline {
+  heading?: string | null;
+  body?: string | null;
+  items?:
+    | {
+        title?: string | null;
+        description?: string | null;
+        image?: (number | null) | Media;
+        icon?: ('plus' | 'info' | 'star' | 'arrow') | null;
+        accentColor?: string | null;
+        accentColorPreset?:
+          | (
+              | 'licht-reclame'
+              | 'xieoe'
+              | 'reclamespecialisten'
+              | 'bergslot-tve-sport'
+              | 'tve-reclameproducties'
+              | 'forty-five'
+              | 'expocare'
+              | 'guyiday'
+              | 'van-doren'
+              | 'custom'
+            )
+          | null;
+        focus?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  orientation?: ('horizontal' | 'vertical') | null;
+  initialStep?: number | null;
+  markers?: ('numbers' | 'icons') | null;
+  animate?: boolean | null;
+  enabled?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'interactiveTimeline';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesImpactStats".
+ */
+export interface SalesImpactStats {
+  eyebrow?: string | null;
+  heading?: string | null;
+  body?: string | null;
+  items?:
+    | {
+        amount?: number | null;
+        prefix?: string | null;
+        suffix?: string | null;
+        title?: string | null;
+        description?: string | null;
+        image?: (number | null) | Media;
+        focus?: string | null;
+        accentColor?: string | null;
+        accentColorPreset?:
+          | (
+              | 'licht-reclame'
+              | 'xieoe'
+              | 'reclamespecialisten'
+              | 'bergslot-tve-sport'
+              | 'tve-reclameproducties'
+              | 'forty-five'
+              | 'expocare'
+              | 'guyiday'
+              | 'van-doren'
+              | 'custom'
+            )
+          | null;
+        id?: string | null;
+      }[]
+    | null;
+  columns?: number | null;
+  background?: ('blue' | 'dark') | null;
+  countUp?: boolean | null;
+  showImages?: boolean | null;
+  enabled?: boolean | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'impactStats';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -738,6 +1139,16 @@ export interface PagesSelect<T extends boolean = true> {
         expertise?: T | ExpertiseBlockSelect<T>;
         projects?: T | ProjectsBlockSelect<T>;
         textImage?: T | TextImageBlockSelect<T>;
+        splitScreen?: T | SalesSplitScreenSelect<T>;
+        fullscreenHero?: T | SalesFullscreenHeroSelect<T>;
+        editorialGrid?: T | SalesEditorialGridSelect<T>;
+        layeredCase?: T | SalesLayeredCaseSelect<T>;
+        imageCarousel?: T | SalesImageCarouselSelect<T>;
+        beforeAfter?: T | SalesBeforeAfterSelect<T>;
+        hotspotImage?: T | SalesHotspotImageSelect<T>;
+        imageGallery?: T | SalesImageGallerySelect<T>;
+        interactiveTimeline?: T | SalesInteractiveTimelineSelect<T>;
+        impactStats?: T | SalesImpactStatsSelect<T>;
       };
   createdBy?: T;
   updatedBy?: T;
@@ -839,6 +1250,316 @@ export interface TextImageBlockSelect<T extends boolean = true> {
   linkURL?: T;
   openInNewTab?: T;
   imageSide?: T;
+  enabled?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesSplitScreen_select".
+ */
+export interface SalesSplitScreenSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  subtitle?: T;
+  body?: T;
+  image?: T;
+  linkLabel?: T;
+  linkURL?: T;
+  openInNewTab?: T;
+  imageSide?: T;
+  balance?: T;
+  fit?: T;
+  focus?: T;
+  accentColor?: T;
+  accentColorPreset?: T;
+  enabled?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesFullscreenHero_select".
+ */
+export interface SalesFullscreenHeroSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  image?: T;
+  video?: T;
+  poster?: T;
+  linkLabel?: T;
+  linkURL?: T;
+  openInNewTab?: T;
+  horizontal?: T;
+  vertical?: T;
+  overlay?: T;
+  focus?: T;
+  animate?: T;
+  enabled?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesEditorialGrid_select".
+ */
+export interface SalesEditorialGridSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  linkLabel?: T;
+  linkURL?: T;
+  openInNewTab?: T;
+  variant?: T;
+  main?:
+    | T
+    | {
+        image?: T;
+        focus?: T;
+      };
+  second?:
+    | T
+    | {
+        image?: T;
+        focus?: T;
+      };
+  third?:
+    | T
+    | {
+        image?: T;
+        focus?: T;
+      };
+  fourth?:
+    | T
+    | {
+        image?: T;
+        focus?: T;
+      };
+  enabled?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesLayeredCase_select".
+ */
+export interface SalesLayeredCaseSelect<T extends boolean = true> {
+  heading?: T;
+  body?: T;
+  linkLabel?: T;
+  linkURL?: T;
+  openInNewTab?: T;
+  composition?: T;
+  main?:
+    | T
+    | {
+        image?: T;
+        focus?: T;
+        x?: T;
+        y?: T;
+        width?: T;
+        rotation?: T;
+        order?: T;
+      };
+  second?:
+    | T
+    | {
+        image?: T;
+        focus?: T;
+        x?: T;
+        y?: T;
+        width?: T;
+        rotation?: T;
+        order?: T;
+      };
+  third?:
+    | T
+    | {
+        image?: T;
+        focus?: T;
+        x?: T;
+        y?: T;
+        width?: T;
+        rotation?: T;
+        order?: T;
+      };
+  enabled?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesImageCarousel_select".
+ */
+export interface SalesImageCarouselSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        linkLabel?: T;
+        linkURL?: T;
+        openInNewTab?: T;
+        focus?: T;
+        accentColor?: T;
+        accentColorPreset?: T;
+        id?: T;
+      };
+  visibleCount?: T;
+  ratio?: T;
+  spacing?: T;
+  arrows?: T;
+  indicators?: T;
+  enabled?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesBeforeAfter_select".
+ */
+export interface SalesBeforeAfterSelect<T extends boolean = true> {
+  heading?: T;
+  body?: T;
+  before?: T;
+  after?: T;
+  beforeLabel?: T;
+  afterLabel?: T;
+  start?: T;
+  showLabels?: T;
+  ratio?: T;
+  accentColor?: T;
+  accentColorPreset?: T;
+  beforeAlignment?:
+    | T
+    | {
+        x?: T;
+        y?: T;
+        zoom?: T;
+      };
+  afterAlignment?:
+    | T
+    | {
+        x?: T;
+        y?: T;
+        zoom?: T;
+      };
+  enabled?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesHotspotImage_select".
+ */
+export interface SalesHotspotImageSelect<T extends boolean = true> {
+  heading?: T;
+  body?: T;
+  image?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        displayTitle?: T;
+        description?: T;
+        image?: T;
+        linkLabel?: T;
+        linkURL?: T;
+        openInNewTab?: T;
+        accentColor?: T;
+        accentColorPreset?: T;
+        icon?: T;
+        visible?: T;
+        x?: T;
+        y?: T;
+        id?: T;
+      };
+  enabled?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesImageGallery_select".
+ */
+export interface SalesImageGallerySelect<T extends boolean = true> {
+  heading?: T;
+  body?: T;
+  images?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        description?: T;
+        alt?: T;
+        size?: T;
+        focus?: T;
+        id?: T;
+      };
+  showTitles?: T;
+  enabled?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesInteractiveTimeline_select".
+ */
+export interface SalesInteractiveTimelineSelect<T extends boolean = true> {
+  heading?: T;
+  body?: T;
+  items?:
+    | T
+    | {
+        title?: T;
+        description?: T;
+        image?: T;
+        icon?: T;
+        accentColor?: T;
+        accentColorPreset?: T;
+        focus?: T;
+        id?: T;
+      };
+  orientation?: T;
+  initialStep?: T;
+  markers?: T;
+  animate?: T;
+  enabled?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SalesImpactStats_select".
+ */
+export interface SalesImpactStatsSelect<T extends boolean = true> {
+  eyebrow?: T;
+  heading?: T;
+  body?: T;
+  items?:
+    | T
+    | {
+        amount?: T;
+        prefix?: T;
+        suffix?: T;
+        title?: T;
+        description?: T;
+        image?: T;
+        focus?: T;
+        accentColor?: T;
+        accentColorPreset?: T;
+        id?: T;
+      };
+  columns?: T;
+  background?: T;
+  countUp?: T;
+  showImages?: T;
   enabled?: T;
   id?: T;
   blockName?: T;

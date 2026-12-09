@@ -1,6 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
-import { pageLayoutField } from '@/blocks/homepage'
+import { homepageBlocks, pageLayoutField } from '@/blocks/homepage'
 
 export const Homepage: GlobalConfig = {
   slug: 'homepage',
@@ -18,5 +18,5 @@ export const Homepage: GlobalConfig = {
       autosave: true,
     },
   },
-  fields: [pageLayoutField],
+  fields: [{ ...pageLayoutField, blocks: homepageBlocks }],
 }

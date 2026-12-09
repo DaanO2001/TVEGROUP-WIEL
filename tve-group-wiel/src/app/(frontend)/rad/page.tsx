@@ -3,6 +3,7 @@ import { connection } from 'next/server'
 import { getPayload } from 'payload'
 
 import config from '@payload-config'
+import { OfflinePresentation } from '@/components/sales/OfflinePresentation'
 import { DisciplineWheel } from '@/components/wheel/DisciplineWheel'
 import { getMediaImageSource } from '@/lib/media-image'
 import {
@@ -68,19 +69,22 @@ export default async function WheelPage() {
   const logoUrl = getMediaImageSource(logo)
 
   return (
-    <DisciplineWheel
-      items={items}
-      visual={{
-        backgroundColor: wheel.backgroundColor || '#233059',
-        textColor: wheel.textColor || '#FFFFFF',
-        mutedTextColor: wheel.mutedTextColor || '#99A1B8',
-        wheelRadius: wheel.wheelRadius || 430,
-        rotationSpeed: wheel.rotationSpeed ?? wheelRotationSpeed.default,
-        labelSize: wheel.labelSize || 60,
-        logoWidth: wheel.logoWidth || 340,
-        backgroundUrl,
-        logo: logoUrl ? { src: logoUrl, width: logo?.width, height: logo?.height } : undefined,
-      }}
-    />
+    <>
+      <DisciplineWheel
+        items={items}
+        visual={{
+          backgroundColor: wheel.backgroundColor || '#233059',
+          textColor: wheel.textColor || '#FFFFFF',
+          mutedTextColor: wheel.mutedTextColor || '#99A1B8',
+          wheelRadius: wheel.wheelRadius || 430,
+          rotationSpeed: wheel.rotationSpeed ?? wheelRotationSpeed.default,
+          labelSize: wheel.labelSize || 60,
+          logoWidth: wheel.logoWidth || 340,
+          backgroundUrl,
+          logo: logoUrl ? { src: logoUrl, width: logo?.width, height: logo?.height } : undefined,
+        }}
+      />
+      <OfflinePresentation />
+    </>
   )
 }

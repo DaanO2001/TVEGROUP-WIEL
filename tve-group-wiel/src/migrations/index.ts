@@ -7,6 +7,7 @@ import * as migration_20261209_075626_accountrollen from './20261209_075626_acco
 import * as migration_20261209_083321_draaisnelheid from './20261209_083321_draaisnelheid';
 import * as migration_20261209_084254_paginas_op_het_rad from './20261209_084254_paginas_op_het_rad';
 import * as migration_20261209_091750_bestaande_radkoppelingen from './20261209_091750_bestaande_radkoppelingen';
+import * as migration_20261209_102233_interactieve_paginablokken from './20261209_102233_interactieve_paginablokken';
 
 export const migrations = [
   {
@@ -53,5 +54,10 @@ export const migrations = [
     up: migration_20261209_091750_bestaande_radkoppelingen.up,
     down: migration_20261209_091750_bestaande_radkoppelingen.down,
     name: '20261209_091750_bestaande_radkoppelingen',
+  },
+  {
+    up: migration_20261209_102233_interactieve_paginablokken.up,
+    down: migration_20261209_102233_interactieve_paginablokken.down,
+    name: '20261209_102233_interactieve_paginablokken'
   },
 ];
