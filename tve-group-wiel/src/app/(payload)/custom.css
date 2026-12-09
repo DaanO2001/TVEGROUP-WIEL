@@ -456,35 +456,15 @@
   gap: 0 12px;
 }
 
-.page-editor-blocks .blocks-field__block-header:has(.blocks-field__block-pill)::before {
-  content: '';
+.page-editor-blocks .blocks-field__block-thumbnail {
   grid-column: 1;
   grid-row: 1 / span 2;
   width: 104px;
   aspect-ratio: 3 / 2;
+  object-fit: cover;
   border-radius: 7px;
-  background: #eceeef var(--block-thumbnail) center / cover no-repeat;
+  background: #eceeef;
   border: 1px solid var(--cms-border);
-}
-
-.page-editor-blocks .blocks-field__block-header:has(.blocks-field__block-pill-presentationHeader) {
-  --block-thumbnail: url('/admin-previews/presentatiekop.webp');
-}
-
-.page-editor-blocks .blocks-field__block-header:has(.blocks-field__block-pill-intro) {
-  --block-thumbnail: url('/admin-previews/introductie.webp');
-}
-
-.page-editor-blocks .blocks-field__block-header:has(.blocks-field__block-pill-expertise) {
-  --block-thumbnail: url('/admin-previews/expertise.webp');
-}
-
-.page-editor-blocks .blocks-field__block-header:has(.blocks-field__block-pill-projects) {
-  --block-thumbnail: url('/admin-previews/projecten.webp');
-}
-
-.page-editor-blocks .blocks-field__block-header:has(.blocks-field__block-pill-textImage) {
-  --block-thumbnail: url('/admin-previews/tekst-met-afbeelding.webp');
 }
 
 .page-editor-blocks .blocks-field__block-number {
@@ -641,13 +621,13 @@
     column-gap: 6px;
   }
 
-  .page-editor-blocks .blocks-field__block-header:has(.blocks-field__block-pill)::before {
+  .page-editor-blocks .blocks-field__block-thumbnail {
     width: 58px;
   }
 }
 
 @media (max-width: 380px) {
-  .page-editor-blocks .blocks-field__block-header:has(.blocks-field__block-pill)::before {
+  .page-editor-blocks .blocks-field__block-thumbnail {
     width: 44px;
   }
 

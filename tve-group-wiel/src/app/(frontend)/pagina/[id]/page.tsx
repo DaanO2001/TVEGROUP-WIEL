@@ -5,9 +5,19 @@ import { getPayload } from 'payload'
 import { cache } from 'react'
 
 import config from '@payload-config'
+import { pageLayoutField } from '@/blocks/homepage'
 import { HomepageRenderer } from '@/components/homepage/HomepageRenderer'
 import { PreviewContentRefresh } from '@/components/homepage/PreviewContentRefresh'
 import type { HomepageData } from '@/components/homepage/types'
+import { testPageKey } from '@/lib/layout-examples'
+
+const blockLabels = Object.fromEntries(
+  pageLayoutField.blocks.flatMap((block) =>
+    typeof block !== 'string' && typeof block.labels?.singular === 'string'
+      ? [[block.slug, block.labels.singular]]
+      : [],
+  ),
+)
 
 const findPage = cache(async (id: string) => {
   if (!/^[1-9]\d*$/.test(id) || Number(id) > 2_147_483_647) return null
@@ -45,6 +55,7 @@ export default async function CmsPage({ params }: Props) {
     <>
       <HomepageRenderer
         backToWheel
+        blockLabels={page.legacyKey === testPageKey ? blockLabels : undefined}
         homepage={page as HomepageData}
         logo={typeof logo === 'object' ? logo : null}
       />

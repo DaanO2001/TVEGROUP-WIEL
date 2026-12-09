@@ -189,10 +189,12 @@ function renderBlock(block: HomepageBlock, backToWheel: boolean, logo?: CMSMedia
 export function HomepageRenderer({
   homepage,
   backToWheel = false,
+  blockLabels,
   logo,
 }: {
   homepage: HomepageData
   backToWheel?: boolean
+  blockLabels?: Readonly<Record<string, string>>
   logo?: CMSMedia | null
 }) {
   const blocks = homepage.layout ?? []
@@ -213,11 +215,19 @@ export function HomepageRenderer({
   return (
     <main className="page-shell">
       {returnLink}
-      {blocks.map((block, index) => (
-        <div className="homepage-block" key={block.id ?? `${block.blockType}-${index}`}>
-          {renderBlock(block, backToWheel, logo)}
-        </div>
-      ))}
+      {blocks.map((block, index) => {
+        const content = renderBlock(block, backToWheel, logo)
+        const label = content && blockLabels?.[block.blockType]
+        return (
+          <div
+            className={label ? 'homepage-block homepage-block--labeled' : 'homepage-block'}
+            key={block.id ?? `${block.blockType}-${index}`}
+          >
+            {label ? <p className="homepage-block-label">{label}</p> : null}
+            {content}
+          </div>
+        )
+      })}
     </main>
   )
 }

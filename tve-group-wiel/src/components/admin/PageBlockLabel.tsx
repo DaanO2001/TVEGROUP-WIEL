@@ -29,6 +29,8 @@ export function PageBlockLabel({ readOnly }: BlockRowLabelClientProps) {
   const block =
     layout?.type === 'blocks' &&
     layout.blocks.find((candidate) => typeof candidate !== 'string' && candidate.slug === blockType)
+  const thumbnail = typeof block === 'object' ? block.admin?.images?.thumbnail : undefined
+  const thumbnailURL = typeof thumbnail === 'string' ? thumbnail : thumbnail?.url
   useEffect(() => {
     const header = labelRef.current
       ?.closest('.blocks-field__row')
@@ -51,6 +53,9 @@ export function PageBlockLabel({ readOnly }: BlockRowLabelClientProps) {
 
   return (
     <>
+      {thumbnailURL ? (
+        <img alt="" className="blocks-field__block-thumbnail" src={thumbnailURL} />
+      ) : null}
       <span
         className="blocks-field__block-number"
         data-block-hidden={!visible || undefined}

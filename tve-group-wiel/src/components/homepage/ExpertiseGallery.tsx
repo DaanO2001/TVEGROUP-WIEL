@@ -91,6 +91,7 @@ export function ExpertiseGallery({
               sizes={active ? '(max-width: 759px) 84vw, 50vw' : '(max-width: 759px) 84vw, 25vw'}
               style={{ objectPosition: item.objectPosition || 'center' }}
             />
+            <span className="card-shade" />
             <span className="expertise-detail">
               {title ? <strong>{title}</strong> : null}
               {item.description ? <span>{item.description}</span> : null}
