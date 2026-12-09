@@ -174,6 +174,120 @@
   background: var(--cms-raised);
 }
 
+.wheel-appearance > .collapsible {
+  background: transparent;
+}
+
+.wheel-appearance > .collapsible > .collapsible__toggle-wrap {
+  width: 44px;
+  height: 44px;
+  margin-inline-start: auto;
+  padding: 0;
+  border-radius: 50%;
+  animation: none;
+}
+
+.wheel-appearance > .collapsible:not(.collapsible--style-error) > .collapsible__toggle-wrap {
+  background: var(--cms-raised);
+  border-color: var(--cms-border);
+}
+
+.wheel-appearance > .collapsible:not(.collapsible--style-error) > .collapsible__toggle-wrap:hover,
+.wheel-appearance
+  > .collapsible:not(.collapsible--style-error, .collapsible--collapsed)
+  > .collapsible__toggle-wrap {
+  background: var(--cms-selected);
+}
+
+.wheel-appearance
+  .collapsible-field__collapsible
+  > .collapsible__toggle-wrap
+  .collapsible__toggle:focus-visible {
+  border-radius: 50%;
+  animation: none;
+}
+
+.wheel-appearance
+  .collapsible-field__collapsible
+  > .collapsible__toggle-wrap
+  .collapsible__header-wrap {
+  justify-content: center;
+  padding: 0;
+}
+
+.wheel-appearance
+  .collapsible-field__collapsible
+  > .collapsible__toggle-wrap
+  .collapsible__actions-wrap {
+  display: none;
+}
+
+.wheel-appearance .collapsible-field__collapsible > .collapsible__toggle-wrap .error-pill {
+  position: absolute;
+  inset-inline-end: calc(100% + 8px);
+}
+
+.wheel-appearance > .collapsible .collapsible__content {
+  margin-top: 12px;
+  background: var(--cms-surface);
+  border: 1px solid var(--cms-border);
+  border-radius: 12px;
+}
+
+.wheel-word-editor {
+  --wheel-card-bg: #dce7fa;
+  --wheel-card-hover: #cdddf6;
+  --wheel-card-border: #b7c9e7;
+  gap: 12px;
+}
+
+[data-theme='dark'] .wheel-word-editor {
+  --wheel-card-bg: #26365b;
+  --wheel-card-hover: #30446f;
+  --wheel-card-border: #3b507b;
+}
+
+.wheel-word-editor .array-field__title {
+  font-size: clamp(1.05rem, 2vw, 1.3rem);
+  font-weight: 650;
+}
+
+.wheel-word-editor .array-field__draggable-rows {
+  gap: 10px;
+}
+
+.wheel-word-editor .array-field__row {
+  --button-radius: 12px;
+  background: transparent;
+}
+
+.wheel-word-editor .array-field__row > .collapsible__toggle-wrap {
+  height: auto;
+  min-height: clamp(64px, 7vw, 80px);
+  padding-block: 10px;
+  padding-inline-end: 10px;
+}
+
+.wheel-word-editor .array-field__row--no-errors > .collapsible__toggle-wrap {
+  background: var(--wheel-card-bg);
+  border-color: var(--wheel-card-border);
+}
+
+.wheel-word-editor .array-field__row--no-errors > .collapsible__toggle-wrap:hover {
+  background: var(--wheel-card-hover);
+}
+
+.wheel-word-editor .array-field__row-header {
+  min-width: 0;
+}
+
+.wheel-word-editor .wheel-word-label {
+  font-size: clamp(1rem, 1.8vw, 1.22rem);
+  font-weight: 650;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
 .collection-edit .collection-edit__main > .document-fields:has(.page-editor-blocks) {
   max-width: 1080px;
 }

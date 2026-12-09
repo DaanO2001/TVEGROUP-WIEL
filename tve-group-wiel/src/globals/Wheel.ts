@@ -19,6 +19,11 @@ export const Wheel: GlobalConfig = {
     {
       type: 'collapsible',
       label: 'Uiterlijk',
+      admin: {
+        className: 'wheel-appearance',
+        initCollapsed: true,
+        components: { Label: '@/components/admin/WheelLabels#WheelAppearanceLabel' },
+      },
       fields: [
         {
           type: 'row',
@@ -110,6 +115,11 @@ export const Wheel: GlobalConfig = {
       label: 'Woorden op het rad',
       labels: { singular: 'Woord', plural: 'Woorden' },
       defaultValue: defaultWheelItems,
+      admin: {
+        className: 'wheel-word-editor',
+        initCollapsed: true,
+        components: { RowLabel: '@/components/admin/WheelLabels#WheelWordLabel' },
+      },
       fields: [
         { name: 'label', type: 'text', label: 'Woord' },
         {
