@@ -1,79 +1,53 @@
 'use client'
 
 import { Link, usePathname } from '@payloadcms/ui'
-import { formatAdminURL } from 'payload/shared'
-import type { ReactNode } from 'react'
 
-function NavigationLink({
-  children,
-  className,
-  href,
-  includeSubroutes = false,
-}: {
-  children: ReactNode
-  className?: string
-  href: string
-  includeSubroutes?: boolean
-}) {
+type AdminLink = { href: string; label: string }
+
+function NavigationLink({ href, label }: AdminLink) {
   const pathname = usePathname()
   const isCurrent = pathname === href
-  const isActive = isCurrent || (includeSubroutes && pathname.startsWith(`${href}/`))
-  const classes = ['nav__link', isActive && 'nav__link--selected', className]
-    .filter(Boolean)
-    .join(' ')
+  const isActive = isCurrent || pathname.startsWith(`${href}/`)
 
   return (
     <Link
       aria-current={isCurrent ? 'page' : isActive ? 'location' : undefined}
-      className={classes}
+      className={isActive ? 'nav__link nav__link--selected' : 'nav__link'}
       href={href}
       prefetch={false}
     >
-      {children}
+      {label}
     </Link>
   )
 }
 
 export function WebsiteContentLinks({
-  adminRoute,
-  canReadPages,
-  canReadRad,
   pages,
+  management,
 }: {
-  adminRoute: string
-  canReadPages: boolean
-  canReadRad: boolean
-  pages: { id: number; title?: string | null }[]
+  pages?: AdminLink
+  management: AdminLink[]
 }) {
-  const radHref = formatAdminURL({ adminRoute, path: '/globals/rad' })
-  const pagesHref = formatAdminURL({ adminRoute, path: '/collections/pages' })
+  const pathname = usePathname()
+  const isManaging = management.some(
+    ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
+  )
 
   return (
-    <section aria-labelledby="website-content-heading" className="website-content-nav">
-      <h2 id="website-content-heading">Website-inhoud</h2>
-      {canReadRad && (
-        <NavigationLink className="website-content-nav__rad" href={radHref} includeSubroutes>
-          Rad
-        </NavigationLink>
+    <nav aria-label="Hoofdnavigatie" className="nav__wrap website-content-nav">
+      {pages && <NavigationLink {...pages} />}
+      {management.length > 0 && (
+        <details className="website-content-nav__management" open={isManaging || undefined}>
+          <summary className="nav__link">Beheer</summary>
+          <ul>
+            {management.map((item) => (
+              <li key={item.href}>
+                <NavigationLink {...item} />
+              </li>
+            ))}
+          </ul>
+        </details>
       )}
-      {canReadPages && (
-        <div className="website-content-nav__pages">
-          <NavigationLink className="website-content-nav__overview" href={pagesHref}>
-            Pagina’s
-          </NavigationLink>
-          {pages.length > 0 && (
-            <ul aria-label="Aangemaakte pagina’s">
-              {pages.map(({ id, title }) => (
-                <li key={id}>
-                  <NavigationLink href={`${pagesHref}/${id}`} includeSubroutes>
-                    {title?.trim() || `Naamloze pagina (${id})`}
-                  </NavigationLink>
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      )}
-    </section>
+    </nav>
   )
 }

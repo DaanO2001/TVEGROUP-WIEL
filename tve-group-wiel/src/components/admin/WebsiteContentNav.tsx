@@ -1,49 +1,72 @@
-import type { Payload, SanitizedPermissions, User } from 'payload'
+import { getTranslation } from '@payloadcms/translations'
+import { NavSidebarToggle, NavWrapper, UserMenu } from '@payloadcms/ui'
+import type { NavProps } from '@payloadcms/ui/rsc'
+import type { CollectionSlug } from 'payload'
+import { formatAdminURL } from 'payload/shared'
 
 import { WebsiteContentLinks } from './WebsiteContentLinks'
 
-export async function WebsiteContentNav({
+const managementCollections: CollectionSlug[] = ['media', 'folders', 'tags', 'admins']
+
+export function WebsiteContentNav({
+  CustomAvatar,
+  CustomLogoutButton,
+  i18n,
   payload,
   permissions,
-  user,
-}: {
-  payload: Payload
-  permissions?: SanitizedPermissions
-  user?: User | null
-}) {
-  if (!user || !permissions?.canAccessAdmin) return null
+  settingsItemGroups,
+  visibleEntities,
+}: NavProps) {
+  if (!visibleEntities) return null
 
-  const canReadPages = Boolean(permissions.collections?.pages?.read)
-  const canReadRad = Boolean(permissions.globals?.rad?.read)
-  if (!canReadPages && !canReadRad) return null
+  const { config } = payload
+  const adminRoute = config.routes.admin
+  const collectionLink = (slug: CollectionSlug) => {
+    const collection = config.collections.find((collection) => collection.slug === slug)
+    if (
+      !collection ||
+      !visibleEntities.collections.includes(slug) ||
+      !permissions?.collections?.[slug]?.read
+    ) {
+      return undefined
+    }
 
-  const pages = canReadPages
-    ? await payload
-        .find({
-          collection: 'pages',
-          depth: 0,
-          draft: true,
-          overrideAccess: false,
-          pagination: false,
-          select: { title: true },
-          sort: 'title',
-          user,
-        })
-        .then(({ docs }) => docs)
-        .catch((error: unknown) => {
-          payload.logger.warn({ err: error, msg: 'Could not load pages for the admin navigation' })
-          return null
-        })
-    : []
-
-  if (!pages) return null
+    return {
+      href: formatAdminURL({ adminRoute, path: `/collections/${slug}` }),
+      label: getTranslation(collection.labels.plural, i18n),
+    }
+  }
+  const globalLinks = config.globals
+    .filter(
+      ({ slug }) => visibleEntities.globals.includes(slug) && permissions?.globals?.[slug]?.read,
+    )
+    .map(({ slug, label }) => ({
+      href: formatAdminURL({ adminRoute, path: `/globals/${slug}` }),
+      label: getTranslation(label, i18n),
+    }))
+  const managementLinks = managementCollections
+    .map(collectionLink)
+    .filter((link) => link !== undefined)
 
   return (
-    <WebsiteContentLinks
-      adminRoute={payload.config.routes.admin}
-      canReadPages={canReadPages}
-      canReadRad={canReadRad}
-      pages={pages}
-    />
+    <NavWrapper
+      baseClass="nav"
+      header={
+        <div className="nav__header">
+          <UserMenu
+            CustomAvatar={CustomAvatar}
+            CustomLogoutButton={CustomLogoutButton}
+            settingsItemGroups={settingsItemGroups}
+            showTitle
+          />
+          <NavSidebarToggle baseClass="nav" />
+        </div>
+      }
+    >
+      <WebsiteContentLinks
+        pages={collectionLink('pages')}
+        management={[...globalLinks, ...managementLinks]}
+      />
+    </NavWrapper>
   )
 }

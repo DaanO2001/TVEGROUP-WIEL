@@ -102,13 +102,9 @@ export default buildConfig({
   admin: {
     user: Admins.slug,
     constrainWidth: true,
-    components: { afterNavLinks: ['@/components/admin/WebsiteContentNav#WebsiteContentNav'] },
-    dashboard: {
-      widgets: [],
-      defaultLayout: [
-        { widgetSlug: 'activity', width: 'full' },
-        { widgetSlug: 'collections', width: 'full' },
-      ],
+    components: {
+      Nav: '@/components/admin/WebsiteContentNav#WebsiteContentNav',
+      views: { dashboard: { Component: '@/components/admin/PagesDashboard#PagesDashboard' } },
     },
     importMap: {
       baseDir: path.resolve(dirname),

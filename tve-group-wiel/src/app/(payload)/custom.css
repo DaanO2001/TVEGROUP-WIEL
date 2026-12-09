@@ -41,80 +41,72 @@
   min-height: 64px;
 }
 
-.nav__link {
-  min-height: 48px;
-  padding-inline: 24px;
-  font-size: 15px;
-}
-
-.nav__link::before {
-  inset-block: 4px;
-  inset-inline: 12px;
-  border-radius: 9px;
-}
-
-.nav__link--selected::before {
-  background: var(--cms-selected);
-  border-inline-start: 3px solid var(--cms-accent);
-}
-
-.nav:has(.website-content-nav) #nav-group-Website-inhoud {
-  display: none;
-}
-
 .website-content-nav {
-  width: 100%;
-  padding: 18px 12px;
-  border-top: 1px solid var(--cms-border);
-}
-
-.website-content-nav h2 {
-  margin: 0 12px 10px;
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--color-text-secondary);
+  gap: 12px;
+  padding: 16px 12px;
 }
 
 .website-content-nav .nav__link {
+  width: 100%;
+  min-height: 44px;
   padding-inline: 12px;
+  font-size: 15px;
   line-height: 1.35;
   overflow-wrap: anywhere;
 }
 
 .website-content-nav .nav__link::before {
-  inset-inline: 0;
+  inset: 0;
+  border-radius: 8px;
 }
 
-.website-content-nav__rad {
-  border: 1px solid var(--cms-border);
-  border-radius: 9px;
-  background: var(--cms-raised);
-  font-weight: 650;
+.website-content-nav .nav__link--selected::before {
+  background: var(--cms-selected);
+  border-inline-start: 3px solid var(--cms-accent);
 }
 
-.website-content-nav__rad::before {
-  inset-block: 0;
-}
-
-.website-content-nav__pages {
-  margin-top: 14px;
-  padding-top: 6px;
+.website-content-nav__management {
+  width: 100%;
+  padding-top: 8px;
   border-top: 1px solid var(--cms-border);
 }
 
-.website-content-nav__overview {
-  font-weight: 650;
+.website-content-nav__management > summary.nav__link {
+  justify-content: space-between;
+  color: var(--color-text-secondary);
+  cursor: pointer;
 }
 
-.website-content-nav__pages ul {
-  margin: 0 0 0 12px;
-  padding: 0 0 0 8px;
-  border-inline-start: 1px solid var(--cms-border);
+.website-content-nav__management > summary::-webkit-details-marker {
+  display: none;
+}
+
+.website-content-nav__management > summary::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1px 1px 0;
+  transform: rotate(45deg);
+}
+
+.website-content-nav__management[open] > summary::after {
+  transform: rotate(225deg);
+}
+
+.website-content-nav__management > summary:hover {
+  background: var(--cms-raised);
+  border-radius: 8px;
+}
+
+.website-content-nav__management ul {
+  margin: 4px 0 0;
+  padding: 0 0 0 12px;
   list-style: none;
 }
 
-.website-content-nav__pages li > .nav__link {
-  min-height: 42px;
+.website-content-nav__management li > .nav__link {
+  min-height: 40px;
   font-size: 14px;
 }
 
@@ -130,12 +122,14 @@
   line-height: 1.15;
 }
 
-.doc-controls .btn--style-primary:not(:disabled, [aria-disabled='true']) {
+.doc-controls .btn--style-primary:not(:disabled, [aria-disabled='true']),
+.collection-list--pages .list-controls__create-new {
   background: var(--cms-accent);
   color: #fff;
 }
 
-.doc-controls .btn--style-primary:not(:disabled, [aria-disabled='true']):hover {
+.doc-controls .btn--style-primary:not(:disabled, [aria-disabled='true']):hover,
+.collection-list--pages .list-controls__create-new:hover {
   background: var(--cms-accent-hover);
 }
 
@@ -143,9 +137,20 @@
   background: var(--cms-surface);
 }
 
-.template-default__wrap .collection-list .table :is(td, td.cell--linked > :is(a, button)) {
-  min-height: 60px;
-  height: 60px;
+.collection-list--pages .list-controls__search-row {
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.collection-list--pages .list-controls__actions {
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.collection-list--pages .list-controls__create-new {
+  min-height: 36px;
+  padding-inline: 14px;
+  font-weight: 650;
 }
 
 .template-default__wrap .collection-list .table thead {
@@ -156,7 +161,7 @@
   max-width: 1080px;
 }
 
-.page-editor-title {
+.document-fields .page-editor-title {
   --field-color-bg: var(--cms-raised);
   margin-bottom: clamp(24px, 4vw, 44px);
   padding: clamp(16px, 3vw, 28px);
@@ -165,13 +170,13 @@
   border-radius: 14px;
 }
 
-.page-editor-title .field-label {
+.document-fields .page-editor-title .field-label {
   margin-bottom: 8px;
   font-size: 15px;
   font-weight: 650;
 }
 
-.page-editor-title input {
+.document-fields .page-editor-title input {
   min-height: 50px;
   font-size: 17px;
 }
