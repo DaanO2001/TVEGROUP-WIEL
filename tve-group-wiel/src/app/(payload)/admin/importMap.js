@@ -2,8 +2,11 @@ import { LLMInstructionsMenuItem as LLMInstructionsMenuItem_3817bf644402e67bfe65
 import { NullField as NullField_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { HierarchyField as HierarchyField_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
 import { HierarchyButton as HierarchyButton_ab83ff7e88da8d3530831f296ec4756a } from '@payloadcms/ui/rsc'
+import { AddToWheelField as AddToWheelField_3f76fff079eaaec474d9ae6d5ce26d9d } from '@/components/admin/AddToWheelField'
+import { PageBlockLabel as PageBlockLabel_630e8df5a29629f60606b21169247305 } from '@/components/admin/PageBlockLabel'
 import { ObjectPositionField as ObjectPositionField_58d7db81105ffbc00184e6ba84c6c9d2 } from '@/components/admin/ObjectPositionField'
 import { BrandColorPresetField as BrandColorPresetField_11ac12b8ab2e4d6c4fa4eb1497c28a57 } from '@/components/admin/BrandColorField'
+import { CardTitleLabel as CardTitleLabel_69840381c6b74c447f747b43cb746ea9 } from '@/components/admin/CardTitleLabel'
 import { PageHistoryMenuItem as PageHistoryMenuItem_856a41ef5b5e661299c9d09b810d3daf } from '@/components/admin/PageHistoryMenuItem'
 import { LLMInstructionsDescription as LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de } from '@payloadcms/ui'
 import { RscEntryLexicalCell as RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e } from '@payloadcms/richtext-lexical/rsc'
@@ -43,8 +46,11 @@ export const importMap = {
   "@payloadcms/ui#NullField": NullField_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/ui/rsc#HierarchyField": HierarchyField_ab83ff7e88da8d3530831f296ec4756a,
   "@payloadcms/ui/rsc#HierarchyButton": HierarchyButton_ab83ff7e88da8d3530831f296ec4756a,
+  "@/components/admin/AddToWheelField#AddToWheelField": AddToWheelField_3f76fff079eaaec474d9ae6d5ce26d9d,
+  "@/components/admin/PageBlockLabel#PageBlockLabel": PageBlockLabel_630e8df5a29629f60606b21169247305,
   "@/components/admin/ObjectPositionField#ObjectPositionField": ObjectPositionField_58d7db81105ffbc00184e6ba84c6c9d2,
   "@/components/admin/BrandColorField#BrandColorPresetField": BrandColorPresetField_11ac12b8ab2e4d6c4fa4eb1497c28a57,
+  "@/components/admin/CardTitleLabel#CardTitleLabel": CardTitleLabel_69840381c6b74c447f747b43cb746ea9,
   "@/components/admin/PageHistoryMenuItem#PageHistoryMenuItem": PageHistoryMenuItem_856a41ef5b5e661299c9d09b810d3daf,
   "@payloadcms/ui#LLMInstructionsDescription": LLMInstructionsDescription_3817bf644402e67bfe6577f60ef982de,
   "@payloadcms/richtext-lexical/rsc#RscEntryLexicalCell": RscEntryLexicalCell_44fe37237e0ebf4470c9990d8cb7b07e,

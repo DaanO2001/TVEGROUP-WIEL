@@ -371,6 +371,7 @@ export interface Tag {
  */
 export interface Page {
   id: number;
+  addToWheel?: boolean | null;
   title?: string | null;
   legacyKey?: string | null;
   layout?: (PresentationHeaderBlock | IntroBlock | ExpertiseBlock | ProjectsBlock | TextImageBlock)[] | null;
@@ -393,9 +394,9 @@ export interface Page {
 export interface PresentationHeaderBlock {
   logo?: (number | null) | Media;
   descriptor?: string | null;
-  enabled?: boolean | null;
   backLabel?: string | null;
   backURL?: string | null;
+  enabled?: boolean | null;
   id?: string | null;
   blockName?: string | null;
   blockType: 'presentationHeader';
@@ -726,6 +727,7 @@ export interface TagsSelect<T extends boolean = true> {
  * via the `definition` "pages_select".
  */
 export interface PagesSelect<T extends boolean = true> {
+  addToWheel?: T;
   title?: T;
   legacyKey?: T;
   layout?:
@@ -750,9 +752,9 @@ export interface PagesSelect<T extends boolean = true> {
 export interface PresentationHeaderBlockSelect<T extends boolean = true> {
   logo?: T;
   descriptor?: T;
-  enabled?: T;
   backLabel?: T;
   backURL?: T;
+  enabled?: T;
   id?: T;
   blockName?: T;
 }
@@ -917,7 +919,7 @@ export interface Homepage {
   createdAt?: string | null;
 }
 /**
- * Bewerk de woorden op het rad, sleep ze in de juiste volgorde en kies waar elk woord naartoe gaat.
+ * Bewerk de woorden op het rad en kies hun volgorde. Pagina’s met automatische toevoeging verschijnen na deze woorden zodra ze gepubliceerd zijn.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "rad".
@@ -928,6 +930,9 @@ export interface Rad {
    * Wordt over het veld met de gekozen achtergrondkleur geplaatst.
    */
   background?: (number | null) | Media;
+  /**
+   * Dit logo wordt gebruikt op het rad en in alle presentatiekoppen.
+   */
   logo?: (number | null) | Media;
   backgroundColor?: string | null;
   textColor?: string | null;

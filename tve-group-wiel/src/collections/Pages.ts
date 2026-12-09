@@ -37,6 +37,16 @@ export const Pages: CollectionConfig = {
   versions: { drafts: { autosave: true } },
   fields: [
     {
+      name: 'addToWheel',
+      type: 'checkbox',
+      label: 'Automatisch toevoegen aan het rad',
+      defaultValue: false,
+      hooks: { beforeDuplicate: [() => false] },
+      admin: {
+        components: { Field: '@/components/admin/AddToWheelField#AddToWheelField' },
+      },
+    },
+    {
       name: 'title',
       type: 'text',
       label: 'Paginatitel',

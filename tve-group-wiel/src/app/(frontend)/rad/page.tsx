@@ -22,21 +22,30 @@ export default async function WheelPage() {
   const pageIDs = entries.flatMap(({ destination, pageID }) =>
     destination === 'page' && pageID !== undefined ? [pageID] : [],
   )
-  const publishedIDs = new Set(
+  const [linkedPages, automaticPages] = await Promise.all([
     pageIDs.length
-      ? (
-          await payload.find({
-            collection: 'pages',
-            depth: 0,
-            draft: false,
-            overrideAccess: false,
-            pagination: false,
-            select: { title: true },
-            where: { id: { in: pageIDs } },
-          })
-        ).docs.map((page) => page.id)
-      : [],
-  )
+      ? payload.find({
+          collection: 'pages',
+          depth: 0,
+          draft: false,
+          overrideAccess: false,
+          pagination: false,
+          select: { title: true },
+          where: { id: { in: pageIDs } },
+        })
+      : null,
+    payload.find({
+      collection: 'pages',
+      depth: 0,
+      draft: false,
+      overrideAccess: false,
+      pagination: false,
+      select: { title: true },
+      sort: 'id',
+      where: { addToWheel: { equals: true } },
+    }),
+  ])
+  const publishedIDs = new Set(linkedPages?.docs.map(({ id }) => id))
 
   const items = entries.flatMap((item) => {
     const label = item.label?.trim()
@@ -50,6 +59,12 @@ export default async function WheelPage() {
           : undefined
     return [{ label, href }]
   })
+  const itemLinks = new Set(items.map(({ href }) => href))
+  for (const { id, title } of automaticPages.docs) {
+    const label = title?.trim()
+    const href = `/pagina/${id}`
+    if (label && !itemLinks.has(href)) items.push({ label, href })
+  }
 
   const backgroundUrl = getMediaImageSource(
     typeof wheel.background === 'object' ? wheel.background : null,

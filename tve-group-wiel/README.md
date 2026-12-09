@@ -23,13 +23,13 @@ Op Vercel gebruiken de build en de site de Supabase Transaction pooler op poort 
 
 ## Blokken bewerken
 
-Ga naar **`/admin`** om **Pagina’s** te openen. Klik op **Nieuw aanmaken** of open een bestaande pagina. Voeg blokken toe, sleep ze in de juiste volgorde en pas teksten, afbeeldingen en links per blok aan. Upload beelden en video's via **Beheer → Mediabibliotheek → Mediabestanden**. Klik op **Publiceer wijzigingen** om de wijzigingen zichtbaar te maken. Concepten blijven in het CMS.
+Ga naar **`/admin`** om **Pagina’s** te openen. Gebruik het plusje onder de paginalijst om een pagina aan te maken of klik op een bestaande pagina. Voeg blokken toe, sleep ze in de juiste volgorde en pas teksten, afbeeldingen en links per blok aan. Via de drie puntjes op een blok open je **Blokinstellingen**. Upload beelden en video's via **Beheer → Mediabibliotheek → Mediabestanden**. Klik op **Publiceer wijzigingen** om de wijzigingen zichtbaar te maken. Concepten blijven in het CMS.
 
 De nieuwe database begint leeg. De Figma Make-ZIP bevat het schema en de code. De ingevulde blokken en uploads uit Figma kun je via het bestaande CMS terughalen en in het nieuwe CMS invoeren. Upload de bestanden in Media en selecteer ze daarna in de bijbehorende blokken.
 
 ## Rad en pagina’s
 
-De tool opent met het rad. Maak en publiceer een pagina via **`/admin`**. Open **Beheer → Rad**, kies bij het gewenste woord **Pagina uit Payload** en selecteer de pagina. De oorspronkelijke **Startpagina** staat ook onder **Pagina’s**. De bestaande gekoppelde radwoorden openen die pagina. Vanuit elke CMS-pagina kun je terug naar het rad.
+De tool opent met het rad. Zet in de pagina-editor **Automatisch toevoegen aan het rad** aan om de pagina na publicatie te tonen. Via **Beheer → Rad** kun je ook handmatig een pagina aan een woord koppelen. Het gedeelde logo voor het rad en alle presentatiekoppen stel je in via **Beheer → Rad → Uiterlijk**. De oorspronkelijke **Startpagina** staat ook onder **Pagina’s**. Vanuit elke CMS-pagina kun je terug naar het rad.
 
 ## Accounts en rechten
 

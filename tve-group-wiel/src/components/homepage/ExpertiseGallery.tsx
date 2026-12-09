@@ -62,9 +62,9 @@ export function ExpertiseGallery({
           item.accentColor ||
           '#EA6611'
         const accentStyle = { '--accent-color': accentColor } as CSSProperties
-        const linkContent = item.linkLabel ? (
+        const linkContent = item.linkURL ? (
           <>
-            <span>{item.linkLabel}</span>
+            <span>{item.linkLabel || 'Meer informatie'}</span>
             <span aria-hidden="true" className="expertise-arrow">
               →
             </span>

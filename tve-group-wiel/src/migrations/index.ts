@@ -5,6 +5,7 @@ import * as migration_20261203_134024_startpagina_naar_paginas from './20261203_
 import * as migration_20261208_143546_rad_uiterlijk from './20261208_143546_rad_uiterlijk';
 import * as migration_20261209_075626_accountrollen from './20261209_075626_accountrollen';
 import * as migration_20261209_083321_draaisnelheid from './20261209_083321_draaisnelheid';
+import * as migration_20261209_084254_paginas_op_het_rad from './20261209_084254_paginas_op_het_rad';
 
 export const migrations = [
   {
@@ -40,6 +41,11 @@ export const migrations = [
   {
     up: migration_20261209_083321_draaisnelheid.up,
     down: migration_20261209_083321_draaisnelheid.down,
-    name: '20261209_083321_draaisnelheid'
+    name: '20261209_083321_draaisnelheid',
+  },
+  {
+    up: migration_20261209_084254_paginas_op_het_rad.up,
+    down: migration_20261209_084254_paginas_op_het_rad.down,
+    name: '20261209_084254_paginas_op_het_rad'
   },
 ];

@@ -33,10 +33,21 @@ export default async function CmsPage({ params }: Props) {
   await connection()
   const page = await findPage((await params).id)
   if (!page) notFound()
+  const payload = await getPayload({ config })
+  const { logo } = await payload.findGlobal({
+    slug: 'rad',
+    depth: 1,
+    overrideAccess: true,
+    select: { logo: true },
+  })
 
   return (
     <>
-      <HomepageRenderer backToWheel homepage={page as HomepageData} />
+      <HomepageRenderer
+        backToWheel
+        homepage={page as HomepageData}
+        logo={typeof logo === 'object' ? logo : null}
+      />
       <PreviewContentRefresh />
     </>
   )

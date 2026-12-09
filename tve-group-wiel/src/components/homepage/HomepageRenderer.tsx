@@ -1,9 +1,12 @@
+import Image from 'next/image'
+
 import { ExpertiseGallery } from './ExpertiseGallery'
 import { isMedia, MediaImage } from './MediaImage'
 import { ProjectGallery } from './ProjectGallery'
 import { RefreshPageButton } from './RefreshPageButton'
 import { SmartLink } from './SmartLink'
 import type {
+  CMSMedia,
   HomepageBlock,
   HomepageData,
   IntroBlock,
@@ -15,33 +18,38 @@ import type {
 function PresentationHeader({
   block,
   backToWheel,
+  logo,
 }: {
   block: PresentationHeaderBlock
   backToWheel: boolean
+  logo?: CMSMedia | null
 }) {
-  const hasLogo = isMedia(block.logo)
-  if (!hasLogo && !block.descriptor && !backToWheel) return null
-
   return (
     <header className="presentation-header">
-      {hasLogo || backToWheel ? (
-        <SmartLink
-          aria-label={backToWheel ? 'Terug naar het rad' : block.backLabel || 'Terug naar TVE'}
-          className="tve-logo-link"
-          href={backToWheel ? '/rad' : block.backURL}
-        >
-          {hasLogo ? (
-            <MediaImage
-              className="tve-logo"
-              loading="eager"
-              media={block.logo}
-              sizes="(max-width: 759px) 120px, 158px"
-            />
-          ) : (
-            'Terug naar het rad'
-          )}
-        </SmartLink>
-      ) : null}
+      <SmartLink
+        aria-label={backToWheel ? 'Terug naar het rad' : block.backLabel || 'Terug naar TVE'}
+        className="tve-logo-link"
+        href={backToWheel ? '/rad' : block.backURL}
+      >
+        {isMedia(logo) ? (
+          <MediaImage
+            className="tve-logo"
+            loading="eager"
+            media={logo}
+            sizes="(max-width: 759px) 120px, 158px"
+          />
+        ) : (
+          <Image
+            alt="TVE"
+            className="tve-logo"
+            height={209}
+            loading="eager"
+            src="/rad/logo.png"
+            unoptimized
+            width={517}
+          />
+        )}
+      </SmartLink>
       {block.descriptor ? <RefreshPageButton>{block.descriptor}</RefreshPageButton> : null}
     </header>
   )
@@ -56,7 +64,7 @@ function Intro({ block }: { block: IntroBlock }) {
       sizes="(max-width: 759px) calc(100vw - 40px), (max-width: 980px) 36vw, (max-width: 1352px) 34vw, 460px"
     />
   ) : null
-  const hasLink = block.linkLabel && block.linkURL
+  const hasLink = Boolean(block.linkURL && (block.linkLabel || !image))
   const hasCopy = block.eyebrow || block.heading || block.body || hasLink
   if (!hasCopy && !image) return null
 
@@ -69,7 +77,7 @@ function Intro({ block }: { block: IntroBlock }) {
           {block.body ? <p>{block.body}</p> : null}
           {hasLink ? (
             <SmartLink className="section-link" href={block.linkURL} newTab={block.openInNewTab}>
-              {block.linkLabel} <span aria-hidden="true">→</span>
+              {block.linkLabel || 'Meer informatie'} <span aria-hidden="true">→</span>
             </SmartLink>
           ) : null}
         </div>
@@ -112,7 +120,7 @@ function TextImage({ block }: { block: TextImageBlock }) {
       <MediaImage fill media={block.image} sizes="(max-width: 759px) 100vw, 48vw" />
     </div>
   ) : null
-  const hasLink = block.linkLabel && block.linkURL
+  const hasLink = Boolean(block.linkURL)
   const hasCopy = block.eyebrow || block.heading || block.body || hasLink
   if (!hasCopy && !image) return null
   const imageLeft = block.imageSide === 'left'
@@ -128,7 +136,7 @@ function TextImage({ block }: { block: TextImageBlock }) {
           {block.body ? <p>{block.body}</p> : null}
           {hasLink ? (
             <SmartLink className="section-link" href={block.linkURL} newTab={block.openInNewTab}>
-              {block.linkLabel} <span aria-hidden="true">→</span>
+              {block.linkLabel || 'Meer informatie'} <span aria-hidden="true">→</span>
             </SmartLink>
           ) : null}
         </div>
@@ -138,12 +146,12 @@ function TextImage({ block }: { block: TextImageBlock }) {
   )
 }
 
-function renderBlock(block: HomepageBlock, backToWheel: boolean) {
+function renderBlock(block: HomepageBlock, backToWheel: boolean, logo?: CMSMedia | null) {
   if (block.enabled === false) return null
 
   switch (block.blockType) {
     case 'presentationHeader':
-      return <PresentationHeader backToWheel={backToWheel} block={block} />
+      return <PresentationHeader backToWheel={backToWheel} block={block} logo={logo} />
     case 'intro':
       return <Intro block={block} />
     case 'expertise': {
@@ -153,7 +161,8 @@ function renderBlock(block: HomepageBlock, backToWheel: boolean) {
           item.compactTitle ||
           item.description ||
           isMedia(item.image) ||
-          item.linkLabel,
+          item.linkLabel ||
+          item.linkURL,
       )
       if (!block.heading && !items.length) return null
       const headingId = block.heading && block.id ? `heading-${block.id}` : undefined
@@ -176,24 +185,25 @@ function renderBlock(block: HomepageBlock, backToWheel: boolean) {
 export function HomepageRenderer({
   homepage,
   backToWheel = false,
+  logo,
 }: {
   homepage: HomepageData
   backToWheel?: boolean
+  logo?: CMSMedia | null
 }) {
   const blocks = homepage.layout ?? []
-  const hasHeader = blocks.some((block) =>
-    block.blockType === 'presentationHeader' && block.enabled !== false,
+  const hasHeader = blocks.some(
+    (block) => block.blockType === 'presentationHeader' && block.enabled !== false,
   )
-  const returnLink = backToWheel && !hasHeader ? (
-    <SmartLink className="section-link" href="/rad">← Terug naar het rad</SmartLink>
-  ) : null
+  const returnLink =
+    backToWheel && !hasHeader ? (
+      <SmartLink className="section-link" href="/rad">
+        ← Terug naar het rad
+      </SmartLink>
+    ) : null
 
   if (!blocks.length) {
-    return (
-      <main className="page-shell empty-homepage">
-        {returnLink}
-      </main>
-    )
+    return <main className="page-shell empty-homepage">{returnLink}</main>
   }
 
   return (
@@ -201,7 +211,7 @@ export function HomepageRenderer({
       {returnLink}
       {blocks.map((block, index) => (
         <div className="homepage-block" key={block.id ?? `${block.blockType}-${index}`}>
-          {renderBlock(block, backToWheel)}
+          {renderBlock(block, backToWheel, logo)}
         </div>
       ))}
     </main>

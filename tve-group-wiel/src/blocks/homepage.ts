@@ -12,32 +12,27 @@ function folded(label: string, fields: Field[]): CollapsibleField {
 }
 
 function blockSettings(fields: Field[] = []): CollapsibleField {
-  return folded('Blokinstellingen', [
-    { name: 'enabled', type: 'checkbox', defaultValue: true, label: 'Tonen op de website' },
-    ...fields,
-  ])
+  return {
+    type: 'collapsible',
+    label: 'Blokinstellingen',
+    admin: {
+      className: 'page-block-settings-fields',
+      components: { Field: '@payloadcms/ui#NullField' },
+    },
+    fields: [
+      { name: 'enabled', type: 'checkbox', defaultValue: true, label: 'Tonen op de website' },
+      ...fields,
+    ],
+  }
 }
 
 const linkSettings = folded('Knop of link', [
+  { name: 'linkLabel', type: 'text', admin: { hidden: true } },
   {
-    type: 'row',
-    fields: [
-      {
-        name: 'linkLabel',
-        type: 'text',
-        label: 'Linktekst',
-        admin: { width: '50%' },
-      },
-      {
-        name: 'linkURL',
-        type: 'text',
-        label: 'Link-URL',
-        admin: {
-          placeholder: '/contact of https://…',
-          width: '50%',
-        },
-      },
-    ],
+    name: 'linkURL',
+    type: 'text',
+    label: 'Link-URL',
+    admin: { placeholder: '/contact of https://…' },
   },
   {
     name: 'openInNewTab',
@@ -46,6 +41,12 @@ const linkSettings = folded('Knop of link', [
     label: 'Open link in een nieuw tabblad',
   },
 ])
+
+const blockComponents = { Label: '@/components/admin/PageBlockLabel#PageBlockLabel' }
+const cardAdmin = {
+  initCollapsed: true,
+  components: { RowLabel: '@/components/admin/CardTitleLabel#CardTitleLabel' },
+}
 
 export const PresentationHeaderBlock: Block = {
   slug: 'presentationHeader',
@@ -56,6 +57,7 @@ export const PresentationHeaderBlock: Block = {
   },
   admin: {
     group: 'Pagina opbouwen',
+    components: blockComponents,
     images: {
       thumbnail: {
         url: '/admin-previews/presentatiekop.webp',
@@ -70,17 +72,12 @@ export const PresentationHeaderBlock: Block = {
       label: 'Logo',
       relationTo: 'media',
       filterOptions: { mimeType: { contains: 'image' } },
+      admin: { hidden: true },
     },
     { name: 'descriptor', type: 'text', label: 'Ondertitel' },
-    blockSettings([
-      {
-        type: 'row',
-        fields: [
-          { name: 'backLabel', type: 'text', label: 'Teruglinktekst', admin: { width: '50%' } },
-          { name: 'backURL', type: 'text', label: 'Teruglink-URL', admin: { width: '50%' } },
-        ],
-      },
-    ]),
+    { name: 'backLabel', type: 'text', admin: { hidden: true } },
+    { name: 'backURL', type: 'text', admin: { hidden: true } },
+    blockSettings(),
   ],
 }
 
@@ -93,6 +90,7 @@ export const IntroBlock: Block = {
   },
   admin: {
     group: 'Pagina opbouwen',
+    components: blockComponents,
     images: {
       thumbnail: {
         url: '/admin-previews/introductie.webp',
@@ -140,6 +138,7 @@ export const ExpertiseBlock: Block = {
   },
   admin: {
     group: 'Werk en diensten tonen',
+    components: blockComponents,
     images: {
       thumbnail: {
         url: '/admin-previews/expertise.webp',
@@ -155,7 +154,7 @@ export const ExpertiseBlock: Block = {
       type: 'array',
       label: 'Kaarten',
       labels: { singular: 'Expertisekaart', plural: 'Expertisekaarten' },
-      admin: { initCollapsed: true },
+      admin: cardAdmin,
       fields: [
         { name: 'title', type: 'text', label: 'Titel' },
         { name: 'compactTitle', type: 'text', admin: { hidden: true } },
@@ -246,6 +245,7 @@ export const ProjectsBlock: Block = {
   },
   admin: {
     group: 'Werk en diensten tonen',
+    components: blockComponents,
     images: {
       thumbnail: {
         url: '/admin-previews/projecten.webp',
@@ -260,7 +260,7 @@ export const ProjectsBlock: Block = {
       type: 'array',
       label: 'Projecten',
       labels: { singular: 'Projectkaart', plural: 'Projectkaarten' },
-      admin: { initCollapsed: true },
+      admin: cardAdmin,
       fields: [
         { name: 'title', type: 'text', label: 'Titel' },
         {
@@ -350,6 +350,7 @@ export const TextImageBlock: Block = {
   },
   admin: {
     group: 'Pagina opbouwen',
+    components: blockComponents,
     images: {
       thumbnail: {
         url: '/admin-previews/tekst-met-afbeelding.webp',

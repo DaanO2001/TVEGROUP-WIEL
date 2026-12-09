@@ -10,7 +10,14 @@ import { WebsiteContentLinks } from './WebsiteContentLinks'
 
 const mediaCollections: CollectionSlug[] = ['media', 'folders', 'tags']
 
-export function WebsiteContentNav({ i18n, payload, permissions, user, visibleEntities }: NavProps) {
+export async function WebsiteContentNav({
+  i18n,
+  payload,
+  permissions,
+  req,
+  user,
+  visibleEntities,
+}: NavProps) {
   if (!visibleEntities) return null
 
   const { config } = payload
@@ -35,6 +42,26 @@ export function WebsiteContentNav({ i18n, payload, permissions, user, visibleEnt
       ? { href: formatAdminURL({ adminRoute, path: '/globals/rad' }), label: 'Rad' }
       : undefined
   const mediaLibrary = mediaCollections.map(collectionLink).filter((link) => link !== undefined)
+  const pages = collectionLink('pages')
+  const pageLinks =
+    pages && user
+      ? (
+          await payload.find({
+            collection: 'pages',
+            depth: 0,
+            draft: true,
+            overrideAccess: false,
+            pagination: false,
+            req,
+            select: { title: true },
+            sort: 'title',
+            user,
+          })
+        ).docs.map(({ id, title }) => ({
+          href: `${pages.href}/${id}`,
+          label: title?.trim() || 'Naamloze pagina',
+        }))
+      : []
 
   return (
     <NavWrapper
@@ -49,7 +76,11 @@ export function WebsiteContentNav({ i18n, payload, permissions, user, visibleEnt
       }
     >
       <WebsiteContentLinks
-        pages={collectionLink('pages')}
+        pages={pages}
+        pageLinks={pageLinks}
+        createPageHref={
+          pages && permissions?.collections?.pages?.create ? `${pages.href}/create` : undefined
+        }
         wheel={wheel}
         mediaLibrary={mediaLibrary}
       />

@@ -9,7 +9,7 @@ export const Wheel: GlobalConfig = {
   admin: {
     group: 'Website-inhoud',
     description:
-      'Bewerk de woorden op het rad, sleep ze in de juiste volgorde en kies waar elk woord naartoe gaat.',
+      'Bewerk de woorden op het rad en kies hun volgorde. Pagina’s met automatische toevoeging verschijnen na deze woorden zodra ze gepubliceerd zijn.',
   },
   access: {
     read: ({ req }) => canManageWheel(req.user),
@@ -45,7 +45,10 @@ export const Wheel: GlobalConfig = {
               label: 'Logo',
               relationTo: 'media',
               filterOptions: { mimeType: { contains: 'image' } },
-              admin: { width: '50%' },
+              admin: {
+                width: '50%',
+                description: 'Dit logo wordt gebruikt op het rad en in alle presentatiekoppen.',
+              },
             },
           ],
         },
