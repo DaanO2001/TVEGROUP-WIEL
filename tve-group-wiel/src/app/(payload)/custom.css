@@ -99,6 +99,23 @@
   border-radius: 8px;
 }
 
+.website-content-nav__management > a.nav__link {
+  min-height: 40px;
+  font-size: 14px;
+}
+
+.website-content-nav__management section {
+  margin-block-start: 10px;
+}
+
+.website-content-nav__management h2 {
+  margin: 0;
+  padding-inline: 12px;
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  font-weight: 600;
+}
+
 .website-content-nav__management ul {
   margin: 4px 0 0;
   padding: 0 0 0 12px;

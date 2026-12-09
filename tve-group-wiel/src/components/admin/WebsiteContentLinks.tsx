@@ -23,29 +23,37 @@ function NavigationLink({ href, label }: AdminLink) {
 
 export function WebsiteContentLinks({
   pages,
-  management,
+  wheel,
+  mediaLibrary,
 }: {
   pages?: AdminLink
-  management: AdminLink[]
+  wheel?: AdminLink
+  mediaLibrary: AdminLink[]
 }) {
   const pathname = usePathname()
-  const isManaging = management.some(
-    ({ href }) => pathname === href || pathname.startsWith(`${href}/`),
+  const isManaging = [wheel, ...mediaLibrary].some(
+    (link) => link && (pathname === link.href || pathname.startsWith(`${link.href}/`)),
   )
 
   return (
     <nav aria-label="Hoofdnavigatie" className="nav__wrap website-content-nav">
       {pages && <NavigationLink {...pages} />}
-      {management.length > 0 && (
+      {(wheel || mediaLibrary.length > 0) && (
         <details className="website-content-nav__management" open={isManaging || undefined}>
           <summary className="nav__link">Beheer</summary>
-          <ul>
-            {management.map((item) => (
-              <li key={item.href}>
-                <NavigationLink {...item} />
-              </li>
-            ))}
-          </ul>
+          {wheel && <NavigationLink {...wheel} />}
+          {mediaLibrary.length > 0 && (
+            <section aria-labelledby="admin-media-library">
+              <h2 id="admin-media-library">Mediabibliotheek</h2>
+              <ul>
+                {mediaLibrary.map((item) => (
+                  <li key={item.href}>
+                    <NavigationLink {...item} />
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
         </details>
       )}
     </nav>

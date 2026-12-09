@@ -23,13 +23,17 @@ Op Vercel gebruiken de build en de site de Supabase Transaction pooler op poort 
 
 ## Blokken bewerken
 
-Ga naar **`/admin`** om **Pagina’s** te openen. Klik op **Nieuw aanmaken** of open een bestaande pagina. Voeg blokken toe, sleep ze in de juiste volgorde en pas teksten, afbeeldingen en links per blok aan. Upload beelden en video's via **Beheer → Mediabestanden**. Klik op **Publiceer wijzigingen** om de wijzigingen zichtbaar te maken. Concepten blijven in het CMS.
+Ga naar **`/admin`** om **Pagina’s** te openen. Klik op **Nieuw aanmaken** of open een bestaande pagina. Voeg blokken toe, sleep ze in de juiste volgorde en pas teksten, afbeeldingen en links per blok aan. Upload beelden en video's via **Beheer → Mediabibliotheek → Mediabestanden**. Klik op **Publiceer wijzigingen** om de wijzigingen zichtbaar te maken. Concepten blijven in het CMS.
 
 De nieuwe database begint leeg. De Figma Make-ZIP bevat het schema en de code. De ingevulde blokken en uploads uit Figma kun je via het bestaande CMS terughalen en in het nieuwe CMS invoeren. Upload de bestanden in Media en selecteer ze daarna in de bijbehorende blokken.
 
 ## Rad en pagina’s
 
 De tool opent met het rad. Maak en publiceer een pagina via **`/admin`**. Open **Beheer → Rad**, kies bij het gewenste woord **Pagina uit Payload** en selecteer de pagina. De oorspronkelijke **Startpagina** staat ook onder **Pagina’s**. De bestaande gekoppelde radwoorden openen die pagina. Vanuit elke CMS-pagina kun je terug naar het rad.
+
+## Accounts en rechten
+
+Klik op je e-mailadres om je rol te zien. Via **Beheerders** kunnen admins accounts toevoegen, iemand admin maken of een redacteur apart toegang geven tot **Rad**. Redacteuren kunnen pagina’s en mediabestanden beheren. Nieuwe accounts krijgen standaard de rol **Redacteur**. Bestaande accounts behouden bij de migratie hun adminrechten. Op een lege database wordt het eerste account admin.
 
 ## Lokaal draaien of de eerste beheerder aanmaken
 

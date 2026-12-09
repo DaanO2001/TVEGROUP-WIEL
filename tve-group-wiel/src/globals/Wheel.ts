@@ -1,5 +1,6 @@
 import type { GlobalConfig } from 'payload'
 
+import { canManageWheel } from '@/lib/admin-access'
 import { defaultWheelItems, getWheelLink } from '@/lib/wheel'
 
 export const Wheel: GlobalConfig = {
@@ -11,8 +12,8 @@ export const Wheel: GlobalConfig = {
       'Bewerk de woorden op het rad, sleep ze in de juiste volgorde en kies waar elk woord naartoe gaat.',
   },
   access: {
-    read: ({ req }) => req.user?.collection === 'admins',
-    update: ({ req }) => req.user?.collection === 'admins',
+    read: ({ req }) => canManageWheel(req.user),
+    update: ({ req }) => canManageWheel(req.user),
   },
   fields: [
     {

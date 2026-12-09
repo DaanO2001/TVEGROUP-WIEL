@@ -230,6 +230,14 @@ export interface AdminAuthOperations {
  */
 export interface Admin {
   id: number;
+  /**
+   * Een admin kan accounts en rechten beheren.
+   */
+  role: 'editor' | 'admin';
+  /**
+   * Geeft een redacteur toegang tot de instellingen van het rad.
+   */
+  manageWheel: boolean;
   createdBy?: {
     relationTo: 'admins';
     value: number | Admin;
@@ -619,6 +627,8 @@ export interface PayloadLlmInstruction {
  * via the `definition` "admins_select".
  */
 export interface AdminsSelect<T extends boolean = true> {
+  role?: T;
+  manageWheel?: T;
   createdBy?: T;
   updatedBy?: T;
   updatedAt?: T;

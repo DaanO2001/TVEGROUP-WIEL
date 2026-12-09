@@ -1,22 +1,16 @@
 import { getTranslation } from '@payloadcms/translations'
-import { NavSidebarToggle, NavWrapper, UserMenu } from '@payloadcms/ui'
+import { NavSidebarToggle, NavWrapper } from '@payloadcms/ui'
 import type { NavProps } from '@payloadcms/ui/rsc'
 import type { CollectionSlug } from 'payload'
 import { formatAdminURL } from 'payload/shared'
 
+import { isSiteAdmin } from '@/lib/admin-access'
+import { AdminAccountMenu } from './AdminAccountMenu'
 import { WebsiteContentLinks } from './WebsiteContentLinks'
 
-const managementCollections: CollectionSlug[] = ['media', 'folders', 'tags', 'admins']
+const mediaCollections: CollectionSlug[] = ['media', 'folders', 'tags']
 
-export function WebsiteContentNav({
-  CustomAvatar,
-  CustomLogoutButton,
-  i18n,
-  payload,
-  permissions,
-  settingsItemGroups,
-  visibleEntities,
-}: NavProps) {
+export function WebsiteContentNav({ i18n, payload, permissions, user, visibleEntities }: NavProps) {
   if (!visibleEntities) return null
 
   const { config } = payload
@@ -36,28 +30,19 @@ export function WebsiteContentNav({
       label: getTranslation(collection.labels.plural, i18n),
     }
   }
-  const globalLinks = config.globals
-    .filter(
-      ({ slug }) => visibleEntities.globals.includes(slug) && permissions?.globals?.[slug]?.read,
-    )
-    .map(({ slug, label }) => ({
-      href: formatAdminURL({ adminRoute, path: `/globals/${slug}` }),
-      label: getTranslation(label, i18n),
-    }))
-  const managementLinks = managementCollections
-    .map(collectionLink)
-    .filter((link) => link !== undefined)
+  const wheel =
+    visibleEntities.globals.includes('rad') && permissions?.globals?.rad?.read
+      ? { href: formatAdminURL({ adminRoute, path: '/globals/rad' }), label: 'Rad' }
+      : undefined
+  const mediaLibrary = mediaCollections.map(collectionLink).filter((link) => link !== undefined)
 
   return (
     <NavWrapper
       baseClass="nav"
       header={
         <div className="nav__header">
-          <UserMenu
-            CustomAvatar={CustomAvatar}
-            CustomLogoutButton={CustomLogoutButton}
-            settingsItemGroups={settingsItemGroups}
-            showTitle
+          <AdminAccountMenu
+            accountsHref={isSiteAdmin(user) ? collectionLink('admins')?.href : undefined}
           />
           <NavSidebarToggle baseClass="nav" />
         </div>
@@ -65,7 +50,8 @@ export function WebsiteContentNav({
     >
       <WebsiteContentLinks
         pages={collectionLink('pages')}
-        management={[...globalLinks, ...managementLinks]}
+        wheel={wheel}
+        mediaLibrary={mediaLibrary}
       />
     </NavWrapper>
   )

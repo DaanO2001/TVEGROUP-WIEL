@@ -3,6 +3,7 @@ import * as migration_20261203_130356_rad from './20261203_130356_rad';
 import * as migration_20261203_132605_pagina_koppelingen from './20261203_132605_pagina_koppelingen';
 import * as migration_20261203_134024_startpagina_naar_paginas from './20261203_134024_startpagina_naar_paginas';
 import * as migration_20261208_143546_rad_uiterlijk from './20261208_143546_rad_uiterlijk';
+import * as migration_20261209_075626_accountrollen from './20261209_075626_accountrollen';
 
 export const migrations = [
   {
@@ -28,6 +29,11 @@ export const migrations = [
   {
     up: migration_20261208_143546_rad_uiterlijk.up,
     down: migration_20261208_143546_rad_uiterlijk.down,
-    name: '20261208_143546_rad_uiterlijk'
+    name: '20261208_143546_rad_uiterlijk',
+  },
+  {
+    up: migration_20261209_075626_accountrollen.up,
+    down: migration_20261209_075626_accountrollen.down,
+    name: '20261209_075626_accountrollen'
   },
 ];
