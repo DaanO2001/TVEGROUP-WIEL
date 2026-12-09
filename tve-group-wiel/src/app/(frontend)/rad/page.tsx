@@ -5,7 +5,7 @@ import { getPayload } from 'payload'
 import config from '@payload-config'
 import { DisciplineWheel } from '@/components/wheel/DisciplineWheel'
 import { getMediaImageSource } from '@/lib/media-image'
-import { defaultWheelItems, getWheelLink } from '@/lib/wheel'
+import { defaultWheelItems, getWheelLink, wheelRotationSpeed } from '@/lib/wheel'
 import type { Rad } from '@/payload-types'
 
 export const metadata: Metadata = { title: 'TVE Group Wiel – Rad' }
@@ -65,6 +65,7 @@ export default async function WheelPage() {
         textColor: wheel.textColor || '#FFFFFF',
         mutedTextColor: wheel.mutedTextColor || '#99A1B8',
         wheelRadius: wheel.wheelRadius || 430,
+        rotationSpeed: wheel.rotationSpeed ?? wheelRotationSpeed.default,
         labelSize: wheel.labelSize || 60,
         logoWidth: wheel.logoWidth || 340,
         backgroundUrl,

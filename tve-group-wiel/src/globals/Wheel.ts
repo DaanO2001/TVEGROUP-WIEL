@@ -1,7 +1,7 @@
 import type { GlobalConfig } from 'payload'
 
 import { canManageWheel } from '@/lib/admin-access'
-import { defaultWheelItems, getWheelLink } from '@/lib/wheel'
+import { defaultWheelItems, getWheelLink, wheelRotationSpeed } from '@/lib/wheel'
 
 export const Wheel: GlobalConfig = {
   slug: 'rad',
@@ -106,6 +106,18 @@ export const Wheel: GlobalConfig = {
               admin: { width: '34%' },
             },
           ],
+        },
+        {
+          name: 'rotationSpeed',
+          type: 'number',
+          label: 'Draaisnelheid (%)',
+          defaultValue: wheelRotationSpeed.default,
+          min: wheelRotationSpeed.min,
+          max: wheelRotationSpeed.max,
+          admin: {
+            description:
+              '100% is de standaardsnelheid. Een hoger getal laat het rad sneller draaien.',
+          },
         },
       ],
     },

@@ -1,5 +1,7 @@
 export const LEGACY_HOMEPAGE_KEY = 'homepage'
 
+export const wheelRotationSpeed = { default: 100, min: 50, max: 200 }
+
 export const defaultWheelItems = [
   'Printproducties',
   'Bedrijfskleding',

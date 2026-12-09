@@ -935,6 +935,10 @@ export interface Rad {
   wheelRadius?: number | null;
   labelSize?: number | null;
   logoWidth?: number | null;
+  /**
+   * 100% is de standaardsnelheid. Een hoger getal laat het rad sneller draaien.
+   */
+  rotationSpeed?: number | null;
   items?:
     | {
         label?: string | null;
@@ -989,6 +993,7 @@ export interface RadSelect<T extends boolean = true> {
   wheelRadius?: T;
   labelSize?: T;
   logoWidth?: T;
+  rotationSpeed?: T;
   items?:
     | T
     | {

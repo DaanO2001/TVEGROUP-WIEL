@@ -11,6 +11,7 @@ export type WheelVisualSettings = {
   textColor: string
   mutedTextColor: string
   wheelRadius: number
+  rotationSpeed: number
   labelSize: number
   logoWidth: number
   backgroundUrl?: string
@@ -34,14 +35,15 @@ export function DisciplineWheel({
   const count = items.length || 1
   const selected = ((position % count) + count) % count
   const step = 360 / count
+  const durationMultiplier = 100 / visual.rotationSpeed
 
   useEffect(() => {
     if (count < 2 || hasFocus || isDragging) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const timer = window.setTimeout(() => setPosition(position + 1), 3000)
+    const timer = window.setTimeout(() => setPosition(position + 1), 3000 * durationMultiplier)
     return () => window.clearTimeout(timer)
-  }, [count, hasFocus, isDragging, position])
+  }, [count, durationMultiplier, hasFocus, isDragging, position])
 
   function choose(index: number) {
     if (index === selected) {
@@ -80,6 +82,7 @@ export function DisciplineWheel({
           '--wheel-text': visual.textColor,
           '--wheel-text-muted': visual.mutedTextColor,
           '--wheel-radius': `clamp(150px, 28vw, ${visual.wheelRadius}px)`,
+          '--wheel-turn-duration': `${480 * durationMultiplier}ms`,
           '--wheel-label-size': `clamp(14px, 4.4vw, ${visual.labelSize}px)`,
           '--wheel-logo-width': `clamp(86px, 30vw, ${visual.logoWidth}px)`,
           // The letters in the bundled 209px-high logo end at pixel 172.
